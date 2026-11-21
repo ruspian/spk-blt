@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Sifat {
+  BENEFIT
+  COST
+}
+
+enum StatusKelayakan {
+  SANGAT_LAYAK
+  LAYAK
+  TIDAK_LAYAK
+}
+
+model Admin {
+  id             String    @id @default(cuid())
+  singleton      Boolean   @unique @default(true)
+  username       String    @unique
+  passwordHash   String
+  nama           String
+  gagalLogin     Int       @default(0)
+  terkunciSampai DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Dusun {
+  id      String          @id @default(cuid())
+  nama    String          @unique
+  urutan  Int             @unique
+  warga   Warga[]
+  kuota   KuotaDusun[]
+  hasil   HasilPerhitungan[]
+}
+
+model Kriteria {
+  id        String          @id @default(cuid())
+  kode      String          @unique
+  nama      String
+  sifat     Sifat
+  bobot     Float
+  urutan    Int             @default(0)
+  nilai     NilaiKriteria[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+}
+
+model Warga {
+  id           String             @id @default(cuid())
+  nik          String             @unique
+  nama         String
+  dusunId      String
+  dusun        Dusun              @relation(fields: [dusunId], references: [id], onDelete: Restrict)
+  tanggalLahir DateTime           @db.Date
+  nilai        NilaiKriteria[]
+  hasil        HasilPerhitungan[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@index([dusunId])
+}
+
+model NilaiKriteria {
+  id         String   @id @default(cuid())
+  wargaId    String
+  kriteriaId String
+  nilai      Float
+  warga      Warga    @relation(fields: [wargaId], references: [id], onDelete: Cascade)
+  kriteria   Kriteria @relation(fields: [kriteriaId], references: [id], onDelete: Cascade)
+
+  @@unique([wargaId, kriteriaId])
+  @@index([kriteriaId])
+}
+
+model Periode {
+  id               String              @id @default(cuid())
+  nama             String
+  tahun            Int
+  tanggalAcuan     DateTime            @db.Date
+  usiaMinimal      Int                 @default(40)
+  aktif            Boolean             @default(false)
+  dipublikasikan   Boolean             @default(false)
+  dihitungPada     DateTime?
+  kuota            KuotaDusun[]
+  hasil            HasilPerhitungan[]
+  snapshotKriteria SnapshotKriteria[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  @@index([tahun])
+}
+
+model KuotaDusun {
+  id        String  @id @default(cuid())
+  periodeId String
+  dusunId   String
+  kuota     Int     @default(0)
+  cadangan  Int     @default(0)
+  periode   Periode @relation(fields: [periodeId], references: [id], onDelete: Cascade)
+  dusun     Dusun   @relation(fields: [dusunId], references: [id], onDelete: Cascade)
+
+  @@unique([periodeId, dusunId])
+}
+
+model HasilPerhitungan {
+  id            String          @id @default(cuid())
+  periodeId     String
+  wargaId       String
+  dusunId       String
+  vektorS       Float
+  vektorV       Float
+  peringkatUmum Int
+  peringkatDusun Int
+  status        StatusKelayakan
+  periode       Periode         @relation(fields: [periodeId], references: [id], onDelete: Cascade)
+  warga         Warga           @relation(fields: [wargaId], references: [id], onDelete: Cascade)
+  dusun         Dusun           @relation(fields: [dusunId], references: [id], onDelete: Restrict)
+
+  @@unique([periodeId, wargaId])
+  @@index([periodeId, dusunId])
+}
+
+model SnapshotKriteria {
+  id         String  @id @default(cuid())
+  periodeId  String
+  kode       String
+  nama       String
+  sifat      Sifat
+  bobot      Float
+  bobotNormal Float
+  pangkat    Float
+  urutan     Int
+  periode    Periode @relation(fields: [periodeId], references: [id], onDelete: Cascade)
+
+  @@unique([periodeId, kode])
+}

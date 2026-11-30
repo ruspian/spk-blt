@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { loginAction } from "@/app/actions/auth";
 import { SubmitButton } from "@/components/submit-button";
-import { Alert, inputClass, labelClass } from "@/components/ui";
+import { Alert, btnPrimary, inputClass, labelClass } from "@/components/ui";
 import { LoginState } from "@/types/action.auth";
 
 const STATE_AWAL: LoginState = { error: null };
@@ -46,7 +46,9 @@ export function LoginForm() {
         />
       </div>
 
-      <SubmitButton teksProses="Memeriksa...">Masuk</SubmitButton>
+      <SubmitButton teksProses="Memeriksa..." className={`${btnPrimary} w-full`}>
+        Masuk
+      </SubmitButton>
     </form>
   );
 }

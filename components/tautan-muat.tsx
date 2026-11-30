@@ -12,16 +12,20 @@ function Penunjuk() {
 export function TautanMuat({
   href,
   className = "",
+  aktif = false,
   children,
 }: {
   href: string;
   className?: string;
+  /** Tandai sebagai pilihan yang sedang dipakai (filter) */
+  aktif?: boolean;
   children: ReactNode;
 }) {
   return (
     <Link
       href={href}
       scroll={false}
+      aria-current={aktif ? "true" : undefined}
       className={`inline-flex items-center justify-center gap-2 ${className}`}
     >
       {children}

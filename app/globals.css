@@ -26,6 +26,7 @@
   --font-judul: var(--font-fraunces), Georgia, serif;
   --font-ui: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-angka: var(--font-plex-mono), ui-monospace, monospace;
+  --font-piksel: var(--font-pixelify), var(--font-jakarta), sans-serif;
 }
 
 :root {
@@ -65,6 +66,23 @@ html {
   ::selection {
     background-color: var(--color-teks);
     color: var(--color-panel);
+  }
+}
+
+/* Gerak pembuka halaman beranda: muncul sambil naik sedikit, berurutan */
+@keyframes masuk {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Di layer components supaya utilitas [animation-delay:...] bisa mengatur urutannya */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .masuk {
+      animation: masuk 520ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    }
   }
 }
 

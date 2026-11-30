@@ -1,12 +1,26 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CtaLink } from "@/components/cta-link";
+import { MesinStempel } from "@/components/landing/mesin-stempel";
 import { StatusBadge } from "@/components/ui";
+import type { StatusKelayakan } from "@/lib/wp";
+
+const ARTI_STATUS: ReadonlyArray<{ status: StatusKelayakan; arti: string }> = [
+  {
+    status: "SANGAT_LAYAK",
+    arti: "Masuk kuota penerima di dusunnya pada periode ini.",
+  },
+  { status: "LAYAK", arti: "Cadangan, berada tepat di bawah kuota penerima." },
+  {
+    status: "TIDAK_LAYAK",
+    arti: "Peringkatnya di luar kuota penerima dan cadangan.",
+  },
+];
 
 const FAKTA: ReadonlyArray<{ judul: string; isi: string }> = [
   {
     judul: "Kriteria sama untuk semua warga",
-    isi: "Kriteria dan bobot penilaian ditampilkan di halaman data bansos, sehingga siapa pun bisa memeriksanya.",
+    isi: "Kriteria dan bobot penilaian ditampilkan di halaman daftar penerima, sehingga siapa pun bisa memeriksanya.",
   },
   {
     judul: "Ada batas usia minimum",
@@ -20,118 +34,112 @@ const FAKTA: ReadonlyArray<{ judul: string; isi: string }> = [
 
 export function LandingView({ info }: { info: ReactNode }) {
   return (
-    <div className="min-h-screen bg-kertas text-tinta">
-      <section className="bg-hutan text-white bg-[repeating-linear-gradient(115deg,transparent_0_22px,rgba(255,255,255,0.035)_22px_23px)]">
-        <div className="mx-auto max-w-5xl px-4 pb-12 pt-5 sm:pb-16">
-          <header className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-emerald-100">
-              Pemerintah Desa Banuroja
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-arsip text-teks">
+      <header className="border-b border-garis bg-panel">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-6 lg:px-10">
+          <p className="min-w-0 font-judul text-base font-semibold leading-tight sm:text-lg">
+            Pemerintah Desa Banuroja
+          </p>
+          <Link
+            href="/login"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-sm border border-garis px-3 text-sm font-semibold transition-colors hover:bg-garis hover:text-panel motion-reduce:transition-none"
+          >
+            Login admin
+          </Link>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-10 lg:px-10 lg:py-12">
+          <div className="min-w-0 lg:pt-6">
+            <h1 className="masuk font-judul text-[2rem] font-bold leading-[1.15] sm:text-4xl xl:text-5xl">
+              Daftar penerima BLT Desa Banuroja, terbuka untuk semua warga
+            </h1>
+            <p className="masuk mt-4 max-w-lg text-teks-redup [animation-delay:70ms]">
+              Setiap warga dinilai dengan kriteria dan bobot yang sama, lalu
+              diurutkan per dusun. Lihat daftarnya lewat tombol di bawah.
             </p>
-            <Link
-              href="/login"
-              className="rounded-md px-3 py-2 text-sm ring-1 ring-jagung text-jagung hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jagung"
-            >
-              Login admin
-            </Link>
-          </header>
-
-          <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-12">
-            <div>
-              <h1 className="max-w-xl text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
-                Daftar penerima BLT Desa Banuroja, terbuka untuk semua warga
-              </h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-emerald-50/90">
-                Setiap warga dinilai dengan kriteria dan bobot yang sama, lalu
-                diurutkan per dusun. Lihat data penerima klik tombol dibawah.
-              </p>
-
-              <div className="mt-8">
-                <CtaLink
-                  href="/cek-penerima"
-                  teksMuat="Membuka data penerima..."
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-jagung px-6 py-3.5 text-base font-bold text-tinta shadow-lg shadow-black/20 transition hover:brightness-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-hutan sm:w-auto"
-                >
-                  Lihat Penerima
-                </CtaLink>
-              </div>
-
-              <div className="mt-6 max-w-lg border-l-2 border-jagung/70 pl-4">
-                {info}
-              </div>
+            <div className="masuk mt-6 [animation-delay:140ms]">
+              <CtaLink
+                href="/cek-penerima"
+                teksMuat="Membuka data penerima..."
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm border border-karat bg-karat px-8 py-3 text-base font-semibold text-panel transition-colors hover:border-garis hover:bg-garis motion-reduce:transition-none sm:w-auto"
+              >
+                Lihat Penerima
+              </CtaLink>
             </div>
+            <div className="masuk mt-6 max-w-lg border border-garis-halus border-l-4 border-l-garis bg-strip px-4 py-3 [animation-delay:210ms]">
+              {info}
+            </div>
+          </div>
 
-            <aside
-              aria-labelledby="judul-cara-baca"
-              className="rounded-xl bg-white p-5 text-tinta shadow-xl shadow-black/20 sm:p-6"
-            >
-              <h2 id="judul-cara-baca" className="text-lg font-bold">
+          <div className="masuk min-w-0 [animation-delay:280ms]">
+            <MesinStempel />
+          </div>
+        </div>
+
+        <div className="border-t border-garis">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:px-6 lg:grid-cols-2 lg:px-10 lg:py-14">
+            <section aria-labelledby="judul-cara-baca">
+              <h2
+                id="judul-cara-baca"
+                className="text-xl font-semibold sm:text-2xl"
+              >
                 Cara membaca hasil
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Pilih periode dan dusun, cari nama, lalu lihat statusnya.
+              <p className="mt-2 text-teks-redup">
+                Pilih periode dan dusun, lalu lihat status di samping nama warga.
               </p>
-
-              <dl className="mt-5 space-y-4">
-                <div>
-                  <dt>
-                    <StatusBadge status="SANGAT_LAYAK" />
-                  </dt>
-                  <dd className="mt-1.5 text-sm text-slate-700">
-                    Masuk kuota penerima di dusunnya pada periode ini.
-                  </dd>
-                </div>
-                <div>
-                  <dt>
-                    <StatusBadge status="LAYAK" />
-                  </dt>
-                  <dd className="mt-1.5 text-sm text-slate-700">
-                    Berada tepat di bawah kuota penerima.
-                  </dd>
-                </div>
-                <div>
-                  <dt>
-                    <StatusBadge status="TIDAK_LAYAK" />
-                  </dt>
-                  <dd className="mt-1.5 text-sm text-slate-700">
-                    Peringkatnya di luar kuota penerima.
-                  </dd>
-                </div>
+              <dl className="mt-5 border-t border-garis">
+                {ARTI_STATUS.map(({ status, arti }) => (
+                  <div
+                    key={status}
+                    className="grid gap-x-4 gap-y-1 border-b border-garis-halus py-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center"
+                  >
+                    <dt>
+                      <StatusBadge status={status} />
+                    </dt>
+                    <dd className="text-sm">{arti}</dd>
+                  </div>
+                ))}
               </dl>
-
-              <p className="mt-5 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500">
+              <p className="mt-4 text-sm text-teks-redup">
                 NIK hanya tampil sebagian untuk melindungi data pribadi.
                 Keputusan akhir ditetapkan melalui musyawarah desa.
               </p>
-            </aside>
+            </section>
+
+            <section aria-labelledby="judul-aturan">
+              <h2 id="judul-aturan" className="text-xl font-semibold sm:text-2xl">
+                Aturan penilaian
+              </h2>
+              <p className="mt-2 text-teks-redup">
+                Perhitungan memakai metode Weighted Product. Tiap nilai warga
+                dipangkatkan sesuai bobot kriterianya, hasilnya dikalikan, lalu
+                diurutkan dari yang tertinggi.
+              </p>
+              <dl className="mt-5 border-t border-garis">
+                {FAKTA.map((fakta) => (
+                  <div
+                    key={fakta.judul}
+                    className="border-b border-l-4 border-b-garis-halus border-l-transparent py-3 pl-3 transition-[border-color,background-color] hover:border-l-karat hover:bg-panel motion-reduce:transition-none"
+                  >
+                    <dt className="font-semibold">{fakta.judul}</dt>
+                    <dd className="mt-0.5 text-sm text-teks-redup">
+                      {fakta.isi}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </div>
         </div>
-      </section>
+      </main>
 
-      <section className="mx-auto max-w-5xl px-4 py-12">
-        <h2 className="text-xl font-bold sm:text-2xl">
-          Bagaimana hasil ini dibuat
-        </h2>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          Perhitungan memakai metode Weighted Product, tiap kriteria diberi
-          bobot, nilai warga dikalikan sesuai bobot itu, lalu hasilnya diurutkan
-          dari yang tertinggi.
+      <footer className="border-t border-garis bg-strip">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-sm md:px-6 lg:px-10">
+          Pemerintah Desa Banuroja
         </p>
-        <dl className="mt-8 grid gap-6 sm:grid-cols-3">
-          {FAKTA.map((fakta) => (
-            <div key={fakta.judul} className="border-l-4 border-daun pl-4">
-              <dt className="font-semibold">{fakta.judul}</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-slate-600">
-                {fakta.isi}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <footer className="border-t border-slate-200">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-sm text-slate-500">
-          <p>Pemerintah Desa Banuroja</p>
-        </div>
       </footer>
     </div>
   );

@@ -108,7 +108,7 @@ export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
             className={`${inputClass} pr-10`}
           />
           {memuat ? (
-            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-emerald-700">
+            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-karat">
               <Spinner className="h-4 w-4" />
             </span>
           ) : null}

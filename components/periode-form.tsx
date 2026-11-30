@@ -5,7 +5,14 @@ import { useActionState } from "react";
 import { simpanPeriode } from "@/app/actions/periode";
 import type { DusunOpsi } from "@/types/warga";
 import { SubmitButton } from "@/components/submit-button";
-import { Alert, btnSecondary, FieldError, inputClass, labelClass } from "@/components/ui";
+import {
+  Alert,
+  btnSecondary,
+  FieldError,
+  inputClass,
+  judulBagianClass,
+  labelClass,
+} from "@/components/ui";
 import type { ActionResult } from "@/lib/action-result";
 
 export interface KuotaAwal {
@@ -109,8 +116,10 @@ export function PeriodeForm({
       </div>
 
       <div>
-        <h2 className="mb-1 text-sm font-semibold text-slate-800">Kuota penerima per dusun</h2>
-        <p className="mb-3 text-xs text-slate-500">
+        <h2 className={`mb-1 border-t border-garis-halus pt-4 ${judulBagianClass}`}>
+          Kuota penerima per dusun
+        </h2>
+        <p className="mb-3 max-w-3xl text-sm text-teks-redup">
           Jumlah penerima BLT di tiap dusun pada periode ini (menyesuaikan anggaran desa). Peringkat
           teratas sebanyak kuota berstatus &ldquo;Sangat Layak&rdquo; (penerima), berikutnya sebanyak
           cadangan berstatus &ldquo;Layak&rdquo; (cadangan), sisanya &ldquo;Tidak Layak&rdquo;.
@@ -122,12 +131,12 @@ export function PeriodeForm({
             return (
               <fieldset
                 key={d.id}
-                className="min-w-0 rounded-md border border-slate-200 bg-slate-50 p-3"
+                className="min-w-0 rounded-sm border border-garis-halus bg-arsip p-3"
               >
-                <legend className="px-1 text-sm font-semibold text-slate-800">{d.nama}</legend>
+                <legend className="bg-panel px-2 text-sm font-semibold text-teks">{d.nama}</legend>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="min-w-0">
-                    <label htmlFor={kunciKuota} className="mb-1 block text-xs font-medium text-slate-600">
+                    <label htmlFor={kunciKuota} className="mb-1 block text-xs font-semibold text-teks-redup">
                       Kuota penerima
                     </label>
                     <input
@@ -142,7 +151,7 @@ export function PeriodeForm({
                     <FieldError errors={galat?.[kunciKuota]} />
                   </div>
                   <div className="min-w-0">
-                    <label htmlFor={kunciCadangan} className="mb-1 block text-xs font-medium text-slate-600">
+                    <label htmlFor={kunciCadangan} className="mb-1 block text-xs font-semibold text-teks-redup">
                       Cadangan
                     </label>
                     <input

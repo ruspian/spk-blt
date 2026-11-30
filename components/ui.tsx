@@ -3,24 +3,28 @@ import type { StatusKelayakan } from "@/lib/wp";
 
 export const inputClass =
   // text-base di HP mencegah iOS memperbesar layar otomatis saat input difokuskan
-  "block w-full min-w-0 rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 sm:text-sm";
+  "block min-h-11 w-full min-w-0 rounded-sm border border-teks-redup bg-panel px-3 py-2 text-base text-teks focus:border-garis focus:outline-none focus:ring-2 focus:ring-karat sm:text-sm";
 
-export const labelClass = "mb-1 block text-sm font-medium text-slate-700";
+export const labelClass = "mb-1 block text-sm font-semibold text-teks";
 
-export const btnPrimary =
-  "inline-flex items-center justify-center rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60";
+// Dasar semua tombol: sudut tegas dan tinggi sentuh minimal 44px
+const tombolDasar =
+  "inline-flex min-h-11 items-center justify-center rounded-sm border text-sm transition-colors motion-reduce:transition-none";
 
-export const btnSecondary =
-  "inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:py-1.5";
+export const btnPrimary = `${tombolDasar} border-karat bg-karat px-4 py-2 font-semibold text-panel hover:border-garis hover:bg-garis disabled:cursor-not-allowed disabled:opacity-60`;
 
-export const btnDanger =
-  "inline-flex items-center justify-center rounded-md border border-red-300 bg-white px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 sm:py-1.5";
+export const btnSecondary = `${tombolDasar} border-garis bg-panel px-3 py-2 font-medium text-teks hover:bg-strip`;
+
+export const btnDanger = `${tombolDasar} border-karat bg-panel px-3 py-2 font-medium text-karat hover:bg-karat hover:text-panel`;
 
 export const thClass =
-  "whitespace-nowrap border-b border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-600";
+  "whitespace-nowrap border-b border-garis bg-strip px-3 py-2 text-left text-sm font-semibold text-teks";
 
 export const tdClass =
-  "border-b border-slate-100 px-3 py-2 text-sm text-slate-800";
+  "border-b border-garis-halus px-3 py-2 text-sm text-teks";
+
+/** Untuk bobot, nilai S/V, peringkat, dan NIK */
+export const angkaClass = "font-angka tabular-nums";
 
 export function formatAngka(nilai: number, digit: number): string {
   return nilai.toLocaleString("id-ID", {
@@ -38,7 +42,7 @@ export function Card({
 }) {
   return (
     <section
-      className={`rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${className}`}
+      className={`rounded-sm border border-garis-halus bg-panel p-4 sm:p-5 ${className}`}
     >
       {children}
     </section>
@@ -55,13 +59,15 @@ export function PageHeader({
   aksi?: ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-garis pb-4">
       <div className="min-w-0 max-w-full">
-        <h1 className="wrap-break-words text-xl font-bold text-slate-900 sm:text-2xl">
+        <h1 className="wrap-break-word font-judul text-2xl font-semibold text-teks sm:text-3xl">
           {judul}
         </h1>
         {deskripsi ? (
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">{deskripsi}</p>
+          <p className="mt-1.5 max-w-3xl text-sm text-teks-redup">
+            {deskripsi}
+          </p>
         ) : null}
       </div>
       {aksi ? <div className="flex flex-wrap gap-2">{aksi}</div> : null}
@@ -78,12 +84,15 @@ export function Alert({
 }) {
   const warna =
     jenis === "error"
-      ? "border-red-200 bg-red-50 text-red-800"
+      ? "border-2 border-karat bg-panel"
       : jenis === "peringatan"
-        ? "border-amber-200 bg-amber-50 text-amber-900"
-        : "border-sky-200 bg-sky-50 text-sky-900";
+        ? "border border-garis bg-strip"
+        : "border border-garis-halus bg-panel";
   return (
-    <div className={`rounded-md border px-3 py-2 text-sm ${warna}`}>
+    <div
+      role={jenis === "error" ? "alert" : undefined}
+      className={`rounded-sm px-3 py-2 text-sm text-teks ${warna}`}
+    >
       {children}
     </div>
   );
@@ -91,7 +100,7 @@ export function Alert({
 
 export function FieldError({ errors }: { errors?: ReadonlyArray<string> }) {
   if (!errors || errors.length === 0) return null;
-  return <p className="mt-1 text-xs text-red-600">{errors.join(". ")}</p>;
+  return <p className="mt-1 text-xs font-semibold text-karat">{errors.join(". ")}</p>;
 }
 
 const LABEL_STATUS: Readonly<Record<StatusKelayakan, string>> = {
@@ -100,10 +109,11 @@ const LABEL_STATUS: Readonly<Record<StatusKelayakan, string>> = {
   TIDAK_LAYAK: "Tidak Layak",
 };
 
+// Tiga status dibedakan oleh isi dan garis, bukan warna saja; teksnya selalu tampil
 const WARNA_STATUS: Readonly<Record<StatusKelayakan, string>> = {
-  SANGAT_LAYAK: "bg-emerald-100 text-emerald-800 ring-emerald-600/20",
-  LAYAK: "bg-sky-100 text-sky-800 ring-sky-600/20",
-  TIDAK_LAYAK: "bg-slate-100 text-slate-700 ring-slate-500/20",
+  SANGAT_LAYAK: "border-pinus bg-pinus text-panel",
+  LAYAK: "border-pinus bg-panel text-pinus",
+  TIDAK_LAYAK: "border-garis-halus text-teks-redup",
 };
 
 export function labelStatus(status: StatusKelayakan): string {
@@ -113,7 +123,8 @@ export function labelStatus(status: StatusKelayakan): string {
 export function StatusBadge({ status }: { status: StatusKelayakan }) {
   return (
     <span
-      className={`inline-flex whitespace-nowrap rounded-sm px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${WARNA_STATUS[status]}`}
+      // Saat dicetak warna latar sering dimatikan browser, jadi pakai hitam di atas putih
+      className={`inline-flex whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs font-semibold print:border-black print:bg-transparent print:text-black ${WARNA_STATUS[status]}`}
     >
       {LABEL_STATUS[status]}
     </span>
@@ -129,14 +140,14 @@ export function Badge({
 }) {
   const kelas: Readonly<Record<"slate" | "emerald" | "amber" | "sky", string>> =
     {
-      slate: "bg-slate-100 text-slate-700",
-      emerald: "bg-emerald-100 text-emerald-800",
-      amber: "bg-amber-100 text-amber-800",
-      sky: "bg-sky-100 text-sky-800",
+      slate: "border-garis-halus text-teks-redup",
+      emerald: "border-pinus text-pinus",
+      amber: "border-garis bg-strip text-teks",
+      sky: "border-garis text-teks",
     };
   return (
     <span
-      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${kelas[warna]}`}
+      className={`inline-flex rounded-sm border px-2 py-0.5 text-xs font-medium ${kelas[warna]}`}
     >
       {children}
     </span>
@@ -153,13 +164,11 @@ export function StatTile({
   catatan?: string;
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-        {label}
-      </p>
-      <p className="mt-1 text-2xl font-bold text-slate-900">{nilai}</p>
+    <div className="border-t-2 border-garis bg-panel px-4 py-3">
+      <p className="text-sm font-medium text-teks-redup">{label}</p>
+      <p className="mt-1 font-angka text-2xl font-semibold text-teks">{nilai}</p>
       {catatan ? (
-        <p className="mt-0.5 text-xs text-slate-500">{catatan}</p>
+        <p className="mt-0.5 text-xs text-teks-redup">{catatan}</p>
       ) : null}
     </div>
   );

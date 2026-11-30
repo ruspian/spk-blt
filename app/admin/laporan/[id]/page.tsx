@@ -48,7 +48,7 @@ export default async function LaporanPage({
         <p className="text-xs font-semibold uppercase tracking-widest">
           Pemerintah Desa Banuroja
         </p>
-        <h1 className="mt-1 wrap-break-words text-base font-bold uppercase sm:text-lg">
+        <h1 className="mt-1 wrap-break-word text-base font-bold uppercase sm:text-lg">
           Laporan Hasil Perankingan Kelayakan Penerima BLT
         </h1>
         <p className="text-sm">{hasil.periode.nama}</p>

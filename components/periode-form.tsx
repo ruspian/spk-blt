@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { simpanPeriode } from "@/app/actions/periode";
-import type { DusunOpsi } from "@/components/warga-form";
+import type { DusunOpsi } from "@/types/warga";
 import { SubmitButton } from "@/components/submit-button";
 import { Alert, btnSecondary, FieldError, inputClass, labelClass } from "@/components/ui";
 import type { ActionResult } from "@/lib/action-result";

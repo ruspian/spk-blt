@@ -7,6 +7,25 @@
   --color-jagung: #f2b705;
   --color-tinta: #11231b;
   --color-kertas: #f6f8f5;
+
+  /* Retro Editorial & Lembar Arsip Data (DESIGN.md bagian 2).
+     Token lama di atas masih dipakai halaman yang belum di-redesign. */
+  --color-arsip: #f4efe6;
+  --color-panel: #fbf9f5;
+  --color-strip: #eae3d5;
+  --color-garis: #1f1d1a;
+  --color-garis-halus: #cfc6b4;
+  --color-teks: #1a1815;
+  --color-teks-redup: #5c564c;
+  --color-karat: #b44323;
+  --color-pinus: #1e5b46;
+}
+
+/* "inline" agar variabel huruf dari next/font terbaca di elemen pemakainya */
+@theme inline {
+  --font-judul: var(--font-fraunces), Georgia, serif;
+  --font-ui: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-angka: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 :root {

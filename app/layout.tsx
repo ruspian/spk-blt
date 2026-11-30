@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { fontAngka, fontJudul, fontTeks } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,8 +16,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id">
-      <body className="min-h-screen antialiased">{children}</body>
+    <html
+      lang="id"
+      className={`${fontJudul.variable} ${fontTeks.variable} ${fontAngka.variable}`}
+    >
+      <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
 }

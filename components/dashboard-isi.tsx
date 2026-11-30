@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { hitungUlangPeriode } from "@/app/actions/periode";
+import { GulirKeBagian } from "@/components/gulir-ke-bagian";
 import { SubmitButton } from "@/components/submit-button";
 import { TautanMuat } from "@/components/tautan-muat";
 import {
@@ -32,7 +33,7 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
   if (!periodeAktif) {
     return (
       <>
-        <PageHeader judul="Dashboard" />
+        <PageHeader judul="Ringkasan" />
         <Alert jenis="peringatan">
           Belum ada periode aktif.{" "}
           <Link href="/admin/periode" className="font-semibold underline">
@@ -55,7 +56,7 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
   if (!hasil) {
     return (
       <>
-        <PageHeader judul="Dashboard" />
+        <PageHeader judul="Ringkasan" />
         <Alert jenis="error">
           Periode aktif tidak ditemukan. Muat ulang halaman.
         </Alert>
@@ -87,7 +88,7 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
   return (
     <>
       <PageHeader
-        judul="Dashboard"
+        judul="Ringkasan"
         deskripsi={`Periode aktif: ${hasil.periode.nama} (acuan usia ${formatTanggalIndonesia(hasil.periode.tanggalAcuan)}, minimal ${hasil.periode.usiaMinimal} tahun).`}
         aksi={
           <>
@@ -206,72 +207,76 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
             </div>
           </Card>
 
-          {kelompok.map((grup) => (
-            <Card key={grup.dusunId} className="mb-5">
-              <h2 className="mb-3 text-base font-semibold text-slate-900">
-                Peringkat {grup.dusunNama}{" "}
-                <span className="text-sm font-normal text-slate-500">
-                  ({grup.baris.length} warga)
-                </span>
-              </h2>
-              {grup.baris.length === 0 ? (
-                <p className="text-sm text-slate-500">
-                  Belum ada warga yang ikut perhitungan.
-                </p>
-              ) : (
-                <>
-                  <p className="mb-2 text-xs text-slate-500 md:hidden">
-                    Geser tabel ke samping untuk melihat kolom lain →
+          {/* Tujuan menu sidebar "Hasil Perankingan" */}
+          <div id="peringkat" className="scroll-mt-20 lg:scroll-mt-6">
+            {kelompok.map((grup) => (
+              <Card key={grup.dusunId} className="mb-5">
+                <h2 className="mb-3 text-base font-semibold text-slate-900">
+                  Peringkat {grup.dusunNama}{" "}
+                  <span className="text-sm font-normal text-slate-500">
+                    ({grup.baris.length} warga)
+                  </span>
+                </h2>
+                {grup.baris.length === 0 ? (
+                  <p className="text-sm text-slate-500">
+                    Belum ada warga yang ikut perhitungan.
                   </p>
-                  <div className="overflow-x-auto">
-                    <table className="min-w-176">
-                      <thead>
-                        <tr>
-                          <th className={thClass}>#</th>
-                          <th className={thClass}>NIK</th>
-                          <th className={`${thClass} min-w-44`}>Nama</th>
-                          <th className={thClass}>Usia</th>
-                          <th className={thClass}>Vektor S</th>
-                          <th className={thClass}>Vektor V</th>
-                          <th className={thClass}>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {(semua
-                          ? grup.baris
-                          : grup.baris.slice(0, batasBaris(grup.baris))
-                        ).map((b) => (
-                          <tr key={b.wargaId}>
-                            <td className={tdClass}>{b.peringkatDusun}</td>
-                            <td className={`${tdClass} font-mono text-xs`}>
-                              {b.nik}
-                            </td>
-                            <td className={tdClass}>{b.nama}</td>
-                            <td className={tdClass}>{b.usia}</td>
-                            <td className={tdClass}>
-                              {formatAngka(b.vektorS, 6)}
-                            </td>
-                            <td className={tdClass}>
-                              {formatAngka(b.vektorV, 6)}
-                            </td>
-                            <td className={tdClass}>
-                              <StatusBadge status={b.status} />
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  {!semua && grup.baris.length > batasBaris(grup.baris) ? (
-                    <p className="mt-3 text-xs text-slate-500">
-                      Menampilkan {batasBaris(grup.baris)} dari{" "}
-                      {grup.baris.length} warga.
+                ) : (
+                  <>
+                    <p className="mb-2 text-xs text-slate-500 md:hidden">
+                      Geser tabel ke samping untuk melihat kolom lain →
                     </p>
-                  ) : null}
-                </>
-              )}
-            </Card>
-          ))}
+                    <div className="overflow-x-auto">
+                      <table className="min-w-176">
+                        <thead>
+                          <tr>
+                            <th className={thClass}>#</th>
+                            <th className={thClass}>NIK</th>
+                            <th className={`${thClass} min-w-44`}>Nama</th>
+                            <th className={thClass}>Usia</th>
+                            <th className={thClass}>Vektor S</th>
+                            <th className={thClass}>Vektor V</th>
+                            <th className={thClass}>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(semua
+                            ? grup.baris
+                            : grup.baris.slice(0, batasBaris(grup.baris))
+                          ).map((b) => (
+                            <tr key={b.wargaId}>
+                              <td className={tdClass}>{b.peringkatDusun}</td>
+                              <td className={`${tdClass} font-mono text-xs`}>
+                                {b.nik}
+                              </td>
+                              <td className={tdClass}>{b.nama}</td>
+                              <td className={tdClass}>{b.usia}</td>
+                              <td className={tdClass}>
+                                {formatAngka(b.vektorS, 6)}
+                              </td>
+                              <td className={tdClass}>
+                                {formatAngka(b.vektorV, 6)}
+                              </td>
+                              <td className={tdClass}>
+                                <StatusBadge status={b.status} />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {!semua && grup.baris.length > batasBaris(grup.baris) ? (
+                      <p className="mt-3 text-xs text-slate-500">
+                        Menampilkan {batasBaris(grup.baris)} dari{" "}
+                        {grup.baris.length} warga.
+                      </p>
+                    ) : null}
+                  </>
+                )}
+              </Card>
+            ))}
+            <GulirKeBagian id="peringkat" />
+          </div>
 
           <Card>
             <h2 className="mb-3 text-base font-semibold text-slate-900">

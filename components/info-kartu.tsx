@@ -1,5 +1,5 @@
 import { formatTanggalIndonesia } from "@/lib/age";
-import { InfoBeranda } from "@/lib/services/publik";
+import type { InfoBeranda } from "@/types/publik";
 
 export default function InfoKartu({ info }: { info: InfoBeranda | null }) {
   if (!info) {

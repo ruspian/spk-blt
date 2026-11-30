@@ -40,3 +40,8 @@
 
 - Jaga agar seluruh perhitungan Weighted Product, manajemen kriteria dinamis, autentikasi/akses admin tunggal, dan rute publik warga dari `spk-blt` tetap berjalan sesuai alurnya.
 - Gunakan `min-h-dvh`, hindari `overflow-x` bocor di layar kecil, dan jangan gunakan `any` pada kode TypeScript.
+
+## 7. Tipografi Tambahan (Retro Pixel Accent)
+
+- **Big Pixel Display / Stamp Accent:** Gunakan font piksel berkarakter tebal (misalnya `Silkscreen`, `Press Start 2P`, atau `Pixelify Sans`) khusus untuk aksen judul tertentu, label tahap, atau cap stempel kelayakan—jangan dipakai untuk paragraf panjang atau formulir isian agar tetap mudah dibaca.
+- **Body & Angka/Skor:** Pertahankan font baca yang jelas untuk isi/keterangan dan font monospace untuk nilai bobot, skor, atau peringkat.

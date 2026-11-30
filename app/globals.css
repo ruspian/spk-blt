@@ -37,13 +37,35 @@ html {
   text-size-adjust: 100%;
 }
 
-body {
-  background-color: #f1f5f9;
-  color: #0f172a;
-  font-family:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Nama / teks panjang tidak boleh melebarkan halaman */
-  overflow-wrap: break-word;
+/* Dasar tipografi ditaruh di layer base supaya kelas utilitas tetap bisa menimpa */
+@layer base {
+  body {
+    background-color: var(--color-arsip);
+    color: var(--color-teks);
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    font-size: clamp(0.95rem, 1vw, 1.05rem);
+    line-height: 1.6;
+    /* Nama / teks panjang tidak boleh melebarkan halaman */
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-karat);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-teks);
+    color: var(--color-panel);
+  }
 }
 
 img,
@@ -75,9 +97,10 @@ video {
   .tabel-kartu tr {
     margin-bottom: 0.75rem;
     padding: 0.5rem 0.75rem;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.5rem;
-    background: #ffffff;
+    border: 1px solid var(--color-garis-halus);
+    border-top: 2px solid var(--color-garis);
+    border-radius: 0.125rem;
+    background: var(--color-panel);
   }
   .tabel-kartu td {
     display: flex;
@@ -86,7 +109,7 @@ video {
     gap: 0.75rem;
     padding: 0.4rem 0;
     border: 0;
-    border-bottom: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed var(--color-garis-halus);
     text-align: right;
   }
   .tabel-kartu td:last-child {
@@ -98,7 +121,7 @@ video {
     text-align: left;
     font-size: 0.75rem;
     font-weight: 600;
-    color: #475569;
+    color: var(--color-teks-redup);
   }
   .tabel-kartu td[data-label=""]::before {
     content: none;

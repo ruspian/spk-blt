@@ -4,7 +4,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-md bg-slate-200 motion-reduce:animate-none ${className}`}
+      className={`animate-pulse rounded-sm bg-strip motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -33,7 +33,7 @@ export function SkeletonCard({
 }) {
   return (
     <div
-      className={`rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${className}`}
+      className={`rounded-sm border border-garis-halus bg-panel p-4 sm:p-5 ${className}`}
     >
       {children}
     </div>
@@ -42,7 +42,7 @@ export function SkeletonCard({
 
 export function SkeletonHeader({ tombol = false }: { tombol?: boolean }) {
   return (
-    <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-garis pb-4">
       <div className="w-full max-w-md">
         <Skeleton className="h-7 w-48 sm:h-8" />
         <Skeleton className="mt-3 h-4 w-full" />
@@ -59,7 +59,7 @@ export function SkeletonStats({ jumlah = 4 }: { jumlah?: number }) {
       {Array.from({ length: jumlah }, (_, i) => (
         <div
           key={i}
-          className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"
+          className="border-t-2 border-garis bg-panel px-4 py-3"
         >
           <Skeleton className="h-3 w-20" />
           <Skeleton className="mt-3 h-7 w-14" />
@@ -94,7 +94,7 @@ export function SkeletonTable({
   return (
     <SkeletonCard className={className}>
       {judul ? <Skeleton className="mb-4 h-5 w-40" /> : null}
-      <div className="grid gap-3 border-b border-slate-100 pb-3" style={grid}>
+      <div className="grid gap-3 border-b border-garis pb-3" style={grid}>
         {Array.from({ length: kolom }, (_, i) => (
           <Skeleton key={i} className="h-3 w-3/4" />
         ))}
@@ -102,7 +102,7 @@ export function SkeletonTable({
       {Array.from({ length: baris }, (_, r) => (
         <div
           key={r}
-          className="grid gap-3 border-b border-slate-50 py-3"
+          className="grid gap-3 border-b border-garis-halus py-3"
           style={grid}
         >
           {Array.from({ length: kolom }, (_, c) => (

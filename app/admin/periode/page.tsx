@@ -156,6 +156,7 @@ export default async function PeriodePage() {
                         <form action={hapusPeriode}>
                           <input type="hidden" name="id" value={p.id} />
                           <ConfirmButton
+                            judul="Hapus periode?"
                             pesan={`Hapus periode "${p.nama}" beserta seluruh hasil perhitungannya?`}
                             className={btnDanger}
                           >

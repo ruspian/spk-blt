@@ -139,6 +139,7 @@ export default async function DaftarWarga({
                         <form action={hapusWarga}>
                           <input type="hidden" name="id" value={w.id} />
                           <ConfirmButton
+                            judul="Hapus data warga?"
                             pesan={`Hapus data ${w.nama} (${w.nik})?`}
                             className={btnDanger}
                           >

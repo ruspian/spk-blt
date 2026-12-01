@@ -84,6 +84,7 @@ export default async function KriteriaPage() {
                         <form action={hapusKriteria}>
                           <input type="hidden" name="id" value={k.id} />
                           <ConfirmButton
+                            judul="Hapus kriteria?"
                             pesan={`Hapus kriteria ${k.kode} - ${k.nama}? Seluruh nilai warga pada kriteria ini ikut terhapus.`}
                             className={btnDanger}
                           >

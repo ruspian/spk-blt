@@ -69,6 +69,20 @@ html {
   }
 }
 
+/* ---------- Kotak konfirmasi hapus ---------- */
+.dialog-konfirmasi::backdrop {
+  background: rgb(26 24 21 / 0.55);
+}
+/* Halaman di belakang kotak tidak ikut tergulir */
+html:has(.dialog-konfirmasi[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-konfirmasi[open] {
+    animation: masuk 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
 /* Gerak pembuka halaman beranda: muncul sambil naik sedikit, berurutan */
 @keyframes masuk {
   from {

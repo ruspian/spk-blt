@@ -36,8 +36,8 @@ export function SkeletonDashboard() {
           ))}
         </div>
       </SkeletonCard>
-      <SkeletonTable kolom={6} baris={4} className="mb-5" />
-      <SkeletonTable kolom={6} baris={4} />
+      <SkeletonPeringkat baris={5} />
+      <SkeletonTable kolom={6} baris={5} className="hidden md:block" />
     </LoadingShell>
   );
 }

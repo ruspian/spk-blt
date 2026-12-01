@@ -9,8 +9,8 @@ export default function Loading() {
           <Skeleton className="h-5 w-full" />
           <Skeleton className="h-4 w-3/4" />
         </div>
-        <SkeletonTable kolom={6} baris={4} className="mb-4 border-0 shadow-none" />
-        <SkeletonTable kolom={4} baris={4} className="border-0 shadow-none" />
+        <SkeletonTable kolom={4} baris={4} className="mb-4 border-0 p-0 sm:p-0" />
+        <SkeletonTable kolom={4} baris={4} className="border-0 p-0 sm:p-0" />
       </SkeletonCard>
     </LoadingShell>
   );

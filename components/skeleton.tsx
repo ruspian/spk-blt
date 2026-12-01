@@ -55,15 +55,14 @@ export function SkeletonHeader({ tombol = false }: { tombol?: boolean }) {
 
 export function SkeletonStats({ jumlah = 4 }: { jumlah?: number }) {
   return (
-    <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="mb-5 grid divide-y divide-garis-halus border-2 border-garis bg-panel lg:grid-cols-4 lg:divide-x lg:divide-y-0">
       {Array.from({ length: jumlah }, (_, i) => (
         <div
           key={i}
-          className="border-t-2 border-garis bg-panel px-4 py-3"
+          className="flex items-center justify-between gap-3 px-4 py-3 lg:flex-col lg:items-start lg:gap-2"
         >
-          <Skeleton className="h-3 w-20" />
-          <Skeleton className="mt-3 h-7 w-14" />
-          <Skeleton className="mt-3 h-3 w-24" />
+          <Skeleton className="h-4 w-28" />
+          <Skeleton className="h-8 w-14 lg:order-first" />
         </div>
       ))}
     </div>

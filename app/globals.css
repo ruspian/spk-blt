@@ -1,15 +1,7 @@
 @import "tailwindcss";
 
-/* Warna identitas: hijau ladang + kuning jagung (tanaman utama Pohuwato) */
+/* Retro Editorial & Lembar Arsip Data (DESIGN.md bagian 2) */
 @theme {
-  --color-hutan: #0f3d2e;
-  --color-daun: #1f7a4f;
-  --color-jagung: #f2b705;
-  --color-tinta: #11231b;
-  --color-kertas: #f6f8f5;
-
-  /* Retro Editorial & Lembar Arsip Data (DESIGN.md bagian 2).
-     Token lama di atas masih dipakai halaman yang belum di-redesign. */
   --color-arsip: #f4efe6;
   --color-panel: #fbf9f5;
   --color-strip: #eae3d5;

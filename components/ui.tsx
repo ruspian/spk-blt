@@ -173,23 +173,3 @@ export function Badge({
     </span>
   );
 }
-
-export function StatTile({
-  label,
-  nilai,
-  catatan,
-}: {
-  label: string;
-  nilai: string;
-  catatan?: string;
-}) {
-  return (
-    <div className="border-t-2 border-garis bg-panel px-4 py-3">
-      <p className="text-sm font-medium text-teks-redup">{label}</p>
-      <p className="mt-1 font-angka text-2xl font-semibold text-teks">{nilai}</p>
-      {catatan ? (
-        <p className="mt-0.5 text-xs text-teks-redup">{catatan}</p>
-      ) : null}
-    </div>
-  );
-}

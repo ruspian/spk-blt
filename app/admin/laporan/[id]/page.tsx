@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/print-button";
 import {
+  angkaClass,
   btnSecondary,
   formatAngka,
   labelStatus,
+  selRapatClass,
   tdClass,
   thClass,
 } from "@/components/ui";
@@ -13,6 +15,12 @@ import { prisma } from "@/lib/prisma";
 import { hitungPeriode } from "@/lib/services/spk";
 
 export const dynamic = "force-dynamic";
+
+const kepala = `${thClass} ${selRapatClass}`;
+const sel = `${tdClass} ${selRapatClass}`;
+const selAngka = `${sel} ${angkaClass}`;
+const judulSeksi = "mb-2 font-judul text-base font-semibold text-teks print:text-sm";
+const tabelDokumen = "w-full border border-garis-halus";
 
 export default async function LaporanPage({
   params,
@@ -36,7 +44,7 @@ export default async function LaporanPage({
   });
 
   return (
-    <article className="print-card mx-auto max-w-5xl rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+    <article className="print-card mx-auto max-w-5xl border border-garis bg-panel p-4 sm:p-6">
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-2">
         <Link href="/admin/periode" className={btnSecondary}>
           ← Kembali
@@ -44,7 +52,7 @@ export default async function LaporanPage({
         <PrintButton />
       </div>
 
-      <header className="mb-5 border-b-2 border-slate-800 pb-3 text-center">
+      <header className="mb-5 border-b-2 border-garis pb-3 text-center">
         <p className="text-xs font-semibold uppercase tracking-widest">
           Pemerintah Desa Banuroja
         </p>
@@ -52,37 +60,37 @@ export default async function LaporanPage({
           Laporan Hasil Perankingan Kelayakan Penerima BLT
         </h1>
         <p className="text-sm">{hasil.periode.nama}</p>
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-teks-redup">
           Metode Weighted Product · Usia minimal {hasil.periode.usiaMinimal}{" "}
           tahun per {formatTanggalIndonesia(hasil.periode.tanggalAcuan)}
         </p>
       </header>
 
       <section className="mb-5">
-        <h2 className="mb-2 text-sm font-bold">A. Kriteria dan Bobot</h2>
+        <h2 className={judulSeksi}>A. Kriteria dan Bobot</h2>
         <div className="overflow-x-auto">
-          <table className="min-w-136 border border-slate-300 print:min-w-full">
+          <table className={`tabel-kartu ${tabelDokumen}`}>
             <thead>
               <tr>
-                <th className={thClass}>Kode</th>
-                <th className={thClass}>Kriteria</th>
-                <th className={thClass}>Sifat</th>
-                <th className={thClass}>Bobot awal</th>
-                <th className={thClass}>Bobot normal (W)</th>
-                <th className={thClass}>Pangkat</th>
+                <th className={kepala}>Kode</th>
+                <th className={kepala}>Kriteria</th>
+                <th className={kepala}>Sifat</th>
+                <th className={kepala}>Bobot awal</th>
+                <th className={kepala}>Bobot normal (W)</th>
+                <th className={kepala}>Pangkat</th>
               </tr>
             </thead>
             <tbody>
               {hasil.kriteria.map((k) => (
                 <tr key={k.id}>
-                  <td className={tdClass}>{k.kode}</td>
-                  <td className={tdClass}>{k.nama}</td>
-                  <td className={tdClass}>
+                  <td className={selAngka} data-label="Kode">{k.kode}</td>
+                  <td className={sel} data-label="Kriteria">{k.nama}</td>
+                  <td className={sel} data-label="Sifat">
                     {k.sifat === "BENEFIT" ? "Benefit" : "Cost"}
                   </td>
-                  <td className={tdClass}>{formatAngka(k.bobot, 2)}</td>
-                  <td className={tdClass}>{formatAngka(k.bobotNormal, 4)}</td>
-                  <td className={tdClass}>{formatAngka(k.pangkat, 4)}</td>
+                  <td className={selAngka} data-label="Bobot awal">{formatAngka(k.bobot, 2)}</td>
+                  <td className={selAngka} data-label="Bobot normal (W)">{formatAngka(k.bobotNormal, 4)}</td>
+                  <td className={selAngka} data-label="Pangkat">{formatAngka(k.pangkat, 4)}</td>
                 </tr>
               ))}
             </tbody>
@@ -91,15 +99,15 @@ export default async function LaporanPage({
       </section>
 
       <section className="mb-5">
-        <h2 className="mb-2 text-sm font-bold">B. Kuota Penerima per Dusun</h2>
+        <h2 className={judulSeksi}>B. Kuota Penerima per Dusun</h2>
         <div className="overflow-x-auto">
-          <table className="min-w-md border border-slate-300 print:min-w-full">
+          <table className={`tabel-kartu ${tabelDokumen}`}>
             <thead>
               <tr>
-                <th className={thClass}>Dusun</th>
-                <th className={thClass}>Kuota penerima</th>
-                <th className={thClass}>Cadangan</th>
-                <th className={thClass}>Warga ikut perhitungan</th>
+                <th className={kepala}>Dusun</th>
+                <th className={kepala}>Kuota penerima</th>
+                <th className={kepala}>Cadangan</th>
+                <th className={kepala}>Warga ikut perhitungan</th>
               </tr>
             </thead>
             <tbody>
@@ -110,10 +118,10 @@ export default async function LaporanPage({
                 ).length;
                 return (
                   <tr key={d.id}>
-                    <td className={tdClass}>{d.nama}</td>
-                    <td className={tdClass}>{k?.kuota ?? 0} orang</td>
-                    <td className={tdClass}>{k?.cadangan ?? 0} orang</td>
-                    <td className={tdClass}>{jumlah} orang</td>
+                    <td className={sel} data-label="Dusun">{d.nama}</td>
+                    <td className={sel} data-label="Kuota penerima">{k?.kuota ?? 0} orang</td>
+                    <td className={sel} data-label="Cadangan">{k?.cadangan ?? 0} orang</td>
+                    <td className={sel} data-label="Warga ikut perhitungan">{jumlah} orang</td>
                   </tr>
                 );
               })}
@@ -123,7 +131,7 @@ export default async function LaporanPage({
       </section>
 
       <section>
-        <h2 className="mb-2 text-sm font-bold">
+        <h2 className={judulSeksi}>
           C. Hasil Perankingan per Dusun
         </h2>
         {daftarDusun.map((d) => {
@@ -132,41 +140,59 @@ export default async function LaporanPage({
             .sort((a, b) => a.peringkatDusun - b.peringkatDusun);
           return (
             <div key={d.id} className="mb-4">
-              <h3 className="mb-1 text-sm font-semibold">{d.nama}</h3>
+              <h3 className="mb-1 font-ui text-sm font-semibold">{d.nama}</h3>
               {baris.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-teks-redup">
                   Tidak ada warga yang ikut perhitungan.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="min-w-184 border border-slate-300 print:min-w-full">
+                  <table
+                    className={`tabel-peringkat tabel-hitung ${tabelDokumen}`}
+                  >
                     <thead>
                       <tr>
-                        <th className={thClass}>Rank</th>
-                        <th className={thClass}>NIK</th>
-                        <th className={`${thClass} min-w-44`}>Nama</th>
-                        <th className={thClass}>Usia</th>
-                        <th className={thClass}>Vektor S</th>
-                        <th className={thClass}>Vektor V</th>
-                        <th className={thClass}>Keterangan</th>
+                        <th className={kepala}>Rank</th>
+                        <th className={kepala}>NIK</th>
+                        <th className={kepala}>Nama</th>
+                        <th className={kepala}>Usia</th>
+                        <th className={kepala}>Vektor S</th>
+                        <th className={kepala}>Vektor V</th>
+                        <th className={kepala}>Keterangan</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {baris.map((b) => (
-                        <tr key={b.wargaId}>
-                          <td className={tdClass}>{b.peringkatDusun}</td>
-                          <td className={`${tdClass} font-mono`}>{b.nik}</td>
-                          <td className={tdClass}>{b.nama}</td>
-                          <td className={tdClass}>{b.usia}</td>
-                          <td className={tdClass}>
-                            {formatAngka(b.vektorS, 6)}
-                          </td>
-                          <td className={tdClass}>
-                            {formatAngka(b.vektorV, 6)}
-                          </td>
-                          <td className={tdClass}>{labelStatus(b.status)}</td>
-                        </tr>
-                      ))}
+                      {baris.map((b, i) => {
+                        const berikut = baris[i + 1];
+                        const gantiStatus =
+                          berikut !== undefined && berikut.status !== b.status;
+                        return (
+                          <tr
+                            key={b.wargaId}
+                            className={
+                              gantiStatus ? "batas-status" : undefined
+                            }
+                          >
+                            <td className={`${selAngka} k-urut`}>
+                              {b.peringkatDusun}
+                            </td>
+                            <td className={`${selAngka} k-nik whitespace-nowrap`}>
+                              {b.nik}
+                            </td>
+                            <td className={`${sel} k-nama`}>{b.nama}</td>
+                            <td className={`${selAngka} k-usia`}>{b.usia}</td>
+                            <td className={`${selAngka} k-s`}>
+                              {formatAngka(b.vektorS, 6)}
+                            </td>
+                            <td className={`${selAngka} k-nilai`}>
+                              {formatAngka(b.vektorV, 6)}
+                            </td>
+                            <td className={`${sel} k-status font-semibold`}>
+                              {labelStatus(b.status)}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -180,14 +206,18 @@ export default async function LaporanPage({
         className="mt-8 grid grid-cols-1 gap-6 text-sm sm:grid-cols-2 sm:gap-8 print:grid-cols-2"
         style={{ breakInside: "avoid" }}
       >
+        {/* Jika blok ini pindah sendirian ke halaman baru, dokumennya tetap jelas */}
+        <p className="hidden border-t border-garis-halus pt-2 text-xs print:col-span-2 print:block">
+          Pengesahan laporan hasil perankingan: {hasil.periode.nama}
+        </p>
         <div>
-          <p className="text-xs text-slate-600">Dicetak: {dicetakPada}</p>
+          <p className="text-xs text-teks-redup">Dicetak: {dicetakPada}</p>
         </div>
         <div className="text-center">
           <p>Banuroja, {formatTanggalIndonesia(new Date())}</p>
           <p className="mt-1">Kepala Desa Banuroja</p>
           <div className="h-20" />
-          <p className="border-t border-slate-700 pt-1">
+          <p className="border-t border-garis pt-1">
             (.................................)
           </p>
         </div>

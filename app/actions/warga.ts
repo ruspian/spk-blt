@@ -67,14 +67,34 @@ export async function simpanWarga(
 
   try {
     await prisma.$transaction(async (tx) => {
-      const warga = id
-        ? await tx.warga.update({
-            where: { id },
-            data: { nik, nama, dusunId, tanggalLahir },
-          })
-        : await tx.warga.create({ data: { nik, nama, dusunId, tanggalLahir } });
+      if (!id) {
+        await tx.warga.create({
+          data: {
+            nik,
+            nama,
+            dusunId,
+            tanggalLahir,
+            nilai: { createMany: { data: daftarNilai } },
+          },
+        });
+        return;
+      }
 
+      const warga = await tx.warga.update({
+        where: { id },
+        data: { nik, nama, dusunId, tanggalLahir },
+        select: {
+          id: true,
+          nilai: { select: { kriteriaId: true, nilai: true } },
+        },
+      });
+      const tersimpan = new Map(
+        warga.nilai.map((n) => [n.kriteriaId, n.nilai] as const),
+      );
+
+      // Hanya nilai yang berubah yang ditulis ulang
       for (const n of daftarNilai) {
+        if (tersimpan.get(n.kriteriaId) === n.nilai) continue;
         await tx.nilaiKriteria.upsert({
           where: {
             wargaId_kriteriaId: { wargaId: warga.id, kriteriaId: n.kriteriaId },

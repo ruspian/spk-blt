@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { hapusWarga } from "@/app/actions/warga";
 import { FormHapus } from "@/components/form-hapus";
 import { TautanMuat } from "@/components/tautan-muat";
@@ -132,12 +131,14 @@ export default async function DaftarWarga({
                     </td>
                     <td className={`${sel} sel-aksi`} data-label="Aksi">
                       <div className="aksi-grid flex flex-wrap gap-2 md:flex-col xl:flex-row xl:flex-nowrap">
-                        <Link
+                        <TautanMuat
                           href={`/admin/warga/${w.id}`}
                           className={btnSecondary}
+                          prefetch={false}
+                          gulir
                         >
                           Ubah
-                        </Link>
+                        </TautanMuat>
                         <FormHapus
                           aksi={hapusWarga}
                           id={w.id}

@@ -402,6 +402,13 @@ video {
   }
 }
 
+/* Baris pengesahan hanya untuk cetak; di HP aturan kartu tabel bisa memunculkannya */
+@media screen {
+  tr.ttd-cetak {
+    display: none !important;
+  }
+}
+
 /* ---------- Cetak / Simpan sebagai PDF ---------- */
 @page {
   size: A4;
@@ -435,6 +442,16 @@ video {
   }
   h2 {
     page-break-after: avoid;
+  }
+  /* Laporan: dua baris terakhir ikut pindah halaman bersama blok pengesahan */
+  tr.bawa-ttd {
+    break-after: avoid;
+  }
+  tr.ttd-cetak {
+    break-before: avoid;
+  }
+  tr.ttd-cetak td {
+    border: 0 !important;
   }
   section {
     break-inside: auto;

@@ -1,5 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import {
+  DaftarSementara,
+  IngatDaftar,
+  PemegangDaftarLama,
+} from "@/components/daftar-lama";
 import { FilterWarga } from "@/components/filter-warga";
 import { PeringatanHitung } from "@/components/peringatan-hitung";
 import { LoadingShell } from "@/components/skeleton";
@@ -56,22 +61,30 @@ export default async function WargaPage({
         <FilterWarga q={q} dusunId={dusunId} daftarDusun={daftarDusun} />
       </Card>
 
-      <Suspense
-        key={`${q}|${dusunId}|${halaman}`}
-        fallback={
-          <LoadingShell label="Memuat data warga...">
-            <SkeletonDaftarWarga />
-          </LoadingShell>
-        }
-      >
-        <DaftarWarga
-          q={q}
-          dusunId={dusunId}
-          halaman={halaman}
-          tanggalAcuan={tanggalAcuan}
-          usiaMinimal={usiaMinimal}
-        />
-      </Suspense>
+      <PemegangDaftarLama>
+        <Suspense
+          key={`${q}|${dusunId}|${halaman}`}
+          fallback={
+            <DaftarSementara
+              skeleton={
+                <LoadingShell label="Memuat data warga...">
+                  <SkeletonDaftarWarga />
+                </LoadingShell>
+              }
+            />
+          }
+        >
+          <IngatDaftar>
+            <DaftarWarga
+              q={q}
+              dusunId={dusunId}
+              halaman={halaman}
+              tanggalAcuan={tanggalAcuan}
+              usiaMinimal={usiaMinimal}
+            />
+          </IngatDaftar>
+        </Suspense>
+      </PemegangDaftarLama>
     </>
   );
 }

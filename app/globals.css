@@ -15,14 +15,49 @@
 
 /* "inline" agar variabel huruf dari next/font terbaca di elemen pemakainya */
 @theme inline {
-  --font-judul: var(--font-fraunces), Georgia, serif;
-  --font-ui: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-judul: var(--tipe-judul);
+  --font-ui: var(--tipe-baca);
   --font-angka: var(--font-plex-mono), ui-monospace, monospace;
-  --font-piksel: var(--font-pixelify), var(--font-jakarta), sans-serif;
+  --font-piksel: var(--tipe-piksel);
+}
+
+/*
+ * Big Pixel (StudioTypo) jadi huruf utama. File huruf TIDAK ada di repo karena
+ * lisensinya demo / pemakaian pribadi: taruh sendiri di public/fonts/ (lihat
+ * public/fonts/README.md). Selama file belum ada, browser otomatis memakai
+ * huruf cadangan di belakangnya, jadi tampilan tidak rusak.
+ * Rentang bobot 100-900 dipetakan ke satu berkas supaya browser tidak membuat
+ * huruf tebal palsu yang menyeret piksel.
+ */
+@font-face {
+  font-family: "Big Pixel";
+  src:
+    local("Big Pixel demo"),
+    local("Big Pixel"),
+    url("/fonts/Big%20Pixel%20demo.otf") format("opentype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  /* Titik (U+002E) dikecualikan: di versi demo glyph-nya kotak watermark */
+  unicode-range: U+0000-002D, U+002F-10FFFF;
 }
 
 :root {
   color-scheme: light;
+  --tipe-baca:
+    "Big Pixel", var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --tipe-judul: "Big Pixel", var(--font-fraunces), Georgia, serif;
+  --tipe-piksel:
+    "Big Pixel", var(--font-pixelify), var(--font-jakarta), sans-serif;
+}
+
+/* Cetak laporan resmi memakai huruf baca biasa agar jelas di kertas */
+@media print {
+  :root {
+    --tipe-baca: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    --tipe-judul: var(--font-fraunces), Georgia, serif;
+    --tipe-piksel: var(--font-pixelify), var(--font-jakarta), sans-serif;
+  }
 }
 
 html {
@@ -35,7 +70,7 @@ html {
   body {
     background-color: var(--color-arsip);
     color: var(--color-teks);
-    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--tipe-baca);
     font-size: clamp(0.95rem, 1vw, 1.05rem);
     line-height: 1.6;
     /* Nama / teks panjang tidak boleh melebarkan halaman */
@@ -45,7 +80,7 @@ html {
   h1,
   h2,
   h3 {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--tipe-judul);
     line-height: 1.15;
     text-wrap: balance;
   }
@@ -142,7 +177,7 @@ video {
   .tabel-kartu td::before {
     content: attr(data-label);
     /* Label tetap huruf baca walau isi selnya huruf angka */
-    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--tipe-baca);
     flex-shrink: 0;
     text-align: left;
     font-size: 0.75rem;

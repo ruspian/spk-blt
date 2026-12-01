@@ -86,7 +86,7 @@
   position: absolute;
   top: calc(var(--u) * var(--y));
   left: calc(var(--u) * var(--x));
-  font-family: var(--font-pixelify), var(--font-jakarta), sans-serif;
+  font-family: var(--tipe-piksel);
   font-size: max(10px, calc(var(--u) * 3.4));
   font-weight: 700;
   line-height: 1;
@@ -273,7 +273,7 @@
   position: absolute;
   top: calc(var(--u) * 1.4);
   left: calc(var(--u) * 1.8);
-  font-family: var(--font-pixelify), var(--font-jakarta), sans-serif;
+  font-family: var(--tipe-piksel);
   font-size: calc(var(--u) * 3.8);
   font-weight: 700;
   line-height: 1;
@@ -298,7 +298,7 @@
   padding: calc(var(--u) * 1) calc(var(--u) * 1.6);
   border: calc(var(--u) * 1.5) double currentColor;
   background: rgb(251 249 245 / 0.9);
-  font-family: var(--font-pixelify), var(--font-jakarta), sans-serif;
+  font-family: var(--tipe-piksel);
   font-size: calc(var(--u) * 5.2);
   font-weight: 700;
   line-height: 0.95;

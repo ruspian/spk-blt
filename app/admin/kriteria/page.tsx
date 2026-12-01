@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { hapusKriteria } from "@/app/actions/kriteria";
-import { ConfirmButton } from "@/components/confirm-button";
+import { FormHapus } from "@/components/form-hapus";
 import { KriteriaForm } from "@/components/kriteria-form";
 import {
   angkaClass,
   Badge,
-  btnDanger,
   btnSecondary,
   Card,
   formatAngka,
@@ -118,16 +117,12 @@ export default async function KriteriaPage() {
                         >
                           Ubah
                         </Link>
-                        <form action={hapusKriteria}>
-                          <input type="hidden" name="id" value={k.id} />
-                          <ConfirmButton
-                            judul="Hapus kriteria?"
-                            pesan={`Hapus kriteria ${k.kode} - ${k.nama}? Seluruh nilai warga pada kriteria ini ikut terhapus.`}
-                            className={btnDanger}
-                          >
-                            Hapus
-                          </ConfirmButton>
-                        </form>
+                        <FormHapus
+                          aksi={hapusKriteria}
+                          id={k.id}
+                          judul="Hapus kriteria?"
+                          pesan={`Hapus kriteria ${k.kode} - ${k.nama}? Seluruh nilai warga pada kriteria ini ikut terhapus.`}
+                        />
                       </div>
                     </td>
                   </tr>

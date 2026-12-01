@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { gagal, type ActionResult } from "@/lib/action-result";
 import { teks, teksOpsional } from "@/lib/form";
 import { wajibAdmin } from "@/lib/guard";
+import { jalankanHapus } from "@/lib/hapus";
 import { prisma } from "@/lib/prisma";
 import { segarkanPerhitungan } from "@/lib/services/segarkan";
 import {
@@ -12,6 +13,7 @@ import {
   nilaiKriteriaSchema,
   wargaSchema,
 } from "@/lib/validation";
+import type { HasilHapus } from "@/types/hapus";
 import { NilaiInput } from "@/types/action.warga";
 
 export async function simpanWarga(
@@ -65,14 +67,34 @@ export async function simpanWarga(
 
   try {
     await prisma.$transaction(async (tx) => {
-      const warga = id
-        ? await tx.warga.update({
-            where: { id },
-            data: { nik, nama, dusunId, tanggalLahir },
-          })
-        : await tx.warga.create({ data: { nik, nama, dusunId, tanggalLahir } });
+      if (!id) {
+        await tx.warga.create({
+          data: {
+            nik,
+            nama,
+            dusunId,
+            tanggalLahir,
+            nilai: { createMany: { data: daftarNilai } },
+          },
+        });
+        return;
+      }
 
+      const warga = await tx.warga.update({
+        where: { id },
+        data: { nik, nama, dusunId, tanggalLahir },
+        select: {
+          id: true,
+          nilai: { select: { kriteriaId: true, nilai: true } },
+        },
+      });
+      const tersimpan = new Map(
+        warga.nilai.map((n) => [n.kriteriaId, n.nilai] as const),
+      );
+
+      // Hanya nilai yang berubah yang ditulis ulang
       for (const n of daftarNilai) {
+        if (tersimpan.get(n.kriteriaId) === n.nilai) continue;
         await tx.nilaiKriteria.upsert({
           where: {
             wargaId_kriteriaId: { wargaId: warga.id, kriteriaId: n.kriteriaId },
@@ -110,24 +132,17 @@ export async function simpanWarga(
   redirect("/admin/warga");
 }
 
-export async function hapusWarga(formData: FormData): Promise<void> {
+export async function hapusWarga(formData: FormData): Promise<HasilHapus> {
   await wajibAdmin();
 
   const parsed = idOnlySchema.safeParse({ id: teks(formData, "id") });
-  if (!parsed.success) return;
-
-  try {
-    await prisma.warga.delete({ where: { id: parsed.data.id } });
-  } catch (error) {
-    if (
-      !(
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2025"
-      )
-    ) {
-      console.error(error);
-      return;
-    }
+  if (!parsed.success) {
+    return { ok: false, error: "Data tidak dikenali. Muat ulang halaman." };
   }
-  await segarkanPerhitungan();
+
+  return jalankanHapus({
+    namaData: "Data warga",
+    hapus: () => prisma.warga.delete({ where: { id: parsed.data.id } }),
+    segarkan: segarkanPerhitungan,
+  });
 }

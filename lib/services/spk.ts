@@ -68,19 +68,42 @@ interface Kandidat {
 export async function hitungPeriode(
   periodeId: string,
 ): Promise<HasilPerhitunganPeriode | null> {
-  const periodeDb = await prisma.periode.findUnique({
-    where: { id: periodeId },
-    include: { kuota: true },
-  });
+  // Semua bacaan dikirim sekaligus agar tidak saling menunggu. Relasi diambil
+  // terpisah (bukan lewat include, yang berjalan berurutan) lalu dipasangkan di sini.
+  const [periodeDb, kuotaDb, kriteriaDb, wargaDb, nilaiDb, dusunDb] =
+    await Promise.all([
+      prisma.periode.findUnique({ where: { id: periodeId } }),
+      prisma.kuotaDusun.findMany({ where: { periodeId } }),
+      prisma.kriteria.findMany({
+        orderBy: [{ urutan: "asc" }, { kode: "asc" }],
+      }),
+      prisma.warga.findMany({
+        select: {
+          id: true,
+          nik: true,
+          nama: true,
+          dusunId: true,
+          tanggalLahir: true,
+        },
+        orderBy: { nama: "asc" },
+      }),
+      prisma.nilaiKriteria.findMany({
+        select: { wargaId: true, kriteriaId: true, nilai: true },
+      }),
+      prisma.dusun.findMany({ select: { id: true, nama: true } }),
+    ]);
   if (!periodeDb) return null;
 
-  const [kriteriaDb, wargaDb] = await Promise.all([
-    prisma.kriteria.findMany({ orderBy: [{ urutan: "asc" }, { kode: "asc" }] }),
-    prisma.warga.findMany({
-      include: { dusun: true, nilai: true },
-      orderBy: { nama: "asc" },
-    }),
-  ]);
+  const namaDusunPerId = new Map(dusunDb.map((d) => [d.id, d.nama] as const));
+  const nilaiPerWarga = new Map<string, Record<string, number>>();
+  for (const n of nilaiDb) {
+    let milik = nilaiPerWarga.get(n.wargaId);
+    if (!milik) {
+      milik = {};
+      nilaiPerWarga.set(n.wargaId, milik);
+    }
+    milik[n.kriteriaId] = n.nilai;
+  }
 
   const periode: InfoPeriode = {
     id: periodeDb.id,
@@ -115,6 +138,10 @@ export async function hitungPeriode(
   const tereliminasi: WargaTereliminasi[] = [];
 
   for (const w of wargaDb) {
+    const dusunNama = namaDusunPerId.get(w.dusunId);
+    if (dusunNama === undefined) {
+      throw new WpError(`Dusun milik warga ${w.nik} tidak ditemukan.`);
+    }
     const usia = hitungUsia(w.tanggalLahir, periode.tanggalAcuan);
 
     if (usia < periode.usiaMinimal) {
@@ -122,17 +149,14 @@ export async function hitungPeriode(
         wargaId: w.id,
         nik: w.nik,
         nama: w.nama,
-        dusunNama: w.dusun.nama,
+        dusunNama,
         usia,
         alasan: `Usia ${usia} tahun (minimal ${periode.usiaMinimal} tahun)`,
       });
       continue;
     }
 
-    const nilai: Record<string, number> = {};
-    for (const n of w.nilai) {
-      nilai[n.kriteriaId] = n.nilai;
-    }
+    const nilai = nilaiPerWarga.get(w.id) ?? {};
     const kriteriaKurang = kriteriaWp.filter((k) => {
       const v = nilai[k.id];
       return v === undefined || !Number.isFinite(v) || v <= 0;
@@ -142,7 +166,7 @@ export async function hitungPeriode(
         wargaId: w.id,
         nik: w.nik,
         nama: w.nama,
-        dusunNama: w.dusun.nama,
+        dusunNama,
         usia,
         alasan: `Nilai belum lengkap: ${kriteriaKurang.map((k) => k.kode).join(", ")}`,
       });
@@ -154,7 +178,7 @@ export async function hitungPeriode(
       nik: w.nik,
       nama: w.nama,
       dusunId: w.dusunId,
-      dusunNama: w.dusun.nama,
+      dusunNama,
       usia,
       nilai,
     });
@@ -182,7 +206,7 @@ export async function hitungPeriode(
   });
 
   const kuotaPerDusun = new Map<string, KuotaWp>(
-    periodeDb.kuota.map(
+    kuotaDb.map(
       (k) => [k.dusunId, { kuota: k.kuota, cadangan: k.cadangan }] as const,
     ),
   );

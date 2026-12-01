@@ -6,6 +6,7 @@ import {
   publikasikanPeriode,
 } from "@/app/actions/periode";
 import { ConfirmButton } from "@/components/confirm-button";
+import { FormHapus } from "@/components/form-hapus";
 import { PeriodeForm, type KuotaAwal } from "@/components/periode-form";
 import {
   Alert,
@@ -147,19 +148,14 @@ export default async function PeriodePage() {
                   <Link href={`/admin/periode/${p.id}`} className={btnSecondary}>
                     Ubah
                   </Link>
-                  <form
-                    action={hapusPeriode}
+                  <FormHapus
+                    aksi={hapusPeriode}
+                    id={p.id}
+                    judul="Hapus periode?"
+                    pesan={`Hapus periode "${p.nama}" beserta seluruh hasil perhitungannya?`}
                     className="col-span-2 sm:ml-auto"
-                  >
-                    <input type="hidden" name="id" value={p.id} />
-                    <ConfirmButton
-                      judul="Hapus periode?"
-                      pesan={`Hapus periode "${p.nama}" beserta seluruh hasil perhitungannya?`}
-                      className={`${btnDanger} w-full`}
-                    >
-                      Hapus
-                    </ConfirmButton>
-                  </form>
+                    classTombol={`${btnDanger} w-full`}
+                  />
                 </div>
               </li>
             ))}

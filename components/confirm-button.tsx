@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { DialogKonfirmasi } from "@/components/dialog-konfirmasi";
 import { Spinner } from "@/components/icons";
@@ -16,6 +16,8 @@ export function ConfirmButton({
   className,
   children,
   teksProses,
+  galat,
+  saatDitutup,
 }: {
   pesan?: string;
   judul?: string;
@@ -23,23 +25,36 @@ export function ConfirmButton({
   className: string;
   children: ReactNode;
   teksProses?: string;
+  galat?: string;
+  saatDitutup?: () => void;
 }) {
   const { pending } = useFormStatus();
   const refDialog = useRef<HTMLDialogElement>(null);
   const refBatal = useRef<HTMLButtonElement>(null);
   const sebelumnyaProses = useRef(false);
+  // Kotak baru dibuat saat diperlukan: daftar panjang tidak memuat puluhan kotak tersembunyi
+  const [dibuka, setDibuka] = useState(false);
   const teks = teksProses ?? (pesan ? "Menghapus..." : "Memproses...");
 
-  // Tutup kotak setelah proses selesai (jika barisnya belum hilang dari daftar)
+  // Setelah proses selesai: kotak ditutup bila berhasil, tetap terbuka bila gagal
   useEffect(() => {
-    if (sebelumnyaProses.current && !pending) refDialog.current?.close();
+    if (sebelumnyaProses.current && !pending) {
+      if (galat) refBatal.current?.focus();
+      else refDialog.current?.close();
+    }
     sebelumnyaProses.current = pending;
-  }, [pending]);
+  }, [pending, galat]);
 
-  function bukaKonfirmasi(): void {
+  useEffect(() => {
+    if (!dibuka) return;
     refDialog.current?.showModal();
     // Fokus awal di "Batal" agar menekan Enter tidak langsung menghapus
     refBatal.current?.focus();
+  }, [dibuka]);
+
+  function saatKotakTertutup(): void {
+    setDibuka(false);
+    saatDitutup?.();
   }
 
   function tutupKonfirmasi(): void {
@@ -50,7 +65,7 @@ export function ConfirmButton({
     <>
       <button
         type={pesan ? "button" : "submit"}
-        onClick={pesan ? bukaKonfirmasi : undefined}
+        onClick={pesan ? () => setDibuka(true) : undefined}
         aria-haspopup={pesan ? "dialog" : undefined}
         disabled={pending}
         className={`${className} gap-2 disabled:cursor-not-allowed disabled:opacity-60`}
@@ -65,7 +80,7 @@ export function ConfirmButton({
         )}
       </button>
 
-      {pesan ? (
+      {pesan && dibuka ? (
         <DialogKonfirmasi
           ref={refDialog}
           refBatal={refBatal}
@@ -74,7 +89,9 @@ export function ConfirmButton({
           labelYa={labelYa}
           teksProses={teks}
           sedangProses={pending}
+          galat={galat}
           saatBatal={tutupKonfirmasi}
+          saatDitutup={saatKotakTertutup}
         />
       ) : null}
     </>

@@ -17,7 +17,8 @@ import {
 } from "@/components/ui";
 import { PropsFilterWarga } from "@/types/warga";
 
-const JEDA_KETIK_MS = 400;
+/** Pencarian baru dikirim setelah pengguna berhenti mengetik selama jeda ini */
+const JEDA_KETIK_MS = 300;
 
 export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
   const router = useRouter();
@@ -26,6 +27,9 @@ export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
   const [dusun, setDusun] = useState<string>(dusunId);
   const pewaktu = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  // Filter yang terakhir diminta; bisa lebih baru daripada props selama hasilnya
+  // belum sampai, jadi pembanding tidak boleh memakai props
+  const diminta = useRef({ q, dusun: dusunId });
 
   function batalkanPewaktu(): void {
     if (pewaktu.current !== null) {
@@ -37,7 +41,10 @@ export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
   function terapkan(teksBaru: string, dusunBaru: string): void {
     batalkanPewaktu();
     const bersih = teksBaru.trim();
-    if (bersih === q && dusunBaru === dusunId) return;
+    if (bersih === diminta.current.q && dusunBaru === diminta.current.dusun) {
+      return;
+    }
+    diminta.current = { q: bersih, dusun: dusunBaru };
     const params = new URLSearchParams();
     if (bersih) params.set("q", bersih);
     if (dusunBaru) params.set("dusun", dusunBaru);
@@ -71,13 +78,19 @@ export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
     terapkan("", "");
   }
 
-  // perbarui state lokal jika props berubah, kecuali jika input sedang fokus
+  // Samakan isian dengan URL (mis. tombol kembali), tetapi hanya saat tidak ada
+  // pencarian yang berjalan dan tanpa menimpa teks yang sedang diketik
   useEffect(() => {
-    if (document.activeElement !== inputRef.current) {
+    if (memuat) return;
+    diminta.current = { q, dusun: dusunId };
+    if (
+      pewaktu.current === null &&
+      document.activeElement !== inputRef.current
+    ) {
       setTeks(q);
     }
     setDusun(dusunId);
-  }, [q, dusunId]);
+  }, [q, dusunId, memuat]);
 
   useEffect(() => batalkanPewaktu, []);
 
@@ -135,7 +148,6 @@ export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
       </div>
       <button
         type="submit"
-        disabled={memuat}
         className={`${btnPrimary} inline-flex items-center gap-2`}
       >
         {memuat ? <Spinner className="h-4 w-4" /> : null}

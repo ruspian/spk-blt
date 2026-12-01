@@ -4,7 +4,9 @@ import { PrintButton } from "@/components/print-button";
 import { TautanMuat } from "@/components/tautan-muat";
 import {
   Alert,
+  angkaClass,
   Badge,
+  btnSecondary,
   formatAngka,
   StatusBadge,
   tdClass,
@@ -12,6 +14,7 @@ import {
 } from "@/components/ui";
 import { BATAS_BARIS_RINGKAS } from "@/lib/services/publik";
 import { FilterPublik, HasilPublik } from "@/types/publik";
+import type { StatusKelayakan } from "@/lib/wp";
 
 export function bangunUrlPublik(
   periode: string | undefined,
@@ -28,32 +31,27 @@ export function bangunUrlPublik(
 
 function chip(aktif: boolean): string {
   const dasar =
-    "max-w-full break-words rounded-xl px-3 py-1.5 text-center text-sm font-medium sm:py-1";
+    "min-h-11 max-w-full wrap-break-word rounded-sm border px-4 py-2 text-center text-sm font-semibold transition-colors motion-reduce:transition-none";
   return aktif
-    ? `${dasar} bg-emerald-700 text-white`
-    : `${dasar} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`;
+    ? `${dasar} border-garis bg-garis text-panel`
+    : `${dasar} border-teks-redup bg-panel text-teks hover:border-garis hover:bg-strip`;
 }
 
 export function PublicHeader() {
   return (
-    <header className="no-print bg-hutan text-white shadow">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-5">
-        <div className="min-w-0">
-          <p className="text-xs uppercase tracking-widest text-emerald-200">
+    <header className="no-print border-b-2 border-garis bg-panel">
+      <div className="mx-auto max-w-5xl px-4 pb-4 pt-3 sm:pb-5">
+        <div className="flex items-center justify-between gap-3 border-b border-garis-halus pb-3">
+          <p className="min-w-0 text-sm font-semibold text-teks-redup">
             Pemerintah Desa Banuroja
           </p>
-          <h1 className="text-xl font-bold sm:text-2xl uppercase">
-            Daftar Hasil Perankingan Penerima BLT
-          </h1>
-        </div>
-        <div>
-          <Link
-            href="/"
-            className="rounded-md border border-emerald-400 px-3 py-2 text-sm text-emerald-50 hover:bg-emerald-700 sm:py-1.5"
-          >
+          <Link href="/" className={`${btnSecondary} shrink-0`}>
             Kembali
           </Link>
         </div>
+        <h1 className="mt-3 max-w-2xl font-judul text-2xl font-semibold text-teks sm:text-3xl">
+          Daftar Hasil Perankingan Penerima BLT
+        </h1>
       </div>
     </header>
   );
@@ -61,9 +59,11 @@ export function PublicHeader() {
 
 export function PublicFooter() {
   return (
-    <footer className="mx-auto max-w-5xl px-4 pb-8 text-center text-xs text-slate-500">
-      Sistem Pendukung Keputusan ini hanya sebagai alat bantu, bukan penentu
-      mutlak. Hasil perankingan dapat berubah setelah musyawarah desa.
+    <footer className="mx-auto max-w-5xl px-4 pb-8 text-center text-sm text-teks-redup">
+      <p className="border-t border-garis-halus pt-4">
+        Sistem Pendukung Keputusan ini hanya sebagai alat bantu, bukan penentu
+        mutlak. Hasil perankingan dapat berubah setelah musyawarah desa.
+      </p>
     </footer>
   );
 }
@@ -80,7 +80,7 @@ export function PublicView({
   const { periodeTerpilih } = filter;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-dvh">
       <PublicHeader />
 
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
@@ -91,7 +91,7 @@ export function PublicView({
           </Alert>
         ) : (
           <>
-            <div className="hidden border-b-2 border-slate-800 pb-2 text-center print:block">
+            <div className="hidden border-b-2 border-black pb-2 text-center print:block">
               <p className="text-xs font-semibold uppercase tracking-widest">
                 Pemerintah Desa Banuroja
               </p>
@@ -100,48 +100,51 @@ export function PublicView({
               </p>
             </div>
 
-            <div className="no-print flex sm:justify-end">
-              <PrintButton />
-            </div>
+            <div className="no-print border border-garis bg-panel">
+              <div className="space-y-4 p-4 sm:p-5">
+                <div role="group" aria-label="Pilih periode">
+                  <p className="mb-2 text-sm font-semibold text-teks">
+                    Periode
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {filter.daftarPeriode.map((p) => (
+                      <TautanMuat
+                        key={p.id}
+                        href={bangunUrlPublik(p.id, dusunId)}
+                        className={chip(p.id === periodeTerpilih.id)}
+                        aktif={p.id === periodeTerpilih.id}
+                      >
+                        {p.nama}
+                      </TautanMuat>
+                    ))}
+                  </div>
+                </div>
 
-            <section className="no-print rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="mb-2 text-sm font-semibold text-slate-700">
-                Periode
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {filter.daftarPeriode.map((p) => (
-                  <TautanMuat
-                    key={p.id}
-                    href={bangunUrlPublik(p.id, dusunId)}
-                    className={chip(p.id === periodeTerpilih.id)}
-                  >
-                    {p.nama}
-                  </TautanMuat>
-                ))}
+                <div role="group" aria-label="Pilih dusun">
+                  <p className="mb-2 text-sm font-semibold text-teks">Dusun</p>
+                  <div className="flex flex-wrap gap-2">
+                    <TautanMuat
+                      href={bangunUrlPublik(periodeTerpilih.id, undefined)}
+                      className={chip(dusunId === undefined)}
+                      aktif={dusunId === undefined}
+                    >
+                      Semua
+                    </TautanMuat>
+                    {filter.daftarDusun.map((d) => (
+                      <TautanMuat
+                        key={d.id}
+                        href={bangunUrlPublik(periodeTerpilih.id, d.id)}
+                        className={chip(dusunId === d.id)}
+                        aktif={dusunId === d.id}
+                      >
+                        {d.nama}
+                      </TautanMuat>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              <p className="mb-2 mt-4 text-sm font-semibold text-slate-700">
-                Dusun
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <TautanMuat
-                  href={bangunUrlPublik(periodeTerpilih.id, undefined)}
-                  className={chip(dusunId === undefined)}
-                >
-                  Semua
-                </TautanMuat>
-                {filter.daftarDusun.map((d) => (
-                  <TautanMuat
-                    key={d.id}
-                    href={bangunUrlPublik(periodeTerpilih.id, d.id)}
-                    className={chip(dusunId === d.id)}
-                  >
-                    {d.nama}
-                  </TautanMuat>
-                ))}
-              </div>
-
-              <p className="mt-4 text-xs text-slate-500">
+              <p className="border-t border-garis-halus bg-strip px-4 py-3 text-sm text-teks-redup sm:px-5">
                 Penilaian memakai metode Weighted Product. Hanya warga berusia
                 minimal {periodeTerpilih.usiaMinimal} tahun yang diikutkan. NIK
                 disamarkan untuk melindungi data pribadi.
@@ -149,7 +152,11 @@ export function PublicView({
                   ? ` Diperbarui ${periodeTerpilih.dihitungPada.toLocaleString("id-ID")}.`
                   : ""}
               </p>
-            </section>
+            </div>
+
+            <div className="no-print flex sm:justify-end">
+              <PrintButton />
+            </div>
 
             {isi}
           </>
@@ -160,6 +167,18 @@ export function PublicView({
     </div>
   );
 }
+
+const ARTI_STATUS: ReadonlyArray<{
+  readonly status: StatusKelayakan;
+  readonly arti: string;
+}> = [
+  { status: "SANGAT_LAYAK", arti: "Masuk kuota penerima" },
+  { status: "LAYAK", arti: "Masuk daftar cadangan" },
+  { status: "TIDAK_LAYAK", arti: "Di luar kuota dan cadangan" },
+];
+
+const kartuHasil = "border border-garis-halus bg-panel p-3 sm:p-5";
+const judulBagian = "font-judul text-lg font-semibold text-teks";
 
 export function PublicHasil({
   hasil,
@@ -182,12 +201,12 @@ export function PublicHasil({
   return (
     <>
       {hasil.kriteria.length > 0 ? (
-        <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="mb-3 text-base font-semibold text-slate-900">
+        <section className={kartuHasil}>
+          <h2 className={`mb-2 md:mb-3 ${judulBagian}`}>
             Kriteria &amp; bobot penilaian
           </h2>
           <div className="overflow-x-auto">
-            <table className="tabel-kartu min-w-full">
+            <table className="tabel-bobot min-w-full">
               <thead>
                 <tr>
                   <th className={thClass}>Kode</th>
@@ -199,20 +218,20 @@ export function PublicHasil({
               <tbody>
                 {hasil.kriteria.map((k) => (
                   <tr key={k.kode}>
-                    <td className={tdClass} data-label="Kode">
+                    <td className={`${tdClass} k-urut ${angkaClass}`}>
                       {k.kode}
                     </td>
-                    <td className={tdClass} data-label="Kriteria">
+                    <td className={`${tdClass} k-nama font-medium`}>
                       {k.nama}
                     </td>
-                    <td className={tdClass} data-label="Sifat">
+                    <td className={`${tdClass} k-sifat`}>
                       <Badge
                         warna={k.sifat === "BENEFIT" ? "emerald" : "amber"}
                       >
                         {k.sifat === "BENEFIT" ? "Benefit" : "Cost"}
                       </Badge>
                     </td>
-                    <td className={tdClass} data-label="Bobot">
+                    <td className={`${tdClass} k-nilai ${angkaClass}`}>
                       {formatAngka(k.bobotNormal * 100, 1)}%
                     </td>
                   </tr>
@@ -223,29 +242,35 @@ export function PublicHasil({
         </section>
       ) : null}
 
+      <dl className="no-print grid gap-x-4 gap-y-2 px-1 text-sm sm:grid-cols-3">
+        {ARTI_STATUS.map((item) => (
+          <div key={item.status} className="flex items-center gap-2">
+            <dt className="w-32 shrink-0 sm:w-auto">
+              <StatusBadge cap status={item.status} />
+            </dt>
+            <dd className="min-w-0 text-teks-redup">{item.arti}</dd>
+          </div>
+        ))}
+      </dl>
+
       {hasil.kelompok.map((grup) => (
-        <section
-          key={grup.dusunId}
-          className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"
-        >
-          <div className="mb-3">
-            <h2 className="text-base font-semibold text-slate-900">
-              {grup.dusunNama}
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Kuota penerima: {grup.kuota} orang · Cadangan:{" "}
-              {grup.kuotaCadangan} orang
+        <section key={grup.dusunId} className={kartuHasil}>
+          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-garis pb-2 md:mb-3">
+            <h2 className={judulBagian}>{grup.dusunNama}</h2>
+            <p className="flex flex-wrap gap-x-4 text-sm text-teks-redup">
+              <span>Kuota penerima: {grup.kuota} orang</span>
+              <span>Cadangan: {grup.kuotaCadangan} orang</span>
             </p>
           </div>
           {grup.baris.length === 0 ? (
-            <p className="text-sm text-slate-500">
+            <p className="py-2 text-sm text-teks-redup">
               Belum ada data untuk dusun ini.
             </p>
           ) : (
-            <table className="tabel-kartu min-w-full">
+            <table className="tabel-peringkat min-w-full">
               <thead>
                 <tr>
-                  <th className={thClass}>Peringkat</th>
+                  <th className={`${thClass} w-24`}>Peringkat</th>
                   <th className={thClass}>Nama</th>
                   <th className={thClass}>NIK</th>
                   <th className={thClass}>Nilai preferensi (V)</th>
@@ -253,33 +278,42 @@ export function PublicHasil({
                 </tr>
               </thead>
               <tbody>
-                {grup.baris.map((b) => (
-                  <tr key={b.id}>
-                    <td className={tdClass} data-label="Peringkat">
-                      {b.peringkatDusun}
-                    </td>
-                    <td className={`${tdClass} font-medium`} data-label="Nama">
-                      {b.nama}
-                    </td>
-                    <td
-                      className={`${tdClass} font-mono text-xs`}
-                      data-label="NIK"
+                {grup.baris.map((b, i) => {
+                  const berikut = grup.baris[i + 1];
+                  const gantiStatus =
+                    berikut !== undefined && berikut.status !== b.status;
+                  return (
+                    <tr
+                      key={b.id}
+                      className={gantiStatus ? "batas-status" : undefined}
                     >
-                      {b.nikTersamar}
-                    </td>
-                    <td className={tdClass} data-label="Nilai preferensi (V)">
-                      {formatAngka(b.vektorV, 6)}
-                    </td>
-                    <td className={tdClass} data-label="Status">
-                      <StatusBadge status={b.status} />
-                    </td>
-                  </tr>
-                ))}
+                      <td
+                        className={`${tdClass} k-urut text-base font-semibold ${angkaClass}`}
+                      >
+                        {b.peringkatDusun}
+                      </td>
+                      <td className={`${tdClass} k-nama font-semibold`}>
+                        {b.nama}
+                      </td>
+                      <td
+                        className={`${tdClass} k-nik whitespace-nowrap text-xs text-teks-redup ${angkaClass}`}
+                      >
+                        {b.nikTersamar}
+                      </td>
+                      <td className={`${tdClass} k-nilai ${angkaClass}`}>
+                        {formatAngka(b.vektorV, 6)}
+                      </td>
+                      <td className={`${tdClass} k-status`}>
+                        <StatusBadge cap status={b.status} />
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           )}
           {grup.totalBaris > grup.baris.length ? (
-            <p className="no-print mt-3 text-xs text-slate-500">
+            <p className="no-print mt-3 text-sm text-teks-redup">
               Menampilkan {grup.baris.length} dari {grup.totalBaris} warga di{" "}
               {grup.dusunNama}.
             </p>
@@ -291,7 +325,7 @@ export function PublicHasil({
         <div className="no-print flex justify-center">
           <TautanMuat
             href={bangunUrlPublik(periodeId, dusunId, true)}
-            className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className={btnSecondary}
           >
             Tampilkan seluruh peringkat
           </TautanMuat>
@@ -301,7 +335,7 @@ export function PublicHasil({
         <div className="no-print flex justify-center">
           <TautanMuat
             href={bangunUrlPublik(periodeId, dusunId, false)}
-            className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className={btnSecondary}
           >
             Tampilkan ringkas
           </TautanMuat>

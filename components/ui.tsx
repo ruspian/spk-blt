@@ -120,11 +120,21 @@ export function labelStatus(status: StatusKelayakan): string {
   return LABEL_STATUS[status];
 }
 
-export function StatusBadge({ status }: { status: StatusKelayakan }) {
+export function StatusBadge({
+  status,
+  cap = false,
+}: {
+  status: StatusKelayakan;
+  /** Tampilan cap stempel berhuruf piksel; saat dicetak kembali ke huruf biasa */
+  cap?: boolean;
+}) {
+  const bentuk = cap
+    ? "border-2 px-1.5 font-piksel text-sm leading-5 md:px-2 md:text-[0.95rem] print:border print:px-2 print:font-ui print:text-xs"
+    : "border px-2 py-0.5 text-xs";
   return (
     <span
       // Saat dicetak warna latar sering dimatikan browser, jadi pakai hitam di atas putih
-      className={`inline-flex whitespace-nowrap rounded-sm border px-2 py-0.5 text-xs font-semibold print:border-black print:bg-transparent print:text-black ${WARNA_STATUS[status]}`}
+      className={`inline-flex whitespace-nowrap rounded-sm font-semibold print:border-black print:bg-transparent print:text-black ${bentuk} ${WARNA_STATUS[status]}`}
     >
       {LABEL_STATUS[status]}
     </span>

@@ -4,7 +4,7 @@ import { LoadingShell } from "@/components/skeleton";
 
 export default function Loading() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-dvh">
       <PublicHeader />
       <LoadingShell label="Memuat data bansos...">
         <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">

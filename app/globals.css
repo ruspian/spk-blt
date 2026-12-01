@@ -178,6 +178,94 @@ video {
   }
 }
 
+/* ---------- Halaman publik: baris ringkas ala buku register di HP ----------
+   Tabelnya tetap <table>; di layar >= 768px dan saat dicetak tampil sebagai tabel. */
+@media screen and (max-width: 767px) {
+  table.tabel-peringkat,
+  .tabel-peringkat tbody,
+  table.tabel-bobot,
+  .tabel-bobot tbody {
+    display: block;
+    width: 100%;
+  }
+  .tabel-peringkat thead,
+  .tabel-bobot thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tabel-peringkat tr,
+  .tabel-bobot tr {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+    row-gap: 0.125rem;
+    align-items: center;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--color-garis-halus);
+  }
+  .tabel-peringkat tr {
+    grid-template-areas:
+      "urut nama status"
+      "urut nik nilai";
+  }
+  .tabel-bobot tr {
+    grid-template-areas:
+      "urut nama nilai"
+      "urut sifat nilai";
+  }
+  .tabel-peringkat td,
+  .tabel-bobot td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tabel-peringkat td.k-urut,
+  .tabel-bobot td.k-urut {
+    grid-area: urut;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    border-right: 1px solid var(--color-garis-halus);
+  }
+  .k-nama {
+    grid-area: nama;
+  }
+  .k-status {
+    grid-area: status;
+    justify-self: end;
+  }
+  .k-nik {
+    grid-area: nik;
+  }
+  .k-sifat {
+    grid-area: sifat;
+  }
+  .k-nilai {
+    grid-area: nilai;
+    justify-self: end;
+  }
+  /* Kepala kolom disembunyikan di HP, jadi nilai V diberi awalan */
+  .tabel-peringkat td.k-nilai::before {
+    content: "V ";
+    color: var(--color-teks-redup);
+  }
+  .tabel-peringkat tr.batas-status {
+    border-bottom: 2px solid var(--color-garis);
+  }
+}
+/* Garis tebal di tempat status berganti (batas kuota dan batas cadangan) */
+@media print, screen and (min-width: 768px) {
+  .tabel-peringkat tr.batas-status > td {
+    border-bottom: 2px solid var(--color-garis);
+  }
+}
+
 /* ---------- Cetak / Simpan sebagai PDF ---------- */
 @page {
   size: A4;

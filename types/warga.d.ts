@@ -2,6 +2,8 @@ export interface SearchParamsWarga {
   q?: string;
   dusun?: string;
   hal?: string;
+  /** "gagal" bila hitung ulang gagal sesudah menyimpan */
+  hitung?: string;
 }
 
 export interface PropsFilterWarga {

@@ -17,7 +17,7 @@ middleware.ts               Proteksi /admin/*
 app/actions/*.ts            Server Actions: kriteria, warga, periode, login/logout
 app/admin/*                 Dashboard & manajemen
 app/page.tsx                Halaman sambutan (/) dengan tombol ke data bansos
-app/cek-bansos              Halaman publik transparansi (tanpa login)
+app/cek-penerima            Halaman publik transparansi (tanpa login)
 app/**/loading.tsx          Skeleton tiap halaman (tampil seketika saat berpindah halaman)
 components/admin-shell.tsx  Sidebar admin (menetap di desktop, menu geser di HP)
 scripts/uji-wp.ts           Uji logika WP tanpa database
@@ -64,7 +64,7 @@ npm run dev
 ```
 
 - Beranda (sambutan untuk warga): http://localhost:3000/
-- Data bansos (publik): http://localhost:3000/cek-bansos
+- Data bansos (publik): http://localhost:3000/cek-penerima
 - Admin: http://localhost:3000/login
 
 ### 5. Alur pemakaian
@@ -73,7 +73,7 @@ npm run dev
 2. **Kriteria** → ubah/tambah kriteria & bobot kapan saja; bobot dinormalisasi ulang otomatis.
 3. **Data Warga** → input NIK, dusun, tanggal lahir, dan nilai tiap kriteria (angka > 0, mis. skala 1–5).
 4. **Dashboard** → lihat bobot ternormalisasi, Vektor S/V, peringkat per dusun, dan warga yang tereliminasi (usia/nilai).
-5. **Periode** → klik **Publikasikan** agar hasil tampil di `/cek-bansos`.
+5. **Periode** → klik **Publikasikan** agar hasil tampil di `/cek-penerima`.
 6. **Cetak PDF** → tombol *Laporan PDF* (Dashboard / Periode) membuka laporan lengkap berkop desa dengan kolom tanda tangan; halaman publik juga punya tombol *Cetak / Simpan PDF*. Di dialog cetak browser pilih printer **Simpan sebagai PDF** (ukuran A4).
 
 ## Pemeriksaan kualitas
@@ -91,7 +91,7 @@ npm run lint         # ESLint: @typescript-eslint/no-explicit-any = error
 ## Catatan desain
 
 - **Loading**: berpindah halaman menampilkan skeleton lewat `loading.tsx`; menu sidebar dan tombol utama menampilkan spinner selama memuat; semua tombol aksi (hitung ulang, publikasikan, hapus, keluar) nonaktif dan berspinner selama diproses.
-- **Filter tanpa "kedip"**: kolom cari/dusun di Data Warga memakai navigasi klien (cari otomatis 0,4 detik setelah berhenti mengetik), kolom tetap di layar dan hanya daftarnya yang menampilkan skeleton lewat `<Suspense key=...>`. Tombol halaman/periode/dusun menampilkan spinner begitu diklik.
+- **Filter tanpa "kedip"**: kolom cari/dusun di Data Warga memakai navigasi klien (cari otomatis 0,3 detik setelah berhenti mengetik), kolom tetap di layar dan hanya daftarnya yang menampilkan skeleton lewat `<Suspense key=...>`. Tombol halaman/periode/dusun menampilkan spinner begitu diklik.
 - **Performa**: dashboard dan halaman publik menampilkan 50 baris pertama per dusun (penerima + cadangan selalu tampil); sisanya lewat tombol *Tampilkan semua*. Halaman publik hanya mengambil nama/NIK untuk baris yang tampil. Laporan PDF tetap memuat semua baris. Untuk kecepatan sebenarnya, jalankan `npm run build && npm run start` — `npm run dev` jauh lebih lambat karena mengompilasi tiap halaman saat pertama dibuka.
 - **Tampilan HP**: di layar < 768px daftar (kriteria, warga, periode, peringkat publik) tampil sebagai kartu; tabel analitis lebar (dashboard, laporan) bisa digeser ke samping di dalam kartunya sehingga halaman tidak melebar. Input memakai ukuran font 16px agar iOS tidak memperbesar layar saat mengetik.
 - **Nilai kriteria** harus > 0 karena WP memakai pemangkatan (pangkat negatif untuk cost).

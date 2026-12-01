@@ -6,7 +6,9 @@ import {
   publikasikanPeriode,
 } from "@/app/actions/periode";
 import { ConfirmButton } from "@/components/confirm-button";
+import { FormAksi, GrupAksi } from "@/components/form-aksi";
 import { FormHapus } from "@/components/form-hapus";
+import { PeringatanHitung } from "@/components/peringatan-hitung";
 import { PeriodeForm, type KuotaAwal } from "@/components/periode-form";
 import {
   Alert,
@@ -26,7 +28,12 @@ export const dynamic = "force-dynamic";
 const KUOTA_USULAN: ReadonlyArray<number> = [3, 3, 4, 4];
 const CADANGAN_USULAN = 2; // usulan awal jumlah cadangan per dusun
 
-export default async function PeriodePage() {
+export default async function PeriodePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ hitung?: string }>;
+}) {
+  const { hitung } = await searchParams;
   const [daftarPeriode, dusun] = await Promise.all([
     prisma.periode.findMany({
       orderBy: [{ tahun: "desc" }, { createdAt: "desc" }],
@@ -54,6 +61,8 @@ export default async function PeriodePage() {
         judul="Periode Penyaluran & Kuota"
         deskripsi="Satu periode aktif dipakai untuk perhitungan otomatis. Hasil baru tampil di halaman publik setelah periode dipublikasikan."
       />
+
+      {hitung === "gagal" ? <PeringatanHitung /> : null}
 
       <Card className="mb-5">
         {daftarPeriode.length === 0 ? (
@@ -105,43 +114,47 @@ export default async function PeriodePage() {
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-                  {!p.aktif ? (
-                    <form action={aktifkanPeriode} className="col-span-2">
+                  <GrupAksi>
+                    {!p.aktif ? (
+                      <FormAksi aksi={aktifkanPeriode}>
+                        <input type="hidden" name="id" value={p.id} />
+                        <ConfirmButton
+                          className={`${btnSecondary} col-span-2`}
+                          teksProses="Mengaktifkan..."
+                        >
+                          Aktifkan
+                        </ConfirmButton>
+                      </FormAksi>
+                    ) : null}
+                    <FormAksi aksi={publikasikanPeriode}>
+                      <input type="hidden" name="id" value={p.id} />
+                      <input
+                        type="hidden"
+                        name="tampilkan"
+                        value={p.dipublikasikan ? "0" : "1"}
+                      />
+                      <ConfirmButton
+                        // Hanya langkah lanjutan periode aktif yang ditonjolkan
+                        className={
+                          p.aktif && !p.dipublikasikan
+                            ? btnPrimary
+                            : btnSecondary
+                        }
+                        teksProses="Memproses..."
+                      >
+                        {p.dipublikasikan ? "Sembunyikan" : "Publikasikan"}
+                      </ConfirmButton>
+                    </FormAksi>
+                    <FormAksi aksi={hitungUlangPeriode}>
                       <input type="hidden" name="id" value={p.id} />
                       <ConfirmButton
-                        className={`${btnSecondary} w-full`}
-                        teksProses="Mengaktifkan..."
+                        className={btnSecondary}
+                        teksProses="Menghitung..."
                       >
-                        Aktifkan
+                        Hitung ulang
                       </ConfirmButton>
-                    </form>
-                  ) : null}
-                  <form action={publikasikanPeriode}>
-                    <input type="hidden" name="id" value={p.id} />
-                    <input
-                      type="hidden"
-                      name="tampilkan"
-                      value={p.dipublikasikan ? "0" : "1"}
-                    />
-                    <ConfirmButton
-                      // Hanya langkah lanjutan periode aktif yang ditonjolkan
-                      className={`${
-                        p.aktif && !p.dipublikasikan ? btnPrimary : btnSecondary
-                      } w-full`}
-                      teksProses="Memproses..."
-                    >
-                      {p.dipublikasikan ? "Sembunyikan" : "Publikasikan"}
-                    </ConfirmButton>
-                  </form>
-                  <form action={hitungUlangPeriode}>
-                    <input type="hidden" name="id" value={p.id} />
-                    <ConfirmButton
-                      className={`${btnSecondary} w-full`}
-                      teksProses="Menghitung..."
-                    >
-                      Hitung ulang
-                    </ConfirmButton>
-                  </form>
+                    </FormAksi>
+                  </GrupAksi>
                   <Link href={`/admin/laporan/${p.id}`} className={btnSecondary}>
                     Laporan PDF
                   </Link>

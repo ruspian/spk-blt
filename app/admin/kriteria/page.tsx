@@ -2,6 +2,7 @@ import Link from "next/link";
 import { hapusKriteria } from "@/app/actions/kriteria";
 import { FormHapus } from "@/components/form-hapus";
 import { KriteriaForm } from "@/components/kriteria-form";
+import { PeringatanHitung } from "@/components/peringatan-hitung";
 import {
   angkaClass,
   Badge,
@@ -18,7 +19,12 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-export default async function KriteriaPage() {
+export default async function KriteriaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ hitung?: string }>;
+}) {
+  const { hitung } = await searchParams;
   const daftar = await prisma.kriteria.findMany({
     orderBy: [{ urutan: "asc" }, { kode: "asc" }],
   });
@@ -30,6 +36,8 @@ export default async function KriteriaPage() {
         judul="Kriteria Penilaian"
         deskripsi="Tambah, ubah, atau hapus kriteria kapan saja. Bobot dinormalisasi ulang otomatis dan peringkat periode aktif diperbarui seketika."
       />
+
+      {hitung === "gagal" ? <PeringatanHitung /> : null}
 
       <Card className="mb-5">
         <div className="overflow-x-auto">

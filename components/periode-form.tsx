@@ -14,6 +14,7 @@ import {
   labelClass,
 } from "@/components/ui";
 import type { ActionResult } from "@/lib/action-result";
+import { pasangTahanIsian, tahanIsianBilaGagal } from "@/lib/tahan-isian";
 
 export interface KuotaAwal {
   readonly kuota: number;
@@ -43,7 +44,12 @@ export function PeriodeForm({
   const sedangMengubah = awal.id !== undefined;
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form
+      action={formAction}
+      ref={pasangTahanIsian}
+      {...tahanIsianBilaGagal(state)}
+      className="space-y-5"
+    >
       {awal.id ? <input type="hidden" name="id" value={awal.id} /> : null}
 
       {state && !state.ok ? <Alert jenis="error">{state.error}</Alert> : null}

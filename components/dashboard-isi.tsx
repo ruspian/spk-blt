@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { hitungUlangPeriode } from "@/app/actions/periode";
 import { GulirKeBagian } from "@/components/gulir-ke-bagian";
+import { FormAksi, GrupAksi } from "@/components/form-aksi";
 import { SubmitButton } from "@/components/submit-button";
 import { TautanMuat } from "@/components/tautan-muat";
 import {
@@ -142,12 +143,14 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
             >
               Laporan PDF
             </Link>
-            <form action={hitungUlangPeriode}>
-              <input type="hidden" name="id" value={hasil.periode.id} />
-              <SubmitButton teksProses="Menghitung..." className={btnPrimary}>
-                Hitung ulang &amp; simpan
-              </SubmitButton>
-            </form>
+            <GrupAksi>
+              <FormAksi aksi={hitungUlangPeriode}>
+                <input type="hidden" name="id" value={hasil.periode.id} />
+                <SubmitButton teksProses="Menghitung..." className={btnPrimary}>
+                  Hitung ulang &amp; simpan
+                </SubmitButton>
+              </FormAksi>
+            </GrupAksi>
           </>
         }
       />

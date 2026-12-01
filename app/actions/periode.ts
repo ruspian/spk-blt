@@ -10,6 +10,8 @@ import { jalankanHapus } from "@/lib/hapus";
 import { prisma } from "@/lib/prisma";
 import { hitungUlangDanSimpan } from "@/lib/services/spk";
 import { idOnlySchema, kuotaSchema, periodeSchema } from "@/lib/validation";
+import { WpError } from "@/lib/wp";
+import type { HasilAksi } from "@/types/aksi";
 import type { HasilHapus } from "@/types/hapus";
 import { KuotaInput } from "@/types/action.priode";
 
@@ -71,8 +73,9 @@ export async function simpanPeriode(
 
   const { id, nama, tahun, tanggalAcuan, usiaMinimal } = parsed.data;
 
+  let periodeId: string;
   try {
-    const periodeId = await prisma.$transaction(async (tx) => {
+    periodeId = await prisma.$transaction(async (tx) => {
       let idPeriode: string;
       if (id) {
         const diubah = await tx.periode.update({
@@ -110,9 +113,6 @@ export async function simpanPeriode(
       }
       return idPeriode;
     });
-
-    await hitungUlangDanSimpan(periodeId);
-    segarkanHalamanPeriode();
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -124,14 +124,36 @@ export async function simpanPeriode(
     return gagal("Terjadi kesalahan pada server. Coba lagi.");
   }
 
-  redirect("/admin/periode");
+  // Datanya sudah tersimpan: kegagalan di sini tidak boleh tampak seperti gagal simpan
+  let terhitung = true;
+  try {
+    await hitungUlangDanSimpan(periodeId);
+  } catch (error) {
+    console.error(error);
+    terhitung = false;
+  }
+  segarkanHalamanPeriode();
+  redirect(terhitung ? "/admin/periode" : "/admin/periode?hitung=gagal");
 }
 
-export async function aktifkanPeriode(formData: FormData): Promise<void> {
+/** Pesan WpError aman dan berguna bagi admin; galat lain hanya masuk log */
+function penyebab(error: unknown): string {
+  console.error(error);
+  return error instanceof WpError
+    ? error.message
+    : "Ada gangguan pada server atau database. Coba lagi sebentar lagi.";
+}
+
+const ID_TIDAK_DIKENALI: HasilAksi = {
+  ok: false,
+  error: "Data tidak dikenali. Muat ulang halaman.",
+};
+
+export async function aktifkanPeriode(formData: FormData): Promise<HasilAksi> {
   await wajibAdmin();
 
   const parsed = idOnlySchema.safeParse({ id: teks(formData, "id") });
-  if (!parsed.success) return;
+  if (!parsed.success) return ID_TIDAK_DIKENALI;
   const { id } = parsed.data;
 
   try {
@@ -142,19 +164,30 @@ export async function aktifkanPeriode(formData: FormData): Promise<void> {
       }),
       prisma.periode.update({ where: { id }, data: { aktif: true } }),
     ]);
+  } catch (error) {
+    return { ok: false, error: `Periode belum diaktifkan. ${penyebab(error)}` };
+  }
+
+  try {
     await hitungUlangDanSimpan(id);
   } catch (error) {
-    console.error(error);
-    return;
+    segarkanHalamanPeriode(); // periodenya sudah berganti
+    return {
+      ok: false,
+      error: `Periode sudah diaktifkan, tetapi peringkatnya belum dihitung ulang. Tekan Hitung ulang. ${penyebab(error)}`,
+    };
   }
   segarkanHalamanPeriode();
+  return { ok: true };
 }
 
-export async function publikasikanPeriode(formData: FormData): Promise<void> {
+export async function publikasikanPeriode(
+  formData: FormData,
+): Promise<HasilAksi> {
   await wajibAdmin();
 
   const parsed = idOnlySchema.safeParse({ id: teks(formData, "id") });
-  if (!parsed.success) return;
+  if (!parsed.success) return ID_TIDAK_DIKENALI;
   const { id } = parsed.data;
   const tampilkan = teks(formData, "tampilkan") === "1";
 
@@ -167,25 +200,33 @@ export async function publikasikanPeriode(formData: FormData): Promise<void> {
       data: { dipublikasikan: tampilkan },
     });
   } catch (error) {
-    console.error(error);
-    return;
+    return {
+      ok: false,
+      error: `Periode belum ${tampilkan ? "dipublikasikan" : "disembunyikan"}. ${penyebab(error)}`,
+    };
   }
   segarkanHalamanPeriode();
+  return { ok: true };
 }
 
-export async function hitungUlangPeriode(formData: FormData): Promise<void> {
+export async function hitungUlangPeriode(
+  formData: FormData,
+): Promise<HasilAksi> {
   await wajibAdmin();
 
   const parsed = idOnlySchema.safeParse({ id: teks(formData, "id") });
-  if (!parsed.success) return;
+  if (!parsed.success) return ID_TIDAK_DIKENALI;
 
   try {
     await hitungUlangDanSimpan(parsed.data.id);
   } catch (error) {
-    console.error(error);
-    return;
+    return {
+      ok: false,
+      error: `Peringkat belum berhasil dihitung ulang. ${penyebab(error)}`,
+    };
   }
   segarkanHalamanPeriode();
+  return { ok: true };
 }
 
 export async function hapusPeriode(formData: FormData): Promise<HasilHapus> {

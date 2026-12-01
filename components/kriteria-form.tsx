@@ -12,6 +12,7 @@ import {
   labelClass,
 } from "@/components/ui";
 import type { ActionResult } from "@/lib/action-result";
+import { pasangTahanIsian, tahanIsianBilaGagal } from "@/lib/tahan-isian";
 import { KriteriaAwal } from "@/types/kriteria";
 
 export function KriteriaForm({ awal }: { awal?: KriteriaAwal }) {
@@ -22,7 +23,12 @@ export function KriteriaForm({ awal }: { awal?: KriteriaAwal }) {
   const galat = state && !state.ok ? state.fieldErrors : undefined;
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form
+      action={formAction}
+      ref={pasangTahanIsian}
+      {...tahanIsianBilaGagal(state)}
+      className="space-y-4"
+    >
       {awal ? <input type="hidden" name="id" value={awal.id} /> : null}
 
       {state && !state.ok ? <Alert jenis="error">{state.error}</Alert> : null}

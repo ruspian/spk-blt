@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { FilterWarga } from "@/components/filter-warga";
+import { PeringatanHitung } from "@/components/peringatan-hitung";
 import { LoadingShell } from "@/components/skeleton";
 import { SkeletonDaftarWarga } from "@/components/skeleton-halaman";
 import { btnPrimary, Card, PageHeader } from "@/components/ui";
@@ -48,6 +49,8 @@ export default async function WargaPage({
           </Link>
         }
       />
+
+      {sp.hitung === "gagal" ? <PeringatanHitung /> : null}
 
       <Card className="mb-5">
         <FilterWarga q={q} dusunId={dusunId} daftarDusun={daftarDusun} />

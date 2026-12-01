@@ -16,6 +16,8 @@ export function ConfirmButton({
   className,
   children,
   teksProses,
+  galat,
+  saatDitutup,
 }: {
   pesan?: string;
   judul?: string;
@@ -23,6 +25,8 @@ export function ConfirmButton({
   className: string;
   children: ReactNode;
   teksProses?: string;
+  galat?: string;
+  saatDitutup?: () => void;
 }) {
   const { pending } = useFormStatus();
   const refDialog = useRef<HTMLDialogElement>(null);
@@ -30,11 +34,14 @@ export function ConfirmButton({
   const sebelumnyaProses = useRef(false);
   const teks = teksProses ?? (pesan ? "Menghapus..." : "Memproses...");
 
-  // Tutup kotak setelah proses selesai (jika barisnya belum hilang dari daftar)
+  // Setelah proses selesai: kotak ditutup bila berhasil, tetap terbuka bila gagal
   useEffect(() => {
-    if (sebelumnyaProses.current && !pending) refDialog.current?.close();
+    if (sebelumnyaProses.current && !pending) {
+      if (galat) refBatal.current?.focus();
+      else refDialog.current?.close();
+    }
     sebelumnyaProses.current = pending;
-  }, [pending]);
+  }, [pending, galat]);
 
   function bukaKonfirmasi(): void {
     refDialog.current?.showModal();
@@ -74,7 +81,9 @@ export function ConfirmButton({
           labelYa={labelYa}
           teksProses={teks}
           sedangProses={pending}
+          galat={galat}
           saatBatal={tutupKonfirmasi}
+          saatDitutup={saatDitutup}
         />
       ) : null}
     </>

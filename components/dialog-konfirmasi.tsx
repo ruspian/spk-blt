@@ -17,7 +17,9 @@ export function DialogKonfirmasi({
   labelYa,
   teksProses,
   sedangProses,
+  galat,
   saatBatal,
+  saatDitutup,
 }: {
   ref: Ref<HTMLDialogElement>;
   refBatal: Ref<HTMLButtonElement>;
@@ -26,7 +28,11 @@ export function DialogKonfirmasi({
   labelYa: string;
   teksProses: string;
   sedangProses: boolean;
+  /** Pesan gagal dari percobaan terakhir */
+  galat?: string;
   saatBatal: () => void;
+  /** Dipanggil setiap kotak tertutup: tombol Batal, Esc, atau klik latar */
+  saatDitutup?: () => void;
 }) {
   const idJudul = useId();
   const idPesan = useId();
@@ -49,6 +55,7 @@ export function DialogKonfirmasi({
       aria-labelledby={idJudul}
       aria-describedby={idPesan}
       onCancel={saatEsc}
+      onClose={saatDitutup}
       onClick={saatKlikLatar}
       className="dialog-konfirmasi no-print m-auto max-h-[calc(100dvh-2rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-sm border-2 border-garis bg-panel p-0 text-left text-teks"
     >
@@ -75,6 +82,15 @@ export function DialogKonfirmasi({
           </p>
         </div>
 
+        {galat && !sedangProses ? (
+          <p
+            role="alert"
+            className="mt-3 wrap-break-word border-2 border-karat bg-latar p-3 text-sm font-semibold text-teks"
+          >
+            {galat}
+          </p>
+        ) : null}
+
         <div className="mt-5 flex flex-col-reverse gap-2 border-t border-garis-halus pt-4 sm:flex-row sm:justify-end">
           <button
             ref={refBatal}
@@ -95,6 +111,8 @@ export function DialogKonfirmasi({
                 <Spinner />
                 <span>{teksProses}</span>
               </>
+            ) : galat ? (
+              "Coba lagi"
             ) : (
               labelYa
             )}

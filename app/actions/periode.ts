@@ -6,9 +6,11 @@ import { redirect } from "next/navigation";
 import { gagal, type ActionResult } from "@/lib/action-result";
 import { teks, teksOpsional } from "@/lib/form";
 import { wajibAdmin } from "@/lib/guard";
+import { jalankanHapus } from "@/lib/hapus";
 import { prisma } from "@/lib/prisma";
 import { hitungUlangDanSimpan } from "@/lib/services/spk";
 import { idOnlySchema, kuotaSchema, periodeSchema } from "@/lib/validation";
+import type { HasilHapus } from "@/types/hapus";
 import { KuotaInput } from "@/types/action.priode";
 
 function segarkanHalamanPeriode(): void {
@@ -186,24 +188,17 @@ export async function hitungUlangPeriode(formData: FormData): Promise<void> {
   segarkanHalamanPeriode();
 }
 
-export async function hapusPeriode(formData: FormData): Promise<void> {
+export async function hapusPeriode(formData: FormData): Promise<HasilHapus> {
   await wajibAdmin();
 
   const parsed = idOnlySchema.safeParse({ id: teks(formData, "id") });
-  if (!parsed.success) return;
-
-  try {
-    await prisma.periode.delete({ where: { id: parsed.data.id } });
-  } catch (error) {
-    if (
-      !(
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2025"
-      )
-    ) {
-      console.error(error);
-      return;
-    }
+  if (!parsed.success) {
+    return { ok: false, error: "Data tidak dikenali. Muat ulang halaman." };
   }
-  segarkanHalamanPeriode();
+
+  return jalankanHapus({
+    namaData: "Periode",
+    hapus: () => prisma.periode.delete({ where: { id: parsed.data.id } }),
+    segarkan: segarkanHalamanPeriode,
+  });
 }

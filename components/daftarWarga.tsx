@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { hapusWarga } from "@/app/actions/warga";
-import { ConfirmButton } from "@/components/confirm-button";
+import { FormHapus } from "@/components/form-hapus";
 import { TautanMuat } from "@/components/tautan-muat";
 import {
   angkaClass,
   Badge,
-  btnDanger,
   btnSecondary,
   Card,
   selRapatClass,
@@ -139,16 +138,12 @@ export default async function DaftarWarga({
                         >
                           Ubah
                         </Link>
-                        <form action={hapusWarga}>
-                          <input type="hidden" name="id" value={w.id} />
-                          <ConfirmButton
-                            judul="Hapus data warga?"
-                            pesan={`Hapus data ${w.nama} (${w.nik})?`}
-                            className={btnDanger}
-                          >
-                            Hapus
-                          </ConfirmButton>
-                        </form>
+                        <FormHapus
+                          aksi={hapusWarga}
+                          id={w.id}
+                          judul="Hapus data warga?"
+                          pesan={`Hapus data ${w.nama} (${w.nik})?`}
+                        />
                       </div>
                     </td>
                   </tr>

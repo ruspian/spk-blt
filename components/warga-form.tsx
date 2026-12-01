@@ -9,6 +9,7 @@ import {
   btnSecondary,
   FieldError,
   inputClass,
+  judulBagianClass,
   labelClass,
 } from "@/components/ui";
 import type { ActionResult } from "@/lib/action-result";
@@ -108,10 +109,10 @@ export function WargaForm({
       </div>
 
       <div>
-        <h2 className="mb-1 text-sm font-semibold text-slate-800">
+        <h2 className={`mb-1 border-t border-garis-halus pt-4 ${judulBagianClass}`}>
           Nilai kriteria
         </h2>
-        <p className="mb-3 text-xs text-slate-500">
+        <p className="mb-3 max-w-3xl text-sm text-teks-redup">
           Isi semua nilai dengan angka lebih besar dari 0 (mis. skala 1–5).
           Warga dengan nilai yang belum lengkap tidak diikutkan dalam
           perhitungan.
@@ -125,10 +126,10 @@ export function WargaForm({
             {kriteria.map((k) => {
               const kunci = `nilai_${k.id}`;
               return (
-                <div key={k.id}>
+                <div key={k.id} className="flex flex-col justify-end">
                   <label htmlFor={kunci} className={labelClass}>
                     {k.kode} — {k.nama}{" "}
-                    <span className="text-xs font-normal text-slate-500">
+                    <span className="text-xs font-normal text-teks-redup">
                       ({k.sifat === "BENEFIT" ? "benefit" : "cost"})
                     </span>
                   </label>

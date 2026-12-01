@@ -149,6 +149,8 @@ video {
   }
   .tabel-kartu td::before {
     content: attr(data-label);
+    /* Label tetap huruf baca walau isi selnya huruf angka */
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
     flex-shrink: 0;
     text-align: left;
     font-size: 0.75rem;
@@ -258,11 +260,118 @@ video {
   .tabel-peringkat tr.batas-status {
     border-bottom: 2px solid var(--color-garis);
   }
+  /* Kolom pelengkap tidak ditampilkan pada baris ringkas */
+  .tabel-bobot td.k-ekstra {
+    display: none;
+  }
 }
+/* ---------- Dashboard admin: tabel hitung & daftar tereliminasi di HP ---------- */
+@media screen and (max-width: 767px) {
+  .tabel-hitung tr {
+    grid-template-areas:
+      "urut nama status"
+      "urut nik nilai"
+      "urut usia s";
+  }
+  .k-usia {
+    grid-area: usia;
+  }
+  .k-s {
+    grid-area: s;
+    justify-self: end;
+  }
+  .tabel-hitung tr {
+    row-gap: 0;
+    padding: 0.5rem 0;
+  }
+  .tabel-hitung td.k-usia,
+  .tabel-hitung td.k-s {
+    font-size: 0.75rem;
+  }
+  .tabel-hitung td.k-usia::before {
+    content: "Usia ";
+    color: var(--color-teks-redup);
+  }
+  .tabel-hitung td.k-s::before {
+    content: "S ";
+    color: var(--color-teks-redup);
+  }
+
+  table.tabel-eliminasi,
+  .tabel-eliminasi tbody {
+    display: block;
+    width: 100%;
+  }
+  .tabel-eliminasi thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tabel-eliminasi tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "nama dusun"
+      "nik nik"
+      "alasan alasan";
+    column-gap: 0.75rem;
+    align-items: center;
+    padding: 0.25rem 0 0.625rem;
+    border-bottom: 1px solid var(--color-garis-halus);
+  }
+  .tabel-eliminasi td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  .k-dusun {
+    grid-area: dusun;
+    justify-self: end;
+  }
+  .k-alasan {
+    grid-area: alasan;
+  }
+}
+
 /* Garis tebal di tempat status berganti (batas kuota dan batas cadangan) */
 @media print, screen and (min-width: 768px) {
   .tabel-peringkat tr.batas-status > td {
     border-bottom: 2px solid var(--color-garis);
+  }
+}
+
+/* ---------- Data warga di HP: dua kolom, label di atas isi ---------- */
+@media screen and (max-width: 767px) {
+  .tabel-kartu.tabel-warga tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+  .tabel-kartu.tabel-warga td {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.125rem;
+    text-align: left;
+  }
+  .tabel-kartu.tabel-warga td.w-nama,
+  .tabel-kartu.tabel-warga td.sel-aksi,
+  .tabel-kartu.tabel-warga td.w-kosong {
+    grid-column: 1 / -1;
+  }
+  .tabel-kartu.tabel-warga td.w-nama {
+    order: -1;
+    font-size: 1rem;
+  }
+  .tabel-kartu.tabel-warga td.w-nama::before {
+    content: none;
+  }
+  .tabel-kartu.tabel-warga td.sel-aksi {
+    align-items: stretch;
   }
 }
 

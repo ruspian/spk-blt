@@ -11,11 +11,11 @@ import {
   Alert,
   Badge,
   btnDanger,
+  btnPrimary,
   btnSecondary,
   Card,
+  judulBagianClass,
   PageHeader,
-  tdClass,
-  thClass,
 } from "@/components/ui";
 import { formatTanggalIndonesia, formatTanggalIso } from "@/lib/age";
 import { prisma } from "@/lib/prisma";
@@ -60,121 +60,115 @@ export default async function PeriodePage() {
             Belum ada periode. Buat periode pertama di bawah.
           </Alert>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="tabel-kartu min-w-full">
-              <thead>
-                <tr>
-                  <th className={thClass}>Periode</th>
-                  <th className={thClass}>Acuan usia</th>
-                  <th className={thClass}>Min. usia</th>
-                  <th className={thClass}>Status</th>
-                  <th className={thClass}>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {daftarPeriode.map((p) => (
-                  <tr key={p.id}>
-                    <td className={tdClass} data-label="Periode">
-                      <div className="min-w-0">
-                        <p className="font-medium">{p.nama}</p>
-                        <p className="text-xs text-slate-500">
-                          Tahun {p.tahun}
-                        </p>
+          <ul className="divide-y divide-garis-halus">
+            {daftarPeriode.map((p) => (
+              <li
+                key={p.id}
+                // Periode aktif ditandai garis hijau di sisi kiri
+                className={`py-4 first:pt-0 last:pb-0 ${
+                  p.aktif ? "border-l-4 border-l-pinus pl-3 sm:pl-4" : ""
+                }`}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                  <div className="min-w-0">
+                    <h2 className={`wrap-break-word ${judulBagianClass}`}>
+                      {p.nama}
+                    </h2>
+                    <dl className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                      <div className="flex gap-1.5">
+                        <dt className="text-teks-redup">Tahun</dt>
+                        <dd className="font-angka">{p.tahun}</dd>
                       </div>
-                    </td>
-                    <td className={tdClass} data-label="Acuan usia">
-                      {formatTanggalIndonesia(p.tanggalAcuan)}
-                    </td>
-                    <td className={tdClass} data-label="Min. usia">
-                      {p.usiaMinimal} th
-                    </td>
-                    <td className={tdClass} data-label="Status">
-                      <div className="flex flex-wrap justify-end gap-1 md:justify-start">
-                        {p.aktif ? (
-                          <Badge warna="emerald">Aktif</Badge>
-                        ) : (
-                          <Badge>Tidak aktif</Badge>
-                        )}
-                        {p.dipublikasikan ? (
-                          <Badge warna="sky">Dipublikasikan</Badge>
-                        ) : (
-                          <Badge warna="amber">Draft</Badge>
-                        )}
+                      <div className="flex gap-1.5">
+                        <dt className="text-teks-redup">Acuan usia</dt>
+                        <dd>{formatTanggalIndonesia(p.tanggalAcuan)}</dd>
                       </div>
-                    </td>
-                    <td
-                      className={`${tdClass} sel-aksi md:min-w-[18rem]`}
-                      data-label="Aksi"
+                      <div className="flex gap-1.5">
+                        <dt className="text-teks-redup">Min. usia</dt>
+                        <dd>{p.usiaMinimal} th</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {p.aktif ? (
+                      <Badge warna="emerald">Aktif</Badge>
+                    ) : (
+                      <Badge>Tidak aktif</Badge>
+                    )}
+                    {p.dipublikasikan ? (
+                      <Badge warna="sky">Dipublikasikan</Badge>
+                    ) : (
+                      <Badge warna="amber">Draft</Badge>
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+                  {!p.aktif ? (
+                    <form action={aktifkanPeriode} className="col-span-2">
+                      <input type="hidden" name="id" value={p.id} />
+                      <ConfirmButton
+                        className={`${btnSecondary} w-full`}
+                        teksProses="Mengaktifkan..."
+                      >
+                        Aktifkan
+                      </ConfirmButton>
+                    </form>
+                  ) : null}
+                  <form action={publikasikanPeriode}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <input
+                      type="hidden"
+                      name="tampilkan"
+                      value={p.dipublikasikan ? "0" : "1"}
+                    />
+                    <ConfirmButton
+                      // Hanya langkah lanjutan periode aktif yang ditonjolkan
+                      className={`${
+                        p.aktif && !p.dipublikasikan ? btnPrimary : btnSecondary
+                      } w-full`}
+                      teksProses="Memproses..."
                     >
-                      <div className="aksi-grid flex flex-wrap gap-2">
-                        {!p.aktif ? (
-                          <form action={aktifkanPeriode}>
-                            <input type="hidden" name="id" value={p.id} />
-                            <ConfirmButton
-                              className={btnSecondary}
-                              teksProses="Mengaktifkan..."
-                            >
-                              Aktifkan
-                            </ConfirmButton>
-                          </form>
-                        ) : null}
-                        <form action={publikasikanPeriode}>
-                          <input type="hidden" name="id" value={p.id} />
-                          <input
-                            type="hidden"
-                            name="tampilkan"
-                            value={p.dipublikasikan ? "0" : "1"}
-                          />
-                          <ConfirmButton
-                            className={btnSecondary}
-                            teksProses="Memproses..."
-                          >
-                            {p.dipublikasikan ? "Sembunyikan" : "Publikasikan"}
-                          </ConfirmButton>
-                        </form>
-                        <form action={hitungUlangPeriode}>
-                          <input type="hidden" name="id" value={p.id} />
-                          <ConfirmButton
-                            className={btnSecondary}
-                            teksProses="Menghitung..."
-                          >
-                            Hitung ulang
-                          </ConfirmButton>
-                        </form>
-                        <Link
-                          href={`/admin/laporan/${p.id}`}
-                          className={btnSecondary}
-                        >
-                          Laporan PDF
-                        </Link>
-                        <Link
-                          href={`/admin/periode/${p.id}`}
-                          className={btnSecondary}
-                        >
-                          Ubah
-                        </Link>
-                        <form action={hapusPeriode}>
-                          <input type="hidden" name="id" value={p.id} />
-                          <ConfirmButton
-                            judul="Hapus periode?"
-                            pesan={`Hapus periode "${p.nama}" beserta seluruh hasil perhitungannya?`}
-                            className={btnDanger}
-                          >
-                            Hapus
-                          </ConfirmButton>
-                        </form>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                      {p.dipublikasikan ? "Sembunyikan" : "Publikasikan"}
+                    </ConfirmButton>
+                  </form>
+                  <form action={hitungUlangPeriode}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <ConfirmButton
+                      className={`${btnSecondary} w-full`}
+                      teksProses="Menghitung..."
+                    >
+                      Hitung ulang
+                    </ConfirmButton>
+                  </form>
+                  <Link href={`/admin/laporan/${p.id}`} className={btnSecondary}>
+                    Laporan PDF
+                  </Link>
+                  <Link href={`/admin/periode/${p.id}`} className={btnSecondary}>
+                    Ubah
+                  </Link>
+                  <form
+                    action={hapusPeriode}
+                    className="col-span-2 sm:ml-auto"
+                  >
+                    <input type="hidden" name="id" value={p.id} />
+                    <ConfirmButton
+                      judul="Hapus periode?"
+                      pesan={`Hapus periode "${p.nama}" beserta seluruh hasil perhitungannya?`}
+                      className={`${btnDanger} w-full`}
+                    >
+                      Hapus
+                    </ConfirmButton>
+                  </form>
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
       </Card>
 
       <Card>
-        <h2 className="mb-3 text-base font-semibold text-slate-900">
+        <h2 className={`mb-3 ${judulBagianClass}`}>
           Buat periode baru
         </h2>
         <PeriodeForm

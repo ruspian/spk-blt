@@ -3,12 +3,15 @@ import { hapusKriteria } from "@/app/actions/kriteria";
 import { ConfirmButton } from "@/components/confirm-button";
 import { KriteriaForm } from "@/components/kriteria-form";
 import {
+  angkaClass,
   Badge,
   btnDanger,
   btnSecondary,
   Card,
   formatAngka,
+  judulBagianClass,
   PageHeader,
+  selRapatClass,
   tdClass,
   thClass,
 } from "@/components/ui";
@@ -34,12 +37,12 @@ export default async function KriteriaPage() {
           <table className="tabel-kartu min-w-full">
             <thead>
               <tr>
-                <th className={thClass}>Kode</th>
-                <th className={thClass}>Nama</th>
-                <th className={thClass}>Sifat</th>
-                <th className={thClass}>Bobot awal</th>
-                <th className={thClass}>Bobot normal</th>
-                <th className={thClass}>Aksi</th>
+                <th className={`${thClass} ${selRapatClass}`}>Kode</th>
+                <th className={`${thClass} ${selRapatClass}`}>Nama</th>
+                <th className={`${thClass} ${selRapatClass}`}>Sifat</th>
+                <th className={`${thClass} ${selRapatClass}`}>Bobot awal</th>
+                <th className={`${thClass} ${selRapatClass}`}>Bobot normal</th>
+                <th className={`${thClass} ${selRapatClass}`}>Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -52,28 +55,62 @@ export default async function KriteriaPage() {
               ) : (
                 daftar.map((k) => (
                   <tr key={k.id}>
-                    <td className={`${tdClass} font-medium`} data-label="Kode">
+                    <td
+                      className={`${tdClass} ${selRapatClass} font-semibold ${angkaClass}`}
+                      data-label="Kode"
+                    >
                       {k.kode}
                     </td>
-                    <td className={tdClass} data-label="Nama">
+                    <td
+                      className={`${tdClass} ${selRapatClass}`}
+                      data-label="Nama"
+                    >
                       {k.nama}
                     </td>
-                    <td className={tdClass} data-label="Sifat">
+                    <td
+                      className={`${tdClass} ${selRapatClass}`}
+                      data-label="Sifat"
+                    >
                       <Badge
                         warna={k.sifat === "BENEFIT" ? "emerald" : "amber"}
                       >
                         {k.sifat === "BENEFIT" ? "Benefit" : "Cost"}
                       </Badge>
                     </td>
-                    <td className={tdClass} data-label="Bobot awal">
+                    <td
+                      className={`${tdClass} ${selRapatClass} ${angkaClass}`}
+                      data-label="Bobot awal"
+                    >
                       {formatAngka(k.bobot, 2)}
                     </td>
-                    <td className={tdClass} data-label="Bobot normal">
-                      {totalBobot > 0
-                        ? formatAngka(k.bobot / totalBobot, 4)
-                        : "—"}
+                    <td
+                      className={`${tdClass} ${selRapatClass}`}
+                      data-label="Bobot normal"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className={angkaClass}>
+                          {totalBobot > 0
+                            ? formatAngka(k.bobot / totalBobot, 4)
+                            : "—"}
+                        </span>
+                        {/* Batang = porsi bobot kriteria ini dari seluruh bobot */}
+                        <span
+                          aria-hidden="true"
+                          className="block h-2.5 w-20 shrink-0 border border-teks-redup bg-panel md:hidden xl:block"
+                        >
+                          <span
+                            className="block h-full bg-karat"
+                            style={{
+                              width: `${totalBobot > 0 ? (k.bobot / totalBobot) * 100 : 0}%`,
+                            }}
+                          />
+                        </span>
+                      </div>
                     </td>
-                    <td className={`${tdClass} sel-aksi`} data-label="Aksi">
+                    <td
+                      className={`${tdClass} ${selRapatClass} sel-aksi`}
+                      data-label="Aksi"
+                    >
                       <div className="aksi-grid flex flex-wrap gap-2 md:flex-nowrap">
                         <Link
                           href={`/admin/kriteria/${k.id}`}
@@ -102,7 +139,7 @@ export default async function KriteriaPage() {
       </Card>
 
       <Card>
-        <h2 className="mb-3 text-base font-semibold text-slate-900">
+        <h2 className={`mb-3 ${judulBagianClass}`}>
           Tambah kriteria baru
         </h2>
         <KriteriaForm />

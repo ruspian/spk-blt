@@ -23,6 +23,16 @@ export const thClass =
 export const tdClass =
   "border-b border-garis-halus px-3 py-2 text-sm text-teks";
 
+/** Judul bagian di dalam kartu */
+export const judulBagianClass = "font-judul text-lg font-semibold text-teks";
+
+/** Tautan teks di dalam isi halaman */
+export const tautanClass =
+  "font-semibold text-teks underline decoration-karat decoration-2 underline-offset-4 hover:text-karat";
+
+/** Sel tabel lebar: dirapatkan di layar sedang agar tidak perlu digeser */
+export const selRapatClass = "md:px-1.5 xl:px-3";
+
 /** Untuk bobot, nilai S/V, peringkat, dan NIK */
 export const angkaClass = "font-angka tabular-nums";
 

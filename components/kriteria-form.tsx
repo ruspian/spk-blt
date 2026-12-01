@@ -91,7 +91,7 @@ export function KriteriaForm({ awal }: { awal?: KriteriaAwal }) {
             required
             className={inputClass}
           />
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-teks-redup">
             Bobot bebas (mis. skala 1–5). Sistem menormalisasi otomatis sehingga
             total bobot = 1.
           </p>

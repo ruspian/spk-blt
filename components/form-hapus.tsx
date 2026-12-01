@@ -1,9 +1,10 @@
 "use client";
 
-import { unstable_rethrow, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useActionState, useState } from "react";
 import { ConfirmButton } from "@/components/confirm-button";
 import { btnDanger } from "@/components/ui";
+import { panggilAksi } from "@/lib/klien-aksi";
 import type { HasilHapus } from "@/types/hapus";
 
 const GAGAL_TERHUBUNG: HasilHapus = {
@@ -11,16 +12,6 @@ const GAGAL_TERHUBUNG: HasilHapus = {
   error:
     "Server tidak bisa dihubungi, jadi hasil hapus belum bisa dipastikan. Periksa koneksi internet lalu coba lagi.",
 };
-
-/** true hanya bila server menjawab dan menyatakan tidak ada sesi login */
-async function sesiSudahHabis(): Promise<boolean> {
-  try {
-    const respons = await fetch("/api/auth/session", { cache: "no-store" });
-    return respons.ok && (await respons.json()) === null;
-  } catch {
-    return false;
-  }
-}
 
 /** Form hapus satu baris; pesan gagal ditampilkan di kotak konfirmasinya */
 export function FormHapus({
@@ -40,20 +31,8 @@ export function FormHapus({
 }) {
   const router = useRouter();
   const [hasil, kirim] = useActionState(
-    async (
-      _sebelumnya: HasilHapus | null,
-      formData: FormData,
-    ): Promise<HasilHapus> => {
-      try {
-        // Salinan baru agar galat yang sama tetap tampil lagi setelah dicoba ulang
-        return { ...(await aksi(formData)) };
-      } catch (error) {
-        unstable_rethrow(error); // pengalihan dari server action tetap berjalan
-        // Middleware menolak kiriman bila sesi habis: antar ke halaman login
-        if (await sesiSudahHabis()) window.location.assign("/login");
-        return { ...GAGAL_TERHUBUNG };
-      }
-    },
+    (_sebelumnya: HasilHapus | null, formData: FormData) =>
+      panggilAksi(aksi, formData, GAGAL_TERHUBUNG),
     null,
   );
   const [sudahDibaca, setSudahDibaca] = useState<HasilHapus | null>(null);

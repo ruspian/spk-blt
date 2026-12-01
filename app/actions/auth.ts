@@ -1,6 +1,6 @@
 "use server";
 
-import { AuthError } from "next-auth";
+import { AuthError, CredentialsSignin } from "next-auth";
 import { signIn, signOut } from "@/auth";
 import { loginSchema } from "@/lib/validation";
 import { LoginState } from "@/types/action.auth";
@@ -24,9 +24,17 @@ export async function loginAction(
       redirectTo: "/admin",
     });
   } catch (error) {
-    if (error instanceof AuthError) {
+    if (error instanceof CredentialsSignin) {
       return {
         error: "Username atau password salah, atau akun terkunci sementara.",
+      };
+    }
+    // Galat lain dari proses login (mis. database mati) bukan salah kata sandi
+    if (error instanceof AuthError) {
+      console.error(error);
+      return {
+        error:
+          "Login belum bisa diproses karena ada gangguan pada server atau database. Coba lagi sebentar lagi.",
       };
     }
     throw error; // redirect internal Next.js harus dilempar ulang

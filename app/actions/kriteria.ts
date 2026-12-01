@@ -7,7 +7,10 @@ import { teks, teksOpsional } from "@/lib/form";
 import { wajibAdmin } from "@/lib/guard";
 import { jalankanHapus } from "@/lib/hapus";
 import { prisma } from "@/lib/prisma";
-import { segarkanPerhitungan } from "@/lib/services/segarkan";
+import {
+  segarkanPerhitungan,
+  segarkanSesudahSimpan,
+} from "@/lib/services/segarkan";
 import { idOnlySchema, kriteriaSchema } from "@/lib/validation";
 import type { HasilHapus } from "@/types/hapus";
 
@@ -48,7 +51,6 @@ export async function simpanKriteria(
         },
       });
     }
-    await segarkanPerhitungan();
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === "P2002") {
@@ -64,7 +66,11 @@ export async function simpanKriteria(
     return gagal("Terjadi kesalahan pada server. Coba lagi.");
   }
 
-  redirect("/admin/kriteria");
+  redirect(
+    (await segarkanSesudahSimpan())
+      ? "/admin/kriteria"
+      : "/admin/kriteria?hitung=gagal",
+  );
 }
 
 export async function hapusKriteria(formData: FormData): Promise<HasilHapus> {

@@ -6,16 +6,13 @@ function segarkanHalaman(): void {
   revalidatePath("/cek-penerima");
 }
 
-/** Hitung ulang periode aktif lalu segarkan halaman. Galat diteruskan. */
+// Hitung ulang periode aktif lalu segarkan halaman.
 export async function segarkanPerhitungan(): Promise<void> {
   await hitungUlangPeriodeAktif();
   segarkanHalaman();
 }
 
-/**
- * Dipakai sesudah data tersimpan. Mengembalikan false bila hitung ulang gagal;
- * halaman tetap disegarkan karena datanya sudah berubah.
- */
+// Segarkan perhitungan, bila gagal segarkan halaman.
 export async function segarkanSesudahSimpan(): Promise<boolean> {
   try {
     await segarkanPerhitungan();

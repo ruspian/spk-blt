@@ -1,10 +1,6 @@
 import { Prisma } from "@prisma/client";
 import type { HasilHapus } from "@/types/hapus";
 
-/**
- * Alur bersama untuk server action hapus. Rincian galat hanya dicatat di log
- * server; pengguna menerima pesan yang aman dibaca.
- */
 export async function jalankanHapus({
   namaData,
   hapus,
@@ -17,7 +13,6 @@ export async function jalankanHapus({
   try {
     await hapus();
   } catch (error) {
-    // P2025: datanya memang sudah tidak ada, jadi lanjut menyegarkan tampilan
     if (
       !(
         error instanceof Prisma.PrismaClientKnownRequestError &&

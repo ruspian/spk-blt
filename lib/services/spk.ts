@@ -68,8 +68,7 @@ interface Kandidat {
 export async function hitungPeriode(
   periodeId: string,
 ): Promise<HasilPerhitunganPeriode | null> {
-  // Semua bacaan dikirim sekaligus agar tidak saling menunggu. Relasi diambil
-  // terpisah (bukan lewat include, yang berjalan berurutan) lalu dipasangkan di sini.
+  // ambuil semua data yang dibutuhkan sekaligus
   const [periodeDb, kuotaDb, kriteriaDb, wargaDb, nilaiDb, dusunDb] =
     await Promise.all([
       prisma.periode.findUnique({ where: { id: periodeId } }),

@@ -34,3 +34,11 @@ export interface WargaAwal {
   readonly tanggalLahir: string;
   readonly nilai: Readonly<Record<string, number>>;
 }
+
+export interface DaftarWargaProps {
+  q: string;
+  dusunId: string;
+  halaman: number;
+  tanggalAcuan: Date;
+  usiaMinimal: number;
+}

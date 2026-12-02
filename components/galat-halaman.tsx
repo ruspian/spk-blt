@@ -35,7 +35,7 @@ export function GalatHalaman({
       cap="GAGAL"
       judul="Halaman gagal dimuat"
       pesan="Terjadi kendala saat mengambil data. Coba lagi beberapa saat."
-      catatan={error.digest ? `Kode galat: ${error.digest}` : undefined}
+      catatan={error.digest ? `Kode Error: ${error.digest}` : undefined}
       aksi={
         <>
           <button type="button" onClick={cobaLagi} className={btnPrimary}>

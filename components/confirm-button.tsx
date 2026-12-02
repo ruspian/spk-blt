@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { DialogKonfirmasi } from "@/components/dialog-konfirmasi";
 import { Spinner } from "@/components/icons";
+import { ConfirmButtonProps } from "@/types/hapus";
 
 export function ConfirmButton({
   pesan,
@@ -14,16 +15,7 @@ export function ConfirmButton({
   teksProses,
   galat,
   saatDitutup,
-}: {
-  pesan?: string;
-  judul?: string;
-  labelYa?: string;
-  className: string;
-  children: ReactNode;
-  teksProses?: string;
-  galat?: string;
-  saatDitutup?: () => void;
-}) {
+}: ConfirmButtonProps) {
   const { pending } = useFormStatus();
   const refDialog = useRef<HTMLDialogElement>(null);
   const refBatal = useRef<HTMLButtonElement>(null);

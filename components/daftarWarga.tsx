@@ -13,6 +13,7 @@ import {
 import { formatTanggalIndonesia, hitungUsia } from "@/lib/age";
 import { prisma } from "@/lib/prisma";
 import { bangunUrl } from "@/lib/url";
+import { DaftarWargaProps } from "@/types/warga";
 
 export const dynamic = "force-dynamic";
 
@@ -25,13 +26,7 @@ export default async function DaftarWarga({
   halaman,
   tanggalAcuan,
   usiaMinimal,
-}: {
-  q: string;
-  dusunId: string;
-  halaman: number;
-  tanggalAcuan: Date;
-  usiaMinimal: number;
-}) {
+}: DaftarWargaProps) {
   const kondisi = {
     ...(dusunId ? { dusunId } : {}),
     ...(q
@@ -103,7 +98,10 @@ export default async function DaftarWarga({
                     >
                       {w.nik}
                     </td>
-                    <td className={`${sel} w-nama font-semibold`} data-label="Nama">
+                    <td
+                      className={`${sel} w-nama font-semibold`}
+                      data-label="Nama"
+                    >
                       {w.nama}
                     </td>
                     <td className={sel} data-label="Dusun">

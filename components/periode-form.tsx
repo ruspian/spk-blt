@@ -15,28 +15,9 @@ import {
 } from "@/components/ui";
 import type { ActionResult } from "@/lib/action-result";
 import { pasangTahanIsian, tahanIsianBilaGagal } from "@/lib/tahan-isian";
+import { PeriodeFormProps } from "@/types/periode";
 
-export interface KuotaAwal {
-  readonly kuota: number;
-  readonly cadangan: number;
-}
-
-export interface PeriodeAwal {
-  readonly id?: string;
-  readonly nama: string;
-  readonly tahun: number;
-  readonly tanggalAcuan: string;
-  readonly usiaMinimal: number;
-  readonly kuota: Readonly<Record<string, KuotaAwal>>;
-}
-
-export function PeriodeForm({
-  dusun,
-  awal,
-}: {
-  dusun: ReadonlyArray<DusunOpsi>;
-  awal: PeriodeAwal;
-}) {
+export function PeriodeForm({ dusun, awal }: PeriodeFormProps) {
   const [state, formAction] = useActionState<ActionResult | null, FormData>(
     simpanPeriode,
     null,

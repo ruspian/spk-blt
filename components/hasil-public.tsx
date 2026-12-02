@@ -1,5 +1,5 @@
 import { ambilHasilPublik } from "@/lib/services/publik";
-import { PublicHasil } from "@/components/public-view";
+import { PublicHasil } from "./public-hasil";
 
 export default async function HasilPublikAsync({
   periodeId,

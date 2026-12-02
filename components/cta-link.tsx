@@ -3,14 +3,9 @@
 import Link, { useLinkStatus } from "next/link";
 import type { ReactNode } from "react";
 import { Spinner } from "@/components/icons";
+import { CtaLinkProps, IsiProps } from "@/types/link";
 
-function Isi({
-  children,
-  teksMuat,
-}: {
-  children: ReactNode;
-  teksMuat: string;
-}) {
+function Isi({ children, teksMuat }: IsiProps) {
   const { pending } = useLinkStatus();
   return pending ? (
     <>
@@ -27,12 +22,7 @@ export function CtaLink({
   className,
   teksMuat = "Membuka...",
   children,
-}: {
-  href: string;
-  className: string;
-  teksMuat?: string;
-  children: ReactNode;
-}) {
+}: CtaLinkProps) {
   return (
     <Link href={href} className={className}>
       <Isi teksMuat={teksMuat}>{children}</Isi>

@@ -88,7 +88,8 @@ export function LandingView({ info }: { info: ReactNode }) {
                 Cara membaca hasil
               </h2>
               <p className="mt-2 text-teks-redup">
-                Pilih periode dan dusun, lalu lihat status di samping nama warga.
+                Pilih periode dan dusun, lalu lihat status di samping nama
+                warga.
               </p>
               <dl className="mt-5 border-t border-garis">
                 {ARTI_STATUS.map(({ status, arti }) => (
@@ -110,7 +111,10 @@ export function LandingView({ info }: { info: ReactNode }) {
             </section>
 
             <section aria-labelledby="judul-aturan">
-              <h2 id="judul-aturan" className="text-xl font-semibold sm:text-2xl">
+              <h2
+                id="judul-aturan"
+                className="text-xl font-semibold sm:text-2xl"
+              >
                 Aturan penilaian
               </h2>
               <p className="mt-2 text-teks-redup">

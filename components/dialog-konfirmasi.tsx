@@ -3,6 +3,7 @@
 import { useId, type MouseEvent, type Ref, type SyntheticEvent } from "react";
 import { Spinner } from "@/components/icons";
 import { btnPrimary, btnSecondary } from "@/components/ui";
+import { DialogKonfirmasiProps } from "@/types/konfirmasi";
 
 export function DialogKonfirmasi({
   ref,
@@ -15,18 +16,7 @@ export function DialogKonfirmasi({
   galat,
   saatBatal,
   saatDitutup,
-}: {
-  ref: Ref<HTMLDialogElement>;
-  refBatal: Ref<HTMLButtonElement>;
-  judul: string;
-  pesan: string;
-  labelYa: string;
-  teksProses: string;
-  sedangProses: boolean;
-  galat?: string;
-  saatBatal: () => void;
-  saatDitutup?: () => void;
-}) {
+}: DialogKonfirmasiProps) {
   const idJudul = useId();
   const idPesan = useId();
 

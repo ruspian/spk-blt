@@ -17,7 +17,6 @@ import {
 } from "@/components/ui";
 import { PropsFilterWarga } from "@/types/warga";
 
-/** Pencarian baru dikirim setelah pengguna berhenti mengetik selama jeda ini */
 const JEDA_KETIK_MS = 300;
 
 export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
@@ -27,8 +26,6 @@ export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
   const [dusun, setDusun] = useState<string>(dusunId);
   const pewaktu = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  // Filter yang terakhir diminta; bisa lebih baru daripada props selama hasilnya
-  // belum sampai, jadi pembanding tidak boleh memakai props
   const diminta = useRef({ q, dusun: dusunId });
 
   function batalkanPewaktu(): void {
@@ -78,8 +75,6 @@ export function FilterWarga({ q, dusunId, daftarDusun }: PropsFilterWarga) {
     terapkan("", "");
   }
 
-  // Samakan isian dengan URL (mis. tombol kembali), tetapi hanya saat tidak ada
-  // pencarian yang berjalan dan tanpa menimpa teks yang sedang diketik
   useEffect(() => {
     if (memuat) return;
     diminta.current = { q, dusun: dusunId };

@@ -19,11 +19,8 @@ export function TautanMuat({
 }: {
   href: string;
   className?: string;
-  /** Tandai sebagai pilihan yang sedang dipakai (filter) */
   aktif?: boolean;
-  /** false untuk tautan yang berulang di tiap baris daftar */
   prefetch?: boolean;
-  /** true bila membuka halaman lain yang harus mulai dari atas */
   gulir?: boolean;
   children: ReactNode;
 }) {

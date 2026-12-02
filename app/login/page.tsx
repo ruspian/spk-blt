@@ -14,12 +14,9 @@ export default function LoginPage() {
               <p className="text-sm font-semibold text-teks-redup">
                 Pemerintah Desa Banuroja
               </p>
-              <h1 className="mt-1 font-judul text-2xl font-semibold text-teks">
+              <h1 className="mt-1 font-judul text-xl font-semibold text-teks">
                 Masuk Sebagai Admin
               </h1>
-              <p className="mt-1 text-sm text-teks-redup">
-                Khusus aparatur desa.
-              </p>
             </div>
             <span
               aria-hidden="true"

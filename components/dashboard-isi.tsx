@@ -32,7 +32,6 @@ const BATAS_BARIS = 50;
 const kepala = `${thClass} ${selRapatClass}`;
 const sel = `${tdClass} ${selRapatClass}`;
 
-/** Satu pos pada lembar rekap; pos "utama" adalah hasil akhirnya */
 function PosRekap({
   label,
   nilai,
@@ -172,7 +171,7 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
         />
         <PosRekap
           utama
-          label="Penerima BLT (sesuai kuota)"
+          label="Penerima BLT"
           nilai={jumlahPenerima.toLocaleString("id-ID")}
           catatan={`+ ${jumlahCadangan} cadangan`}
         />
@@ -189,9 +188,7 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
       ) : (
         <>
           <Card className="mb-5">
-            <h2 className={`mb-3 ${judulBagianClass}`}>
-              Bobot kriteria
-            </h2>
+            <h2 className={`mb-3 ${judulBagianClass}`}>Bobot kriteria</h2>
             <div className="overflow-x-auto">
               <table className="tabel-bobot w-full">
                 <thead>
@@ -241,7 +238,9 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
                     <td className={`${tdClass} k-nama`} colSpan={3}>
                       Total
                     </td>
-                    <td className={`${tdClass} k-ekstra hidden sm:table-cell`} />
+                    <td
+                      className={`${tdClass} k-ekstra hidden sm:table-cell`}
+                    />
                     <td className={`${tdClass} k-nilai ${angkaClass}`}>
                       {formatAngka(
                         hasil.kriteria.reduce(
@@ -260,7 +259,6 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
             </div>
           </Card>
 
-          {/* Tujuan menu sidebar "Hasil Perankingan" */}
           <div id="peringkat" className="scroll-mt-20 lg:scroll-mt-6">
             {kelompok.length > 1 ? (
               <nav
@@ -407,9 +405,7 @@ export default async function DashboardIsi({ semua }: { semua: boolean }) {
                     <tbody>
                       {tereliminasiTampil.map((t) => (
                         <tr key={t.wargaId}>
-                          <td
-                            className={`${sel} k-nik text-xs ${angkaClass}`}
-                          >
+                          <td className={`${sel} k-nik text-xs ${angkaClass}`}>
                             {t.nik}
                           </td>
                           <td className={`${sel} k-nama`}>

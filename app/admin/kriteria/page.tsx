@@ -100,7 +100,6 @@ export default async function KriteriaPage({
                             ? formatAngka(k.bobot / totalBobot, 4)
                             : "—"}
                         </span>
-                        {/* Batang = porsi bobot kriteria ini dari seluruh bobot */}
                         <span
                           aria-hidden="true"
                           className="block h-2.5 w-20 shrink-0 border border-teks-redup bg-panel md:hidden xl:block"
@@ -142,9 +141,7 @@ export default async function KriteriaPage({
       </Card>
 
       <Card>
-        <h2 className={`mb-3 ${judulBagianClass}`}>
-          Tambah kriteria baru
-        </h2>
+        <h2 className={`mb-3 ${judulBagianClass}`}>Tambah kriteria</h2>
         <KriteriaForm />
       </Card>
     </>

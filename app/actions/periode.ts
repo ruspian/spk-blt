@@ -118,13 +118,13 @@ export async function simpanPeriode(
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2025"
     ) {
-      return gagal("Periode tidak ditemukan (mungkin sudah dihapus).");
+      return gagal("Periode tidak ditemukan.");
     }
     console.error(error);
     return gagal("Terjadi kesalahan pada server. Coba lagi.");
   }
 
-  // Datanya sudah tersimpan: kegagalan di sini tidak boleh tampak seperti gagal simpan
+  // hitung ulang dan simpan peringkat
   let terhitung = true;
   try {
     await hitungUlangDanSimpan(periodeId);
@@ -136,7 +136,7 @@ export async function simpanPeriode(
   redirect(terhitung ? "/admin/periode" : "/admin/periode?hitung=gagal");
 }
 
-/** Pesan WpError aman dan berguna bagi admin; galat lain hanya masuk log */
+//  tampilkan penyebab error
 function penyebab(error: unknown): string {
   console.error(error);
   return error instanceof WpError
@@ -171,7 +171,7 @@ export async function aktifkanPeriode(formData: FormData): Promise<HasilAksi> {
   try {
     await hitungUlangDanSimpan(id);
   } catch (error) {
-    segarkanHalamanPeriode(); // periodenya sudah berganti
+    segarkanHalamanPeriode();
     return {
       ok: false,
       error: `Periode sudah diaktifkan, tetapi peringkatnya belum dihitung ulang. Tekan Hitung ulang. ${penyebab(error)}`,
@@ -222,7 +222,7 @@ export async function hitungUlangPeriode(
   } catch (error) {
     return {
       ok: false,
-      error: `Peringkat belum berhasil dihitung ulang. ${penyebab(error)}`,
+      error: `Peringkat gagal dihitung ulang. ${penyebab(error)}`,
     };
   }
   segarkanHalamanPeriode();

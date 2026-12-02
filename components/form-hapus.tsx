@@ -13,7 +13,6 @@ const GAGAL_TERHUBUNG: HasilHapus = {
     "Server tidak bisa dihubungi, jadi hasil hapus belum bisa dipastikan. Periksa koneksi internet lalu coba lagi.",
 };
 
-/** Form hapus satu baris; pesan gagal ditampilkan di kotak konfirmasinya */
 export function FormHapus({
   aksi,
   id,
@@ -41,7 +40,6 @@ export function FormHapus({
   function saatKotakDitutup(): void {
     if (!gagal) return;
     setSudahDibaca(gagal);
-    // Daftar di layar sudah usang kalau barisnya ternyata sudah terhapus
     if (gagal.sudahTerhapus) router.refresh();
   }
 

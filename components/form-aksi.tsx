@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { panggilAksi } from "@/lib/klien-aksi";
 import type { HasilAksi } from "@/types/aksi";
 
@@ -17,11 +12,6 @@ const GAGAL_TERHUBUNG: HasilAksi = {
 
 const Lapor = createContext<((pesan: string | null) => void) | null>(null);
 
-/**
- * Membungkus sekelompok tombol aksi dan menampilkan pesan gagalnya. Pesan
- * disimpan di sini (bukan di tiap form) supaya tetap tampil walau tombolnya
- * hilang setelah halaman disegarkan. Tidak menambah elemen pembungkus.
- */
 export function GrupAksi({ children }: { children: ReactNode }) {
   const [pesan, setPesan] = useState<string | null>(null);
   return (
@@ -39,7 +29,6 @@ export function GrupAksi({ children }: { children: ReactNode }) {
   );
 }
 
-/** Pengganti <form> untuk server action yang mengembalikan HasilAksi */
 export function FormAksi({
   aksi,
   children,
@@ -56,7 +45,6 @@ export function FormAksi({
     if (!hasil.ok) laporkan?.(hasil.error);
   }
 
-  // `contents`: tombol ikut tata letak induknya sehingga pesan bisa selebar penuh
   return (
     <form action={kirim} className="contents">
       {children}

@@ -14,11 +14,6 @@ type Simpanan = MutableRefObject<ReactNode | null>;
 
 const KonteksDaftar = createContext<Simpanan | null>(null);
 
-/**
- * Menyimpan daftar yang terakhir tampil selama halaman ini terbuka. Berada di
- * atas Suspense yang berganti `key`, jadi simpanannya tidak ikut hilang saat
- * pencarian diganti.
- */
 export function PemegangDaftarLama({ children }: { children: ReactNode }) {
   const simpanan = useRef<ReactNode | null>(null);
   return (
@@ -26,7 +21,6 @@ export function PemegangDaftarLama({ children }: { children: ReactNode }) {
   );
 }
 
-/** Bungkus isi daftar: mengingat hasil yang sudah tampil. */
 export function IngatDaftar({ children }: { children: ReactNode }) {
   const simpanan = useContext(KonteksDaftar);
   useEffect(() => {
@@ -35,14 +29,8 @@ export function IngatDaftar({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-/**
- * Fallback Suspense: selama hasil baru dimuat, daftar sebelumnya tetap terlihat
- * (agak pudar dan tidak bisa diklik). Skeleton hanya dipakai saat belum ada
- * daftar sebelumnya.
- */
 export function DaftarSementara({ skeleton }: { skeleton: ReactNode }) {
   const simpanan = useContext(KonteksDaftar);
-  // Diambil sekali saat render agar tidak berubah selama menunggu
   const [lama] = useState<ReactNode | null>(() => simpanan?.current ?? null);
   if (lama === null) return <>{skeleton}</>;
   return (

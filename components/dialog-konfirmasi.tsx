@@ -4,11 +4,6 @@ import { useId, type MouseEvent, type Ref, type SyntheticEvent } from "react";
 import { Spinner } from "@/components/icons";
 import { btnPrimary, btnSecondary } from "@/components/ui";
 
-/**
- * Kotak konfirmasi untuk tindakan yang tidak bisa dibatalkan.
- * Harus dirender di dalam <form>: tombol "ya" bertipe submit, sehingga
- * server action milik form tersebut yang dijalankan.
- */
 export function DialogKonfirmasi({
   ref,
   refBatal,
@@ -28,27 +23,22 @@ export function DialogKonfirmasi({
   labelYa: string;
   teksProses: string;
   sedangProses: boolean;
-  /** Pesan gagal dari percobaan terakhir */
   galat?: string;
   saatBatal: () => void;
-  /** Dipanggil setiap kotak tertutup: tombol Batal, Esc, atau klik latar */
   saatDitutup?: () => void;
 }) {
   const idJudul = useId();
   const idPesan = useId();
 
-  // Tombol Esc: ditahan selama proses berjalan agar statusnya tetap terlihat
   function saatEsc(event: SyntheticEvent<HTMLDialogElement>): void {
     if (sedangProses) event.preventDefault();
   }
 
-  // Klik di area gelap (di luar kotak) sama dengan Batal
   function saatKlikLatar(event: MouseEvent<HTMLDialogElement>): void {
     if (event.target === event.currentTarget && !sedangProses) saatBatal();
   }
 
   return (
-    // Jangan beri kelas display (flex/grid) pada <dialog>: saat tertutup harus tetap tersembunyi
     <dialog
       ref={ref}
       role="alertdialog"

@@ -42,7 +42,6 @@ export function SkeletonDashboard() {
   );
 }
 
-/** Baris peringkat versi HP: nomor, dua baris teks, dan cap status */
 function SkeletonPeringkat({ baris }: { baris: number }) {
   return (
     <SkeletonCard className="md:hidden">

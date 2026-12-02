@@ -25,10 +25,8 @@ export interface PeriodeAwal {
   readonly id?: string;
   readonly nama: string;
   readonly tahun: number;
-  /** Format YYYY-MM-DD */
   readonly tanggalAcuan: string;
   readonly usiaMinimal: number;
-  /** Kuota per dusun, kunci = id dusun */
   readonly kuota: Readonly<Record<string, KuotaAwal>>;
 }
 
@@ -39,7 +37,10 @@ export function PeriodeForm({
   dusun: ReadonlyArray<DusunOpsi>;
   awal: PeriodeAwal;
 }) {
-  const [state, formAction] = useActionState<ActionResult | null, FormData>(simpanPeriode, null);
+  const [state, formAction] = useActionState<ActionResult | null, FormData>(
+    simpanPeriode,
+    null,
+  );
   const galat = state && !state.ok ? state.fieldErrors : undefined;
   const sedangMengubah = awal.id !== undefined;
 
@@ -122,13 +123,16 @@ export function PeriodeForm({
       </div>
 
       <div>
-        <h2 className={`mb-1 border-t border-garis-halus pt-4 ${judulBagianClass}`}>
+        <h2
+          className={`mb-1 border-t border-garis-halus pt-4 ${judulBagianClass}`}
+        >
           Kuota penerima per dusun
         </h2>
         <p className="mb-3 max-w-3xl text-sm text-teks-redup">
-          Jumlah penerima BLT di tiap dusun pada periode ini (menyesuaikan anggaran desa). Peringkat
-          teratas sebanyak kuota berstatus &ldquo;Sangat Layak&rdquo; (penerima), berikutnya sebanyak
-          cadangan berstatus &ldquo;Layak&rdquo; (cadangan), sisanya &ldquo;Tidak Layak&rdquo;.
+          Jumlah penerima BLT di tiap dusun pada periode ini. Peringkat teratas
+          sebanyak kuota berstatus &ldquo;Sangat Layak&rdquo;, berikutnya
+          sebanyak cadangan berstatus &ldquo;Layak&rdquo;, sisanya &ldquo;Tidak
+          Layak&rdquo;.
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {dusun.map((d) => {
@@ -139,10 +143,15 @@ export function PeriodeForm({
                 key={d.id}
                 className="min-w-0 rounded-sm border border-garis-halus bg-arsip p-3"
               >
-                <legend className="bg-panel px-2 text-sm font-semibold text-teks">{d.nama}</legend>
+                <legend className="bg-panel px-2 text-sm font-semibold text-teks">
+                  {d.nama}
+                </legend>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="min-w-0">
-                    <label htmlFor={kunciKuota} className="mb-1 block text-xs font-semibold text-teks-redup">
+                    <label
+                      htmlFor={kunciKuota}
+                      className="mb-1 block text-xs font-semibold text-teks-redup"
+                    >
                       Kuota penerima
                     </label>
                     <input
@@ -157,7 +166,10 @@ export function PeriodeForm({
                     <FieldError errors={galat?.[kunciKuota]} />
                   </div>
                   <div className="min-w-0">
-                    <label htmlFor={kunciCadangan} className="mb-1 block text-xs font-semibold text-teks-redup">
+                    <label
+                      htmlFor={kunciCadangan}
+                      className="mb-1 block text-xs font-semibold text-teks-redup"
+                    >
                       Cadangan
                     </label>
                     <input
@@ -179,7 +191,9 @@ export function PeriodeForm({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <SubmitButton>{sedangMengubah ? "Simpan perubahan" : "Buat periode"}</SubmitButton>
+        <SubmitButton>
+          {sedangMengubah ? "Simpan perubahan" : "Buat periode"}
+        </SubmitButton>
         {sedangMengubah ? (
           <Link href="/admin/periode" className={btnSecondary}>
             Batal

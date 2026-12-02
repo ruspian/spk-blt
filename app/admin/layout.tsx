@@ -12,7 +12,6 @@ export default async function AdminLayout({
 }) {
   const admin = await wajibAdmin();
 
-  // Hanya baca, untuk status ringkas di sidebar
   const periodeAktif = await prisma.periode.findFirst({
     where: { aktif: true },
     select: { nama: true, dipublikasikan: true },

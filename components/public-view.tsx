@@ -172,9 +172,9 @@ const ARTI_STATUS: ReadonlyArray<{
   readonly status: StatusKelayakan;
   readonly arti: string;
 }> = [
-  { status: "SANGAT_LAYAK", arti: "Masuk kuota penerima" },
-  { status: "LAYAK", arti: "Masuk daftar cadangan" },
-  { status: "TIDAK_LAYAK", arti: "Di luar kuota dan cadangan" },
+  { status: "SANGAT_LAYAK", arti: "Masuk Kuota Penerima" },
+  { status: "LAYAK", arti: "Kuota Cadangan" },
+  { status: "TIDAK_LAYAK", arti: "Tidak Masuk Kuota" },
 ];
 
 const kartuHasil = "border border-garis-halus bg-panel p-3 sm:p-5";

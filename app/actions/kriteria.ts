@@ -59,7 +59,7 @@ export async function simpanKriteria(
         });
       }
       if (error.code === "P2025") {
-        return gagal("Kriteria tidak ditemukan (mungkin sudah dihapus).");
+        return gagal("Kriteria tidak ditemukan.");
       }
     }
     console.error(error);

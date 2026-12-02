@@ -19,14 +19,10 @@ export const dynamic = "force-dynamic";
 const kepala = `${thClass} ${selRapatClass}`;
 const sel = `${tdClass} ${selRapatClass}`;
 const selAngka = `${sel} ${angkaClass}`;
-const judulSeksi = "mb-2 font-judul text-base font-semibold text-teks print:text-sm";
+const judulSeksi =
+  "mb-2 font-judul text-base font-semibold text-teks print:text-sm";
 const tabelDokumen = "w-full border border-garis-halus";
 
-/**
- * Blok pengesahan. Saat dicetak, blok ini ditaruh di dalam baris terakhir
- * tabel peringkat (lihat `ttdDiTabel`) bersama dua baris datanya, supaya tidak
- * pernah tertinggal sendirian di halaman terakhir dan tidak terpotong.
- */
 function Pengesahan({
   namaPeriode,
   denganJudul,
@@ -85,7 +81,7 @@ export default async function LaporanPage({
       .filter((p) => p.dusunId === d.id)
       .sort((a, b) => a.peringkatDusun - b.peringkatDusun),
   }));
-  // Dusun terakhir punya tabel: pengesahan ikut di dalamnya saat dicetak.
+
   const ttdDiTabel =
     (barisPerDusun[barisPerDusun.length - 1]?.baris.length ?? 0) > 0;
 
@@ -129,14 +125,24 @@ export default async function LaporanPage({
             <tbody>
               {hasil.kriteria.map((k) => (
                 <tr key={k.id}>
-                  <td className={selAngka} data-label="Kode">{k.kode}</td>
-                  <td className={sel} data-label="Kriteria">{k.nama}</td>
+                  <td className={selAngka} data-label="Kode">
+                    {k.kode}
+                  </td>
+                  <td className={sel} data-label="Kriteria">
+                    {k.nama}
+                  </td>
                   <td className={sel} data-label="Sifat">
                     {k.sifat === "BENEFIT" ? "Benefit" : "Cost"}
                   </td>
-                  <td className={selAngka} data-label="Bobot awal">{formatAngka(k.bobot, 2)}</td>
-                  <td className={selAngka} data-label="Bobot normal (W)">{formatAngka(k.bobotNormal, 4)}</td>
-                  <td className={selAngka} data-label="Pangkat">{formatAngka(k.pangkat, 4)}</td>
+                  <td className={selAngka} data-label="Bobot awal">
+                    {formatAngka(k.bobot, 2)}
+                  </td>
+                  <td className={selAngka} data-label="Bobot normal (W)">
+                    {formatAngka(k.bobotNormal, 4)}
+                  </td>
+                  <td className={selAngka} data-label="Pangkat">
+                    {formatAngka(k.pangkat, 4)}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -164,10 +170,18 @@ export default async function LaporanPage({
                 ).length;
                 return (
                   <tr key={d.id}>
-                    <td className={sel} data-label="Dusun">{d.nama}</td>
-                    <td className={sel} data-label="Kuota penerima">{k?.kuota ?? 0} orang</td>
-                    <td className={sel} data-label="Cadangan">{k?.cadangan ?? 0} orang</td>
-                    <td className={sel} data-label="Warga ikut perhitungan">{jumlah} orang</td>
+                    <td className={sel} data-label="Dusun">
+                      {d.nama}
+                    </td>
+                    <td className={sel} data-label="Kuota penerima">
+                      {k?.kuota ?? 0} orang
+                    </td>
+                    <td className={sel} data-label="Cadangan">
+                      {k?.cadangan ?? 0} orang
+                    </td>
+                    <td className={sel} data-label="Warga ikut perhitungan">
+                      {jumlah} orang
+                    </td>
                   </tr>
                 );
               })}
@@ -177,9 +191,7 @@ export default async function LaporanPage({
       </section>
 
       <section>
-        <h2 className={judulSeksi}>
-          C. Hasil Perankingan per Dusun
-        </h2>
+        <h2 className={judulSeksi}>C. Hasil Perankingan per Dusun</h2>
         {barisPerDusun.map(({ dusun: d, baris }, indeksDusun) => {
           const dusunTerakhir = indeksDusun === barisPerDusun.length - 1;
           return (
@@ -210,9 +222,7 @@ export default async function LaporanPage({
                         const berikut = baris[i + 1];
                         const gantiStatus =
                           berikut !== undefined && berikut.status !== b.status;
-                        // Dua baris terakhir dibawa ke halaman yang sama dengan pengesahan
-                        const dibawa =
-                          dusunTerakhir && i >= baris.length - 2;
+                        const dibawa = dusunTerakhir && i >= baris.length - 2;
                         const kelas = [
                           gantiStatus ? "batas-status" : "",
                           dibawa ? "bawa-ttd" : "",
@@ -220,14 +230,13 @@ export default async function LaporanPage({
                           .filter(Boolean)
                           .join(" ");
                         return (
-                          <tr
-                            key={b.wargaId}
-                            className={kelas || undefined}
-                          >
+                          <tr key={b.wargaId} className={kelas || undefined}>
                             <td className={`${selAngka} k-urut`}>
                               {b.peringkatDusun}
                             </td>
-                            <td className={`${selAngka} k-nik whitespace-nowrap`}>
+                            <td
+                              className={`${selAngka} k-nik whitespace-nowrap`}
+                            >
                               {b.nik}
                             </td>
                             <td className={`${sel} k-nama`}>{b.nama}</td>
@@ -265,9 +274,7 @@ export default async function LaporanPage({
         })}
       </section>
 
-      <footer
-        className={`mt-8 ${ttdDiTabel ? "print:hidden" : ""}`}
-      >
+      <footer className={`mt-8 ${ttdDiTabel ? "print:hidden" : ""}`}>
         <Pengesahan
           namaPeriode={hasil.periode.nama}
           denganJudul={!ttdDiTabel}

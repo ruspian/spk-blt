@@ -29,7 +29,7 @@ export async function loginAction(
         error: "Username atau password salah, atau akun terkunci sementara.",
       };
     }
-    // Galat lain dari proses login (mis. database mati) bukan salah kata sandi
+    // error lain dari auth
     if (error instanceof AuthError) {
       console.error(error);
       return {
@@ -37,7 +37,7 @@ export async function loginAction(
           "Login belum bisa diproses karena ada gangguan pada server atau database. Coba lagi sebentar lagi.",
       };
     }
-    throw error; // redirect internal Next.js harus dilempar ulang
+    throw error; // redirect internal Next.js
   }
 
   return { error: null };

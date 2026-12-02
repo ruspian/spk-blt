@@ -1,10 +1,6 @@
 import Link from "next/link";
 import { Alert } from "@/components/ui";
 
-/**
- * Ditampilkan sesudah simpan bila datanya masuk tetapi hitung ulang gagal,
- * supaya admin tidak menekan Simpan sekali lagi.
- */
 export function PeringatanHitung() {
   return (
     <div className="mb-5">

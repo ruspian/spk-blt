@@ -5,10 +5,6 @@ import { useFormStatus } from "react-dom";
 import { DialogKonfirmasi } from "@/components/dialog-konfirmasi";
 import { Spinner } from "@/components/icons";
 
-/**
- * Tombol kirim form. Jika diberi `pesan`, tombol membuka kotak konfirmasi dulu
- * dan form baru dikirim setelah tombol "ya" di dalam kotak itu ditekan.
- */
 export function ConfirmButton({
   pesan,
   judul = "Hapus data ini?",
@@ -32,11 +28,9 @@ export function ConfirmButton({
   const refDialog = useRef<HTMLDialogElement>(null);
   const refBatal = useRef<HTMLButtonElement>(null);
   const sebelumnyaProses = useRef(false);
-  // Kotak baru dibuat saat diperlukan: daftar panjang tidak memuat puluhan kotak tersembunyi
   const [dibuka, setDibuka] = useState(false);
   const teks = teksProses ?? (pesan ? "Menghapus..." : "Memproses...");
 
-  // Setelah proses selesai: kotak ditutup bila berhasil, tetap terbuka bila gagal
   useEffect(() => {
     if (sebelumnyaProses.current && !pending) {
       if (galat) refBatal.current?.focus();
@@ -48,7 +42,6 @@ export function ConfirmButton({
   useEffect(() => {
     if (!dibuka) return;
     refDialog.current?.showModal();
-    // Fokus awal di "Batal" agar menekan Enter tidak langsung menghapus
     refBatal.current?.focus();
   }, [dibuka]);
 

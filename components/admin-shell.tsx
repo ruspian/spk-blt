@@ -6,7 +6,6 @@ import { Icon } from "@/components/icons";
 import type { StatusPeriodeAktif } from "@/types/admin";
 import { IsiSidebar } from "./sidebar";
 
-/** Sama dengan breakpoint "lg" Tailwind: sidebar menetap mulai lebar ini. */
 const KUERI_DESKTOP = "(min-width: 1024px)";
 
 export function AdminShell({
@@ -37,7 +36,6 @@ export function AdminShell({
     const tutupDenganEsc = (event: KeyboardEvent): void => {
       if (event.key === "Escape") setTerbuka(false);
     };
-    // Layar dilebarkan saat drawer terbuka: tutup agar kunci gulir dilepas
     const layarDesktop = window.matchMedia(KUERI_DESKTOP);
     const tutupDiDesktop = (event: MediaQueryListEvent): void => {
       if (event.matches) setTerbuka(false);
@@ -59,7 +57,6 @@ export function AdminShell({
 
   return (
     <div className="min-h-dvh bg-arsip print:min-h-0 print:bg-white">
-      {/* Bilah atas HP & tablet. "inert" menahan fokus tetap di dalam drawer */}
       <header
         inert={terbuka}
         className="no-print sticky top-0 z-30 flex items-center gap-3 border-b-2 border-garis bg-panel px-4 py-2 font-ui text-teks lg:hidden"
@@ -94,7 +91,6 @@ export function AdminShell({
         />
       </aside>
 
-      {/* Drawer HP & tablet: saat tertutup tidak memakan ruang konten */}
       <div
         className={`no-print fixed inset-0 z-40 lg:hidden ${terbuka ? "" : "pointer-events-none"}`}
         inert={!terbuka}

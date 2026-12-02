@@ -4,17 +4,36 @@ import { ConfirmButton } from "@/components/confirm-button";
 import { Icon, Spinner } from "@/components/icons";
 import type { ItemMenu, StatusPeriodeAktif } from "@/types/admin";
 
-// Sidebar bergaya "lembar indeks arsip": tiap menu punya kode di kolom kiri.
 const MENU_UTAMA: ReadonlyArray<ItemMenu> = [
   { kode: "01", href: "/admin", label: "Ringkasan", ikon: "dashboard" },
-  { kode: "02", href: "/admin/periode", label: "Periode & Kuota", ikon: "periode" },
-  { kode: "03", href: "/admin/kriteria", label: "Kriteria & Bobot", ikon: "kriteria" },
+  {
+    kode: "02",
+    href: "/admin/periode",
+    label: "Periode & Kuota",
+    ikon: "periode",
+  },
+  {
+    kode: "03",
+    href: "/admin/kriteria",
+    label: "Kriteria & Bobot",
+    ikon: "kriteria",
+  },
   { kode: "04", href: "/admin/warga", label: "Data Warga", ikon: "warga" },
-  { kode: "05", href: "/admin#peringkat", label: "Hasil Perankingan", ikon: "daftar" },
+  {
+    kode: "05",
+    href: "/admin#peringkat",
+    label: "Hasil Perankingan",
+    ikon: "daftar",
+  },
 ];
 
 const MENU_PUBLIK: ReadonlyArray<ItemMenu> = [
-  { kode: "P1", href: "/cek-penerima", label: "Rute publik warga", ikon: "publik" },
+  {
+    kode: "P1",
+    href: "/cek-penerima",
+    label: "Rute publik warga",
+    ikon: "publik",
+  },
   { kode: "P2", href: "/", label: "Beranda", ikon: "beranda" },
 ];
 
@@ -25,9 +44,8 @@ function IndikatorMuat() {
 
 function aktifKah(pathname: string, href: string): boolean {
   if (href === "/admin") return pathname === "/admin";
-  // Menu "Hasil Perankingan" menunjuk bagian di dashboard; penanda aktifnya
-  // dipakai halaman laporan perankingan.
-  if (href === "/admin#peringkat") return pathname.startsWith("/admin/laporan/");
+  if (href === "/admin#peringkat")
+    return pathname.startsWith("/admin/laporan/");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -122,11 +140,9 @@ export function IsiSidebar({
   nama: string;
   pathname: string;
   saatPilih: () => void;
-  /** undefined = status tidak ditampilkan; null = belum ada periode aktif */
   periodeAktif?: StatusPeriodeAktif | null;
 }) {
   return (
-    // Seluruh isi bisa digulir agar tombol Keluar tetap terjangkau di layar pendek
     <div className="flex h-full flex-col overflow-y-auto overscroll-contain bg-panel font-ui text-teks">
       <div className="border-b-2 border-garis py-4 pl-4 pr-16 lg:pr-4">
         <p className="font-judul text-2xl font-bold leading-[1.15]">SPK-BLT</p>

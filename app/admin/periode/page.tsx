@@ -26,7 +26,7 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 const KUOTA_USULAN: ReadonlyArray<number> = [3, 3, 4, 4];
-const CADANGAN_USULAN = 2; // usulan awal jumlah cadangan per dusun
+const CADANGAN_USULAN = 2;
 
 export default async function PeriodePage({
   searchParams,
@@ -46,7 +46,6 @@ export default async function PeriodePage({
 
   const hariIni = new Date();
 
-  // Usulan awal periode
   const kuotaAwal: Record<string, KuotaAwal> = {};
   dusun.forEach((d, index) => {
     kuotaAwal[d.id] = {
@@ -74,7 +73,6 @@ export default async function PeriodePage({
             {daftarPeriode.map((p) => (
               <li
                 key={p.id}
-                // Periode aktif ditandai garis hijau di sisi kiri
                 className={`py-4 first:pt-0 last:pb-0 ${
                   p.aktif ? "border-l-4 border-l-pinus pl-3 sm:pl-4" : ""
                 }`}
@@ -134,7 +132,6 @@ export default async function PeriodePage({
                         value={p.dipublikasikan ? "0" : "1"}
                       />
                       <ConfirmButton
-                        // Hanya langkah lanjutan periode aktif yang ditonjolkan
                         className={
                           p.aktif && !p.dipublikasikan
                             ? btnPrimary
@@ -155,10 +152,16 @@ export default async function PeriodePage({
                       </ConfirmButton>
                     </FormAksi>
                   </GrupAksi>
-                  <Link href={`/admin/laporan/${p.id}`} className={btnSecondary}>
+                  <Link
+                    href={`/admin/laporan/${p.id}`}
+                    className={btnSecondary}
+                  >
                     Laporan PDF
                   </Link>
-                  <Link href={`/admin/periode/${p.id}`} className={btnSecondary}>
+                  <Link
+                    href={`/admin/periode/${p.id}`}
+                    className={btnSecondary}
+                  >
                     Ubah
                   </Link>
                   <FormHapus
@@ -177,9 +180,7 @@ export default async function PeriodePage({
       </Card>
 
       <Card>
-        <h2 className={`mb-3 ${judulBagianClass}`}>
-          Buat periode baru
-        </h2>
+        <h2 className={`mb-3 ${judulBagianClass}`}>Buat periode baru</h2>
         <PeriodeForm
           dusun={dusun}
           awal={{

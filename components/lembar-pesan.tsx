@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-/** Lembar pemberitahuan untuk halaman tidak ditemukan dan halaman galat */
 export function LembarPesan({
   cap,
   judul,
@@ -8,7 +7,6 @@ export function LembarPesan({
   aksi,
   catatan,
 }: {
-  /** Satu kata pendek pada cap stempel */
   cap: string;
   judul: string;
   pesan: string;

@@ -115,7 +115,9 @@ export function WargaForm({
       </div>
 
       <div>
-        <h2 className={`mb-1 border-t border-garis-halus pt-4 ${judulBagianClass}`}>
+        <h2
+          className={`mb-1 border-t border-garis-halus pt-4 ${judulBagianClass}`}
+        >
           Nilai kriteria
         </h2>
         <p className="mb-3 max-w-3xl text-sm text-teks-redup">

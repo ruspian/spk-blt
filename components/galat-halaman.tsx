@@ -24,7 +24,6 @@ export function GalatHalaman({
   }, [error]);
 
   function cobaLagi(): void {
-    // refresh() meminta ulang data server, reset() merender ulang bagian yang gagal
     startTransition(() => {
       router.refresh();
       reset();
@@ -36,7 +35,6 @@ export function GalatHalaman({
       cap="GAGAL"
       judul="Halaman gagal dimuat"
       pesan="Terjadi kendala saat mengambil data. Coba lagi beberapa saat."
-      // Pesan galat asli tidak ditampilkan agar rincian sistem tidak bocor
       catatan={error.digest ? `Kode galat: ${error.digest}` : undefined}
       aksi={
         <>

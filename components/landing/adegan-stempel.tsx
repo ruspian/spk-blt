@@ -10,11 +10,9 @@ import type { StatusKelayakan } from "@/lib/wp";
 type GayaVariabel = CSSProperties & Record<`--${string}`, number>;
 
 interface Ukuran {
-  /** posisi sudut kiri belakang bawah */
   x: number;
   y: number;
   z: number;
-  /** panjang (sumbu x), lebar (sumbu y), tinggi */
   p: number;
   l: number;
   t: number;
@@ -64,10 +62,6 @@ const CAP: Readonly<
   TIDAK_LAYAK: { teks: "TIDAK\nLAYAK", kelas: gaya.capTidakLayak },
 };
 
-/**
- * Hanya gambar (aria-hidden). Isi yang sama tersedia sebagai teks di panel.
- * Tanpa props dan di-memo: setelah dipasang, gerak sepenuhnya milik Anime.js.
- */
 export const AdeganStempel = memo(function AdeganStempel() {
   const labelLampu = ["U", ...ILUSTRASI.kriteria.map((k) => k.kode)];
 
@@ -76,20 +70,18 @@ export const AdeganStempel = memo(function AdeganStempel() {
       <div className={gaya.bingkai}>
         <div className={gaya.meja}>
           <div className={gaya.badanMeja} data-meja="">
-            {/* Badan meja */}
             <Balok x={0} y={0} z={-5} p={100} l={58} t={5} bahan={gaya.kayu} />
             <div className={gaya.permukaan} />
             <div className={gaya.sabuk} data-sabuk="" />
             <div className={gaya.landasan} />
 
             <Tanda x={4} y={53}>
-              BERKAS MASUK
+              BERKAS
             </Tanda>
             <Tanda x={73} y={53}>
-              RAK HASIL
+              HASIL
             </Tanda>
 
-            {/* Konsol lampu: usia dan kelengkapan (U), lalu tiap kriteria */}
             <Balok x={5} y={4} z={0} p={30} l={12} t={5} bahan={gaya.konsol}>
               <div className={gaya.deretLampu}>
                 {labelLampu.map((label) => (
@@ -101,15 +93,29 @@ export const AdeganStempel = memo(function AdeganStempel() {
               </div>
             </Balok>
 
-            {/* Rangka mesin press: tiang di belakang ban, lengan ke depan */}
             <Balok x={40} y={3} z={0} p={20} l={15} t={3} bahan={gaya.besi} />
             <Balok x={43} y={5} z={3} p={14} l={10} t={34} bahan={gaya.besi} />
             <Balok x={44} y={5} z={37} p={12} l={35} t={6} bahan={gaya.besi} />
 
-            {/* Kepala stempel: bantalan karet, leher, batang, dan kenop */}
             <div className={gaya.kepala} data-kepala="">
-              <Balok x={39} y={29} z={0} p={22} l={14} t={4} bahan={gaya.karet} />
-              <Balok x={44} y={31} z={4} p={12} l={10} t={5} bahan={gaya.kayu} />
+              <Balok
+                x={39}
+                y={29}
+                z={0}
+                p={22}
+                l={14}
+                t={4}
+                bahan={gaya.karet}
+              />
+              <Balok
+                x={44}
+                y={31}
+                z={4}
+                p={12}
+                l={10}
+                t={5}
+                bahan={gaya.kayu}
+              />
               <Balok
                 x={48.5}
                 y={34.5}
@@ -119,7 +125,15 @@ export const AdeganStempel = memo(function AdeganStempel() {
                 t={29}
                 bahan={gaya.logam}
               />
-              <Balok x={45} y={32} z={38} p={10} l={8} t={3.5} bahan={gaya.kayu} />
+              <Balok
+                x={45}
+                y={32}
+                z={38}
+                p={10}
+                l={8}
+                t={3.5}
+                bahan={gaya.kayu}
+              />
             </div>
 
             {BERKAS_DIPROSES.map((berkas, urutan) => {
@@ -135,19 +149,17 @@ export const AdeganStempel = memo(function AdeganStempel() {
                 : { teks: "DISISIHKAN", kelas: gaya.capDisisihkan };
               return (
                 <div
-                  key={berkas.huruf}
+                  key={berkas.warga}
                   className={gaya.kertas}
                   style={posisi}
-                  data-kertas={berkas.huruf}
+                  data-kertas={berkas.warga}
                 >
                   <div className={gaya.lembar}>
-                    <span className={gaya.judulBerkas}>
-                      BERKAS {berkas.huruf}
-                    </span>
+                    <span className={gaya.judulBerkas}>{berkas.warga}</span>
                     <span className={gaya.barisIsi} />
                     <span
                       className={`${gaya.cap} ${cap.kelas ?? ""}`}
-                      data-cap={berkas.huruf}
+                      data-cap={berkas.warga}
                     >
                       {cap.teks}
                     </span>

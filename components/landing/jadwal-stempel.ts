@@ -1,28 +1,16 @@
-/**
- * Jadwal animasi Mesin Stempel (milidetik). Satu sumber waktu dipakai dua kali:
- * linimasa Anime.js untuk gerak, dan panel teks untuk membaca posisi saat ini.
- * Dengan begitu lampu, cap, dan tulisan selalu sinkron, termasuk saat melompat.
- */
 import {
   ILUSTRASI,
   type BerkasContoh,
 } from "@/components/landing/data-ilustrasi";
 
-/** Dipilih agar keempat kemungkinan hasil terlihat */
-const URUTAN_BERKAS = ["C", "J", "B", "D"] as const;
+const URUTAN_BERKAS = ["Otong", "Sentot", "Mei-Mei", "Juned"] as const;
 
 export const BERKAS_DIPROSES: ReadonlyArray<BerkasContoh> =
-  URUTAN_BERKAS.flatMap((huruf) =>
-    ILUSTRASI.berkas.filter((b) => b.huruf === huruf),
+  URUTAN_BERKAS.flatMap((warga) =>
+    ILUSTRASI.berkas.filter((b) => b.warga === warga),
   );
 
-export const NAMA_TAHAP = [
-  "Masuk",
-  "Saring",
-  "Nilai",
-  "Cap",
-  "Hasil",
-] as const;
+export const NAMA_TAHAP = ["Masuk", "Saring", "Nilai", "Cap", "Hasil"] as const;
 
 export const TAHAP_NILAI = 2;
 export const TAHAP_CAP = 3;
@@ -47,13 +35,10 @@ export const DURASI = {
 
 export interface JadwalBerkas {
   readonly berkas: BerkasContoh;
-  /** Waktu mulai tiap tahap, urutannya sama dengan NAMA_TAHAP */
   readonly mulaiTahap: readonly [number, number, number, number, number];
   readonly waktuSaring: number;
-  /** Kosong untuk berkas yang disisihkan */
   readonly waktuLampu: ReadonlyArray<number>;
   readonly waktuSkor: number | null;
-  /** Saat bantalan stempel menyentuh kertas */
   readonly waktuCap: number;
   readonly selesai: number;
 }
@@ -72,8 +57,7 @@ function susunJadwal(): ReadonlyArray<JadwalBerkas> {
     const akhirLampu = nilai + jumlahLampu * DURASI.antarLampu;
     const cap =
       akhirLampu + (berkas.hasil ? DURASI.bacaSkor : DURASI.tanpaNilai);
-    const waktuCap =
-      cap + DURASI.bacaPeringkat + DURASI.angkat + DURASI.tekan;
+    const waktuCap = cap + DURASI.bacaPeringkat + DURASI.angkat + DURASI.tekan;
     const hasil = waktuCap + DURASI.tahan + DURASI.naik + DURASI.bacaCap;
     waktu = hasil + DURASI.hasil;
 
@@ -142,14 +126,12 @@ export function posisiSama(a: PosisiLinimasa, b: PosisiLinimasa): boolean {
   );
 }
 
-/** Titik akhir sebuah tahap: tampilan tahap itu dalam keadaan sudah selesai */
 export function waktuAkhirTahap(indeksBerkas: number, tahap: number): number {
   const jadwal = JADWAL[indeksBerkas];
   if (!jadwal) return 0;
   return (jadwal.mulaiTahap[tahap + 1] ?? jadwal.selesai) - 1;
 }
 
-// Tata letak di meja, satuan --u (lebar meja = 100)
 export interface PosisiKertas {
   readonly x: number;
   readonly y: number;
@@ -177,7 +159,6 @@ export function posisiRak(urutan: number): PosisiKertas {
   };
 }
 
-// Cukup tinggi agar seluruh kertas di landasan tetap terlihat saat stempel diam
 export const KEPALA_ATAS = 20;
 export const KEPALA_ANGKAT = 22.5;
 export const KEPALA_BAWAH = 1.6;

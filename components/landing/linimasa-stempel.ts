@@ -1,9 +1,3 @@
-/**
- * Seluruh gerak Mesin Stempel, dengan Anime.js. Hanya variabel CSS yang
- * dianimasikan; bentuk transform 3D tetap diatur CSS sehingga ukurannya
- * mengikuti lebar layar. Setiap tween memakai nilai awal dan akhir yang
- * eksplisit agar aman saat linimasa dilompati maju atau mundur.
- */
 import { createTimeline, type Timeline } from "animejs/timeline";
 import {
   DURASI,
@@ -64,12 +58,11 @@ export function buatLinimasa(
   };
 
   JADWAL.forEach((jadwal, urutan) => {
-    const { huruf, hasil } = jadwal.berkas;
-    const kertas = ambil(akar, `[data-kertas="${huruf}"]`);
-    const cap = ambil(akar, `[data-cap="${huruf}"]`);
+    const { warga, hasil } = jadwal.berkas;
+    const kertas = ambil(akar, `[data-kertas="${warga}"]`);
+    const cap = ambil(akar, `[data-cap="${warga}"]`);
     const [masuk, , , tahapCap, tahapHasil] = jadwal.mulaiTahap;
 
-    // Lampu dari berkas sebelumnya dipadamkan saat berkas baru masuk
     const sebelumnya = JADWAL[urutan - 1];
     if (sebelumnya) {
       const menyala = [
@@ -83,7 +76,6 @@ export function buatLinimasa(
       );
     }
 
-    // 1. Masuk: ban berjalan membawa berkas ke bawah stempel
     jalankanSabuk(masuk, DURASI.geserMasuk);
     garis.add(
       kertas,
@@ -95,7 +87,6 @@ export function buatLinimasa(
       masuk,
     );
 
-    // 2. Saring (lampu merah jika gagal), lalu 3. lampu kriteria berurutan
     if (lampuSaring) {
       garis.add(
         lampuSaring,
@@ -121,7 +112,6 @@ export function buatLinimasa(
       }
     });
 
-    // 4. Cap: ancang-ancang, tekan, tahan, angkat
     const angkat = tahapCap + DURASI.bacaPeringkat;
     garis.add(
       kepala,
@@ -146,7 +136,6 @@ export function buatLinimasa(
       { "--tampak": [0, hasil ? 1 : 0.95], duration: 1 },
       jadwal.waktuCap,
     );
-    // Getaran pendek tanpa pantulan berlebihan
     garis.add(
       meja,
       { "--getar": [0, 1.1], duration: 70, ease: "out(2)" },
@@ -167,7 +156,6 @@ export function buatLinimasa(
       jadwal.waktuCap + DURASI.tahan,
     );
 
-    // 5. Hasil: berkas bercap bergeser ke rak
     jalankanSabuk(tahapHasil, DURASI.geserHasil);
     garis.add(
       kertas,
@@ -180,7 +168,6 @@ export function buatLinimasa(
     );
   });
 
-  // Pewaktu kosong di ujung agar durasi linimasa sama persis dengan jadwal
   garis.add({ duration: 1 }, DURASI_TOTAL - 1);
 
   return garis;

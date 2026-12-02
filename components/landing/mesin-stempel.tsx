@@ -35,7 +35,6 @@ export function MesinStempel() {
   const adeganRef = useRef<HTMLDivElement | null>(null);
   const linimasaRef = useRef<Timeline | null>(null);
   const sudahMulai = useRef(false);
-  /** Waktu berhenti saat pengguna meminta satu berkas saja */
   const hentiDiRef = useRef<number | null>(null);
 
   const bacaWaktu = useCallback((waktu: number): void => {
@@ -54,7 +53,6 @@ export function MesinStempel() {
     [bacaWaktu],
   );
 
-  // Linimasa dibuat di dalam scope; revert() membersihkan semuanya saat lepas
   useEffect(() => {
     const akar = adeganRef.current;
     if (!akar) return;
@@ -83,7 +81,6 @@ export function MesinStempel() {
     };
   }, [bacaWaktu]);
 
-  // Pengguna yang mengurangi animasi melihat gambar diam: berkas pertama sudah dicap
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     function terapkan(): void {
@@ -100,7 +97,6 @@ export function MesinStempel() {
     return () => media.removeEventListener("change", terapkan);
   }, [lompat]);
 
-  // Mulai sekali saat adegan sudah cukup terlihat
   useEffect(() => {
     const adegan = adeganRef.current;
     if (!adegan) return;
@@ -117,8 +113,6 @@ export function MesinStempel() {
     return () => pengamat.disconnect();
   }, []);
 
-  // Jeda otomatis hanya jika seluruh panel sudah keluar layar, sehingga tombol
-  // yang masih terlihat tetap langsung menjalankan animasi saat ditekan
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
@@ -156,11 +150,9 @@ export function MesinStempel() {
       lompat(akhirCap);
       return;
     }
-    // Putar berkas ini saja, lalu berhenti setelah dicap
     lompat(jadwal.mulaiTahap[0]);
     hentiDiRef.current = akhirCap;
     setMemutar(true);
-    // Jika sebelumnya sudah berputar, efek tidak jalan lagi, jadi lanjutkan di sini
     if (terlihat) linimasaRef.current?.play();
   }
 
@@ -188,11 +180,9 @@ export function MesinStempel() {
           id="judul-mesin"
           className="font-piksel text-2xl font-bold leading-none sm:text-3xl"
         >
-          Mesin Stempel Kelayakan
+          Ilustrasi
         </h2>
-        <p className="mt-1.5 text-xs">
-          Ilustrasi dengan data contoh, bukan data warga
-        </p>
+        <p className="mt-1.5 text-xs">Proses perangkingan data warga</p>
       </div>
 
       <div ref={adeganRef}>
@@ -207,7 +197,7 @@ export function MesinStempel() {
         >
           {BERKAS_DIPROSES.map((b, i) => (
             <button
-              key={b.huruf}
+              key={b.warga}
               type="button"
               onClick={() => pilihBerkas(i)}
               aria-pressed={i === posisi.indeksBerkas}
@@ -215,7 +205,7 @@ export function MesinStempel() {
                 i === posisi.indeksBerkas ? kelasAktif : kelasBiasa
               }`}
             >
-              Berkas {b.huruf}
+              {b.warga}
             </button>
           ))}
         </div>

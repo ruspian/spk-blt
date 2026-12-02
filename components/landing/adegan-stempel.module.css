@@ -6,7 +6,6 @@
 .panggung {
   container-type: inline-size;
   width: 100%;
-  /* Cadangan: bagian 3D tidak boleh membuat halaman bergeser ke samping */
   overflow: hidden;
 }
 
@@ -95,7 +94,7 @@
   transform: translateZ(1px);
 }
 
-/* ---------- Balok serbaguna: sisi atas, depan, dan kiri ---------- */
+/* ---------- Balok sisi atas, depan, dan kiri ---------- */
 .benda,
 .balok {
   position: absolute;
@@ -150,7 +149,7 @@
   transform: rotateY(90deg);
 }
 
-/* Warna bahan: besi cat hijau tua, kayu, karet terakota, kuningan */
+/* Warna bahan */
 .besi {
   --atas: #3f4a42;
   --depan: #2f3832;
@@ -221,7 +220,7 @@
   background: #4d4941;
 }
 
-/* Lapisan bawah: menyala kuning. Lapisan atas: merah saat berkas gagal saring */
+/* Lapisan bawah */
 .lampu::before,
 .lampu::after {
   content: "";
@@ -289,7 +288,7 @@
   );
 }
 
-/* Cap muncul saat bantalan stempel menyentuh kertas */
+/* Cap  */
 .cap {
   --tampak: 0;
   position: absolute;
@@ -326,5 +325,5 @@
 
 .capDisisihkan {
   color: var(--color-karat);
-  font-size: calc(var(--u) * 4.4);
+  font-size: calc(var(--u) * 3.3);
 }

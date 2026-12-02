@@ -19,25 +19,25 @@ function jumlahPesaing(berkas: BerkasContoh): number {
 }
 
 function keterangan(berkas: BerkasContoh, tahap: number): string {
-  const nama = `Berkas ${berkas.huruf}`;
+  const nama = `Berkas ${berkas.warga}`;
   const disisihkan = berkas.hasil === null;
   switch (tahap) {
     case 0:
-      return `${nama} masuk ke meja validasi.`;
+      return `Berkas ${nama} masuk ke meja validasi.`;
     case 1:
       return "Usia minimum dan kelengkapan nilai diperiksa lebih dulu.";
     case 2:
       return disisihkan
         ? "Berkas ini tidak lolos saring, jadi skornya tidak dihitung."
-        : "Tiap nilai dipangkatkan dengan bobot (negatif untuk cost), lalu dikalikan menjadi S. V adalah S dibagi total S.";
+        : "Tiap nilai dipangkatkan dengan bobot normal, lalu dikalikan untuk menghasilkan vektor S. Vektor S dibandingkan untuk menghasilkan vektor V.";
     case TAHAP_CAP:
       return disisihkan
         ? `${nama} dicap disisihkan: ${berkas.alasanSisih}.`
         : `Setelah semua berkas dihitung, peringkat dibandingkan dengan kuota ${KUOTA_CONTOH.kuota} penerima dan ${KUOTA_CONTOH.cadangan} cadangan per dusun.`;
     default:
       return disisihkan
-        ? `${nama} dipindahkan ke rak tanpa skor.`
-        : `${nama} dipindahkan ke rak hasil bersama statusnya.`;
+        ? `${nama} dipindahkan ke tempat tanpa skor.`
+        : `${nama} dipindahkan ke tempat hasil bersama statusnya.`;
   }
 }
 
@@ -61,7 +61,6 @@ function Angka({ label, nilai }: { label: string; nilai: string }) {
   );
 }
 
-/** Pembacaan alat: teks yang mengikuti posisi animasi */
 export function PanelValidasi({
   berkas,
   posisi,
@@ -76,7 +75,6 @@ export function PanelValidasi({
   return (
     <div className="px-4 py-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        {/* Angka tetap memakai huruf mono: angka piksel mudah salah baca */}
         <h3 className="flex items-baseline gap-2 text-base">
           <span className="font-angka font-semibold">
             {posisi.tahap + 1}/{NAMA_TAHAP.length}
@@ -86,19 +84,17 @@ export function PanelValidasi({
           </span>
         </h3>
         <p className="text-sm font-semibold">
-          Berkas {berkas.huruf}, Dusun {berkas.dusun} dari{" "}
-          {DUSUN_CONTOH.length} dusun contoh
+          {berkas.warga}, Dusun {berkas.dusun} dari {DUSUN_CONTOH.length} dusun
         </p>
       </div>
 
-      {/* Semua kemungkinan keterangan ditumpuk agar tinggi panel tidak melompat */}
       <div className="mt-1 grid">
         {BERKAS_DIPROSES.map((contoh) =>
           NAMA_TAHAP.map((nama, tahap) => (
             <p
-              key={`${contoh.huruf}-${nama}`}
+              key={`${contoh.warga}-${nama}`}
               className={`col-start-1 row-start-1 text-sm text-teks-redup ${
-                contoh.huruf === berkas.huruf && tahap === posisi.tahap
+                contoh.warga === berkas.warga && tahap === posisi.tahap
                   ? ""
                   : "invisible"
               }`}
@@ -187,7 +183,7 @@ export function PanelValidasi({
       </dl>
 
       <p className="mt-3 flex min-h-7 flex-wrap items-center gap-2 text-sm">
-        <span className="font-semibold">Hasil cap:</span>
+        <span className="font-semibold">Hasil:</span>
         {!posisi.sudahDicap ? (
           <span className="text-teks-redup">menunggu stempel</span>
         ) : hasil ? (

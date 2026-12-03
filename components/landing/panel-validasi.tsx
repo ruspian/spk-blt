@@ -3,15 +3,14 @@ import {
   ILUSTRASI,
   KUOTA_CONTOH,
   USIA_MINIMAL_CONTOH,
-  type BerkasContoh,
 } from "@/components/landing/data-ilustrasi";
 import {
   BERKAS_DIPROSES,
   NAMA_TAHAP,
   TAHAP_CAP,
-  type PosisiLinimasa,
 } from "@/components/landing/jadwal-stempel";
 import { formatAngka, StatusBadge } from "@/components/ui";
+import { BerkasContoh, PosisiLinimasa } from "@/types/landing";
 
 function jumlahPesaing(berkas: BerkasContoh): number {
   return ILUSTRASI.berkas.filter((b) => b.dusun === berkas.dusun && b.hasil)

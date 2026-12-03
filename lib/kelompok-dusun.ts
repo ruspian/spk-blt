@@ -1,5 +1,5 @@
 import { KelompokDusun } from "@/types/admin";
-import { BarisPeringkat } from "./services/spk";
+import { BarisPeringkat } from "@/types/spk";
 
 export function kelompokkanPerDusun(
   peringkat: ReadonlyArray<BarisPeringkat>,

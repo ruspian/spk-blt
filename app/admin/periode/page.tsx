@@ -9,7 +9,7 @@ import { ConfirmButton } from "@/components/confirm-button";
 import { FormAksi, GrupAksi } from "@/components/form-aksi";
 import { FormHapus } from "@/components/form-hapus";
 import { PeringatanHitung } from "@/components/peringatan-hitung";
-import { PeriodeForm, type KuotaAwal } from "@/components/periode-form";
+import { PeriodeForm } from "@/components/periode-form";
 import {
   Alert,
   Badge,
@@ -22,6 +22,7 @@ import {
 } from "@/components/ui";
 import { formatTanggalIndonesia, formatTanggalIso } from "@/lib/age";
 import { prisma } from "@/lib/prisma";
+import { KuotaAwal } from "@/types/periode";
 
 export const dynamic = "force-dynamic";
 

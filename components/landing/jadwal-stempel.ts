@@ -1,7 +1,10 @@
+import { ILUSTRASI } from "@/components/landing/data-ilustrasi";
 import {
-  ILUSTRASI,
-  type BerkasContoh,
-} from "@/components/landing/data-ilustrasi";
+  BerkasContoh,
+  JadwalBerkas,
+  PosisiKertas,
+  PosisiLinimasa,
+} from "@/types/landing";
 
 const URUTAN_BERKAS = ["Otong", "Sentot", "Mei-Mei", "Juned"] as const;
 
@@ -32,16 +35,6 @@ export const DURASI = {
   geserHasil: 760,
   hasil: 1050,
 } as const;
-
-export interface JadwalBerkas {
-  readonly berkas: BerkasContoh;
-  readonly mulaiTahap: readonly [number, number, number, number, number];
-  readonly waktuSaring: number;
-  readonly waktuLampu: ReadonlyArray<number>;
-  readonly waktuSkor: number | null;
-  readonly waktuCap: number;
-  readonly selesai: number;
-}
 
 function susunJadwal(): ReadonlyArray<JadwalBerkas> {
   let waktu = 0;
@@ -75,15 +68,6 @@ function susunJadwal(): ReadonlyArray<JadwalBerkas> {
 
 export const JADWAL = susunJadwal();
 export const DURASI_TOTAL = JADWAL[JADWAL.length - 1]?.selesai ?? 0;
-
-export interface PosisiLinimasa {
-  readonly indeksBerkas: number;
-  readonly tahap: number;
-  readonly saringSelesai: boolean;
-  readonly lampuNyala: number;
-  readonly skorTampil: boolean;
-  readonly sudahDicap: boolean;
-}
 
 export function bacaPosisi(waktu: number): PosisiLinimasa {
   let indeksBerkas = 0;
@@ -130,13 +114,6 @@ export function waktuAkhirTahap(indeksBerkas: number, tahap: number): number {
   const jadwal = JADWAL[indeksBerkas];
   if (!jadwal) return 0;
   return (jadwal.mulaiTahap[tahap + 1] ?? jadwal.selesai) - 1;
-}
-
-export interface PosisiKertas {
-  readonly x: number;
-  readonly y: number;
-  readonly z: number;
-  readonly s: number;
 }
 
 export function posisiTumpukan(urutan: number): PosisiKertas {

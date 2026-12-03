@@ -3,11 +3,9 @@ import {
   tentukanPeringkatDanStatus,
   type ItemPeringkat,
   type KuotaWp,
-  type StatusKelayakan,
   type WpKriteria,
 } from "@/lib/wp";
-
-export type DusunContoh = "I" | "II";
+import { BerkasContoh, BerkasMasuk, DusunContoh } from "@/types/landing";
 
 export const DUSUN_CONTOH: ReadonlyArray<DusunContoh> = ["I", "II"];
 export const USIA_MINIMAL_CONTOH = 40;
@@ -18,13 +16,6 @@ const KRITERIA_CONTOH: ReadonlyArray<WpKriteria> = [
   { id: "k2", kode: "K2", nama: "Tanggungan", sifat: "BENEFIT", bobot: 4 },
   { id: "k3", kode: "K3", nama: "Kondisi rumah", sifat: "BENEFIT", bobot: 3 },
 ];
-
-interface BerkasMasuk {
-  readonly warga: string;
-  readonly dusun: DusunContoh;
-  readonly usia: number;
-  readonly nilai: Readonly<Record<string, number>>;
-}
 
 const BERKAS_MASUK: ReadonlyArray<BerkasMasuk> = [
   { warga: "Maman", dusun: "I", usia: 58, nilai: { k1: 2, k2: 4, k3: 3 } },
@@ -38,22 +29,6 @@ const BERKAS_MASUK: ReadonlyArray<BerkasMasuk> = [
   { warga: "Sentot", dusun: "I", usia: 41, nilai: { k1: 3, k2: 2, k3: 4 } },
   { warga: "Jannah", dusun: "II", usia: 60, nilai: { k1: 2, k2: 2, k3: 3 } },
 ];
-
-export interface HasilBerkas {
-  readonly vektorS: number;
-  readonly vektorV: number;
-  readonly peringkatDusun: number;
-  readonly status: StatusKelayakan;
-}
-
-export interface BerkasContoh {
-  readonly warga: string;
-  readonly dusun: DusunContoh;
-  readonly usia: number;
-  readonly nilai: Readonly<Record<string, number>>;
-  readonly alasanSisih: string | null;
-  readonly hasil: HasilBerkas | null;
-}
 
 function alasanSisih(berkas: BerkasMasuk): string | null {
   if (berkas.usia < USIA_MINIMAL_CONTOH) {

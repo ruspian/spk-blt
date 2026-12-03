@@ -13,10 +13,10 @@ import {
   posisiSama,
   TAHAP_CAP,
   waktuAkhirTahap,
-  type PosisiLinimasa,
 } from "@/components/landing/jadwal-stempel";
 import { buatLinimasa } from "@/components/landing/linimasa-stempel";
 import { PanelValidasi } from "@/components/landing/panel-validasi";
+import { PosisiLinimasa } from "@/types/landing";
 
 const kelasKontrol =
   "inline-flex min-h-11 items-center justify-center rounded-sm border text-sm font-semibold transition-colors motion-reduce:transition-none";

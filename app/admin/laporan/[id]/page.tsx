@@ -13,6 +13,7 @@ import {
 import { formatTanggalIndonesia } from "@/lib/age";
 import { prisma } from "@/lib/prisma";
 import { hitungPeriode } from "@/lib/services/spk";
+import Pengesahan from "@/components/pengesahan";
 
 export const dynamic = "force-dynamic";
 
@@ -22,41 +23,6 @@ const selAngka = `${sel} ${angkaClass}`;
 const judulSeksi =
   "mb-2 font-judul text-base font-semibold text-teks print:text-sm";
 const tabelDokumen = "w-full border border-garis-halus";
-
-function Pengesahan({
-  namaPeriode,
-  denganJudul,
-}: {
-  namaPeriode: string;
-  denganJudul: boolean;
-}) {
-  const dicetakPada = new Date().toLocaleString("id-ID", {
-    timeZone: "Asia/Makassar",
-  });
-  return (
-    <div
-      className="grid grid-cols-1 gap-6 text-sm sm:grid-cols-2 sm:gap-8 print:grid-cols-2"
-      style={{ breakInside: "avoid" }}
-    >
-      {denganJudul ? (
-        <p className="hidden border-t border-garis-halus pt-2 text-xs print:col-span-2 print:block">
-          Pengesahan laporan hasil perankingan: {namaPeriode}
-        </p>
-      ) : null}
-      <div>
-        <p className="text-xs text-teks-redup">Dicetak: {dicetakPada}</p>
-      </div>
-      <div className="text-center">
-        <p>Banuroja, {formatTanggalIndonesia(new Date())}</p>
-        <p className="mt-1">Kepala Desa Banuroja</p>
-        <div className="h-20" />
-        <p className="border-t border-garis pt-1">
-          (.................................)
-        </p>
-      </div>
-    </div>
-  );
-}
 
 export default async function LaporanPage({
   params,

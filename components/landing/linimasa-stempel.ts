@@ -9,8 +9,8 @@ import {
   POSISI_STEMPEL,
   posisiRak,
   posisiTumpukan,
-  type PosisiKertas,
 } from "@/components/landing/jadwal-stempel";
+import { PosisiKertas } from "@/types/landing";
 
 function ambil(akar: Element, pilihan: string): HTMLElement {
   const elemen = akar.querySelector<HTMLElement>(pilihan);

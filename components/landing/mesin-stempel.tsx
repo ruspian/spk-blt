@@ -17,6 +17,11 @@ import {
 import { buatLinimasa } from "@/components/landing/linimasa-stempel";
 import { PanelValidasi } from "@/components/landing/panel-validasi";
 import { PosisiLinimasa } from "@/types/landing";
+import {
+  RiPlayCircleLine,
+  RiReplay15Line,
+  RiPauseCircleLine,
+} from "react-icons/ri";
 
 const kelasKontrol =
   "inline-flex min-h-11 items-center justify-center rounded-sm border text-sm font-semibold transition-colors motion-reduce:transition-none";
@@ -167,7 +172,22 @@ export function MesinStempel() {
     BERKAS_DIPROSES[posisi.indeksBerkas] ?? BERKAS_DIPROSES[0] ?? null;
   if (!berkas) return null;
 
-  const labelPutar = memutar ? "Jeda" : sudahTamat ? "Putar ulang" : "Putar";
+  const labelPutar = memutar ? (
+    <p className="flex gap-2 items-center">
+      <RiPauseCircleLine className="text-2xl" />
+      <span>Jeda</span>
+    </p>
+  ) : sudahTamat ? (
+    <p className="flex gap-2 items-center">
+      <RiReplay15Line className="text-2xl" />
+      <span>Lagi</span>
+    </p>
+  ) : (
+    <p className="flex gap-2 items-center">
+      <RiPlayCircleLine className="text-2xl" />
+      <span>Putar</span>
+    </p>
+  );
 
   return (
     <section

@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { CtaLink } from "@/components/cta-link";
 import { MesinStempel } from "@/components/landing/mesin-stempel";
 import { StatusBadge } from "@/components/ui";
-import type { StatusKelayakan } from "@/lib/wp";
+import { StatusKelayakan } from "@/types/wp";
+import { auth } from "@/auth";
 
 const ARTI_STATUS: ReadonlyArray<{ status: StatusKelayakan; arti: string }> = [
   {
@@ -32,7 +33,10 @@ const FAKTA: ReadonlyArray<{ judul: string; isi: string }> = [
   },
 ];
 
-export function LandingView({ info }: { info: ReactNode }) {
+export async function LandingView({ info }: { info: ReactNode }) {
+  const session = await auth();
+  console.log("session", session);
+
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip bg-arsip text-teks">
       <header className="border-b border-garis bg-panel">
@@ -40,12 +44,21 @@ export function LandingView({ info }: { info: ReactNode }) {
           <p className="min-w-0 font-judul text-base font-semibold leading-tight sm:text-lg">
             Pemerintah Desa Banuroja
           </p>
-          <Link
-            href="/login"
-            className="inline-flex min-h-11 shrink-0 items-center rounded-sm border border-garis px-3 text-sm font-semibold transition-colors hover:bg-garis hover:text-panel motion-reduce:transition-none"
-          >
-            Login admin
-          </Link>
+          {!session ? (
+            <Link
+              href="/login"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-sm border border-garis px-3 text-sm font-semibold transition-colors hover:bg-garis hover:text-panel motion-reduce:transition-none"
+            >
+              Login admin
+            </Link>
+          ) : (
+            <Link
+              href="/admin"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-sm border border-garis px-3 text-sm font-semibold transition-colors hover:bg-garis hover:text-panel motion-reduce:transition-none"
+            >
+              Dashboard
+            </Link>
+          )}
         </div>
       </header>
 

@@ -6,12 +6,10 @@ import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validation";
 
 const MAKS_GAGAL_LOGIN = 5;
-const DURASI_KUNCI_MS = 15 * 60 * 1000; // 15 menit
+const DURASI_KUNCI_MS = 15 * 60 * 1000; // kunci 15 menit
 
-// Pembanding untuk username yang tidak ada, agar lama prosesnya sama. Ditulis
-// sebagai nilai jadi (bukan hashSync saat modul dimuat) supaya server tidak
-// tertahan ratusan milidetik setiap kali baru menyala.
-const HASH_PALSU = "$2b$12$q7.yBugmfyw4a9XvGcf7HOULQH.9/4.PsYGs8kohCUO3w67M66.cK";
+const HASH_PALSU =
+  "$2b$12$q7.yBugmfyw4a9XvGcf7HOULQH.9/4.PsYGs8kohCUO3w67M66.cK";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,

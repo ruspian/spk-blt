@@ -22,9 +22,10 @@ import {
 } from "@/components/ui";
 import { formatTanggalIndonesia } from "@/lib/age";
 import { prisma } from "@/lib/prisma";
-import { hitungPeriode, type BarisPeringkat } from "@/lib/services/spk";
+import { hitungPeriode } from "@/lib/services/spk";
 import { kelompokkanPerDusun } from "@/lib/kelompok-dusun";
 import PosRekap from "./rekap";
+import { BarisPeringkat } from "@/types/spk";
 
 export const dynamic = "force-dynamic";
 

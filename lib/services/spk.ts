@@ -4,10 +4,6 @@ import {
   hitungWeightedProduct,
   tentukanPeringkatDanStatus,
   WpError,
-  type ItemPeringkat,
-  type KuotaWp,
-  type WpAlternatif,
-  type WpKriteria,
 } from "@/lib/wp";
 import {
   BarisPeringkat,
@@ -16,6 +12,7 @@ import {
   Kandidat,
   WargaTereliminasi,
 } from "@/types/spk";
+import { ItemPeringkat, KuotaWp, WpAlternatif, WpKriteria } from "@/types/wp";
 
 export async function hitungPeriode(
   periodeId: string,

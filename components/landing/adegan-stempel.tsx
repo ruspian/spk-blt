@@ -5,7 +5,7 @@ import {
   BERKAS_DIPROSES,
   posisiTumpukan,
 } from "@/components/landing/jadwal-stempel";
-import type { StatusKelayakan } from "@/lib/wp";
+import { StatusKelayakan } from "@/types/wp";
 
 type GayaVariabel = CSSProperties & Record<`--${string}`, number>;
 
@@ -145,7 +145,7 @@ export const AdeganStempel = memo(function AdeganStempel() {
                 "--s": awal.s,
               };
               const cap = berkas.hasil
-                ? CAP[berkas.hasil.status]
+                ? CAP[berkas.hasil.status as StatusKelayakan]
                 : { teks: "DISISIHKAN", kelas: gaya.capDisisihkan };
               return (
                 <div

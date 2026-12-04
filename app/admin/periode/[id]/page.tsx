@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { PeriodeForm, type KuotaAwal } from "@/components/periode-form";
+import { PeriodeForm } from "@/components/periode-form";
 import { Card, PageHeader } from "@/components/ui";
 import { formatTanggalIso } from "@/lib/age";
 import { prisma } from "@/lib/prisma";
+import { KuotaAwal } from "@/types/periode";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,10 @@ export default async function UbahPeriodePage({
 
   const [periode, dusun] = await Promise.all([
     prisma.periode.findUnique({ where: { id }, include: { kuota: true } }),
-    prisma.dusun.findMany({ orderBy: { urutan: "asc" }, select: { id: true, nama: true } }),
+    prisma.dusun.findMany({
+      orderBy: { urutan: "asc" },
+      select: { id: true, nama: true },
+    }),
   ]);
   if (!periode) notFound();
 

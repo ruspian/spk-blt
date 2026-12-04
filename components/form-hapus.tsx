@@ -10,7 +10,7 @@ import type { HasilHapus } from "@/types/hapus";
 const GAGAL_TERHUBUNG: HasilHapus = {
   ok: false,
   error:
-    "Server tidak bisa dihubungi, jadi hasil hapus belum bisa dipastikan. Periksa koneksi internet lalu coba lagi.",
+    "Server tidak bisa dihubungi, hasil hapus belum bisa dipastikan. Periksa koneksi internet lalu coba lagi.",
 };
 
 export function FormHapus({

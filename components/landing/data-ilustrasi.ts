@@ -1,11 +1,6 @@
-import {
-  hitungWeightedProduct,
-  tentukanPeringkatDanStatus,
-  type ItemPeringkat,
-  type KuotaWp,
-  type WpKriteria,
-} from "@/lib/wp";
+import { hitungWeightedProduct, tentukanPeringkatDanStatus } from "@/lib/wp";
 import { BerkasContoh, BerkasMasuk, DusunContoh } from "@/types/landing";
+import { ItemPeringkat, KuotaWp, WpKriteria } from "@/types/wp";
 
 export const DUSUN_CONTOH: ReadonlyArray<DusunContoh> = ["I", "II"];
 export const USIA_MINIMAL_CONTOH = 40;

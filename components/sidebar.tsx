@@ -3,38 +3,54 @@ import { logoutAction } from "@/app/actions/auth";
 import { ConfirmButton } from "@/components/confirm-button";
 import { Icon, Spinner } from "@/components/icons";
 import type { ItemMenu, StatusPeriodeAktif } from "@/types/admin";
+import { RxDashboard } from "react-icons/rx";
+import {
+  RiFileList2Line,
+  RiCalendarTodoLine,
+  RiUserLine,
+  RiHome3Line,
+} from "react-icons/ri";
+import { PiRanking, PiGlobeSimple } from "react-icons/pi";
 
 const MENU_UTAMA: ReadonlyArray<ItemMenu> = [
-  { kode: "01", href: "/admin", label: "Ringkasan", ikon: "dashboard" },
   {
-    kode: "02",
+    kode: <RxDashboard className="text-lg" />,
+    href: "/admin",
+    label: "Dashboard",
+  },
+  {
+    kode: <RiCalendarTodoLine className="text-xl" />,
     href: "/admin/periode",
     label: "Periode & Kuota",
-    ikon: "periode",
   },
   {
-    kode: "03",
+    kode: <RiFileList2Line className="text-xl" />,
     href: "/admin/kriteria",
     label: "Kriteria & Bobot",
-    ikon: "kriteria",
   },
-  { kode: "04", href: "/admin/warga", label: "Data Warga", ikon: "warga" },
   {
-    kode: "05",
+    kode: <RiUserLine className="text-xl" />,
+    href: "/admin/warga",
+    label: "Data Warga",
+  },
+  {
+    kode: <PiRanking className="text-xl" />,
     href: "/admin#peringkat",
-    label: "Hasil Perankingan",
-    ikon: "daftar",
+    label: "Hasil",
   },
 ];
 
 const MENU_PUBLIK: ReadonlyArray<ItemMenu> = [
   {
-    kode: "P1",
+    kode: <PiGlobeSimple className="text-xl" />,
     href: "/cek-penerima",
-    label: "Rute publik warga",
-    ikon: "publik",
+    label: "Publik",
   },
-  { kode: "P2", href: "/", label: "Beranda", ikon: "beranda" },
+  {
+    kode: <RiHome3Line className="text-xl" />,
+    href: "/",
+    label: "Beranda",
+  },
 ];
 
 function IndikatorMuat() {
@@ -81,7 +97,7 @@ function ItemNav({
           {item.kode}
         </span>
         <span className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-          <Icon nama={item.ikon} className="h-4 w-4" />
+          {/* <Icon nama={item.ikon} className="h-4 w-4" /> */}
           <span className="min-w-0 flex-1 leading-snug">{item.label}</span>
           <IndikatorMuat />
         </span>
@@ -145,7 +161,7 @@ export function IsiSidebar({
   return (
     <div className="flex h-full flex-col overflow-y-auto overscroll-contain bg-panel font-ui text-teks">
       <div className="border-b-2 border-garis py-4 pl-4 pr-16 lg:pr-4">
-        <p className="font-judul text-2xl font-bold leading-[1.15]">SPK-BLT</p>
+        <p className="font-judul text-2xl font-bold leading-[1.15]">SPK BLT</p>
         <p className="mt-1 text-sm text-teks-redup">Desa Banuroja</p>
       </div>
 

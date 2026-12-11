@@ -35,7 +35,6 @@ const FAKTA: ReadonlyArray<{ judul: string; isi: string }> = [
 
 export async function LandingView({ info }: { info: ReactNode }) {
   const session = await auth();
-  console.log("session", session);
 
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip bg-arsip text-teks">
@@ -66,11 +65,12 @@ export async function LandingView({ info }: { info: ReactNode }) {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-10 lg:px-10 lg:py-12">
           <div className="min-w-0 lg:pt-6">
             <h1 className="masuk font-judul text-[2rem] font-bold leading-[1.15] sm:text-4xl xl:text-5xl">
-              Daftar penerima BLT Desa Banuroja, terbuka untuk semua warga
+              Apakah Nama Anda Tercantum dalam Daftar Penerima BLT Desa
+              Banuroja?
             </h1>
             <p className="masuk mt-4 max-w-lg text-teks-redup [animation-delay:70ms]">
-              Setiap warga dinilai dengan kriteria dan bobot yang sama, lalu
-              diurutkan per dusun. Lihat daftarnya lewat tombol di bawah.
+              Daftar penerima dan hasil perangkingan terbuka untuk seluruh
+              warga. Silakan klik tombol di bawah untuk melihat.
             </p>
             <div className="masuk mt-6 [animation-delay:140ms]">
               <CtaLink

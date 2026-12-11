@@ -5,15 +5,15 @@ import { KriteriaForm } from "@/components/kriteria-form";
 import { PeringatanHitung } from "@/components/peringatan-hitung";
 import {
   angkaClass,
-  Badge,
   btnSecondary,
   Card,
   formatAngka,
   judulBagianClass,
   PageHeader,
-  selRapatClass,
+  SifatBadge,
   tdClass,
-  thClass,
+  tdRapatClass,
+  thRapatClass,
 } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
 
@@ -44,12 +44,12 @@ export default async function KriteriaPage({
           <table className="tabel-kartu min-w-full">
             <thead>
               <tr>
-                <th className={`${thClass} ${selRapatClass}`}>Kode</th>
-                <th className={`${thClass} ${selRapatClass}`}>Nama</th>
-                <th className={`${thClass} ${selRapatClass}`}>Sifat</th>
-                <th className={`${thClass} ${selRapatClass}`}>Bobot awal</th>
-                <th className={`${thClass} ${selRapatClass}`}>Bobot normal</th>
-                <th className={`${thClass} ${selRapatClass}`}>Aksi</th>
+                <th className={thRapatClass}>Kode</th>
+                <th className={thRapatClass}>Nama</th>
+                <th className={thRapatClass}>Sifat</th>
+                <th className={thRapatClass}>Bobot awal</th>
+                <th className={thRapatClass}>Bobot normal</th>
+                <th className={thRapatClass}>Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -63,37 +63,24 @@ export default async function KriteriaPage({
                 daftar.map((k) => (
                   <tr key={k.id}>
                     <td
-                      className={`${tdClass} ${selRapatClass} font-semibold ${angkaClass}`}
+                      className={`${tdRapatClass} font-semibold ${angkaClass}`}
                       data-label="Kode"
                     >
                       {k.kode}
                     </td>
-                    <td
-                      className={`${tdClass} ${selRapatClass}`}
-                      data-label="Nama"
-                    >
+                    <td className={tdRapatClass} data-label="Nama">
                       {k.nama}
                     </td>
-                    <td
-                      className={`${tdClass} ${selRapatClass}`}
-                      data-label="Sifat"
-                    >
-                      <Badge
-                        warna={k.sifat === "BENEFIT" ? "emerald" : "amber"}
-                      >
-                        {k.sifat === "BENEFIT" ? "Benefit" : "Cost"}
-                      </Badge>
+                    <td className={tdRapatClass} data-label="Sifat">
+                      <SifatBadge sifat={k.sifat} />
                     </td>
                     <td
-                      className={`${tdClass} ${selRapatClass} ${angkaClass}`}
+                      className={`${tdRapatClass} ${angkaClass}`}
                       data-label="Bobot awal"
                     >
                       {formatAngka(k.bobot, 2)}
                     </td>
-                    <td
-                      className={`${tdClass} ${selRapatClass}`}
-                      data-label="Bobot normal"
-                    >
+                    <td className={tdRapatClass} data-label="Bobot normal">
                       <div className="flex items-center gap-3">
                         <span className={angkaClass}>
                           {totalBobot > 0
@@ -114,7 +101,7 @@ export default async function KriteriaPage({
                       </div>
                     </td>
                     <td
-                      className={`${tdClass} ${selRapatClass} sel-aksi`}
+                      className={`${tdRapatClass} sel-aksi`}
                       data-label="Aksi"
                     >
                       <div className="aksi-grid flex flex-wrap gap-2 md:flex-nowrap">

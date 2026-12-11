@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { DialogKonfirmasi } from "@/components/dialog-konfirmasi";
 import { Spinner } from "@/components/icons";
-import { ConfirmButtonProps } from "@/types/hapus";
+import type { ConfirmButtonProps } from "@/types/konfirmasi";
 
 export function ConfirmButton({
   pesan,

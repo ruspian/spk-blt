@@ -1,13 +1,29 @@
-import {
+import type {
+  ItemBerperingkat,
+  ItemPeringkat,
+  KuotaWp,
+  StatusKelayakan,
   WpAlternatif,
   WpHasilAlternatif,
   WpKriteria,
   WpKriteriaTernormalisasi,
   WpOutput,
-  KuotaWp,
-  StatusKelayakan,
-  ItemPeringkat,
+} from "@/types/wp";
+
+// Tipe WP didefinisikan di @/types/wp; diekspor ulang di sini agar modul lain
+// cukup mengimpor dari "@/lib/wp".
+export type {
   ItemBerperingkat,
+  ItemPeringkat,
+  KuotaWp,
+  NilaiPerKriteria,
+  SifatKriteria,
+  StatusKelayakan,
+  WpAlternatif,
+  WpHasilAlternatif,
+  WpKriteria,
+  WpKriteriaTernormalisasi,
+  WpOutput,
 } from "@/types/wp";
 
 export class WpError extends Error {

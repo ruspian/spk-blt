@@ -1,6 +1,5 @@
-import type { NamaIkon } from "@/components/icons";
-import type { BarisPeringkat } from "@/lib/services/spk";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
+import type { BarisPeringkat } from "@/types/spk";
 
 export interface KelompokDusun {
   readonly dusunId: string;
@@ -11,7 +10,7 @@ export interface KelompokDusun {
 export interface ItemMenu {
   readonly href: string;
   readonly label: string;
-  readonly kode: ReactNode;
+  readonly ikon: ReactNode;
 }
 
 export interface StatusPeriodeAktif {

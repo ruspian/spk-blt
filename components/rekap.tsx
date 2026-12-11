@@ -1,13 +1,16 @@
+import { ReactNode } from "react";
 export default function PosRekap({
   label,
   nilai,
   catatan,
   utama = false,
+  icon,
 }: {
   label: string;
   nilai: string;
   catatan?: string;
   utama?: boolean;
+  icon: ReactNode;
 }) {
   return (
     <div
@@ -25,8 +28,9 @@ export default function PosRekap({
           </span>
         ) : null}
       </dt>
-      <dd className="shrink-0 font-angka text-2xl font-semibold tabular-nums lg:order-first lg:text-3xl">
-        {nilai}
+      <dd className="shrink-0 font-angka text-2xl font-semibold tabular-nums lg:order-first lg:text-3xl flex gap-4 items-center">
+        <p>{icon}</p>
+        <p>{nilai}</p>
       </dd>
     </div>
   );

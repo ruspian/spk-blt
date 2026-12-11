@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { hapusWarga } from "@/app/actions/warga";
 import { FormHapus } from "@/components/form-hapus";
 import { TautanMuat } from "@/components/tautan-muat";
@@ -20,6 +21,21 @@ export const dynamic = "force-dynamic";
 const UKURAN_HALAMAN = 25;
 const sel = `${tdClass} ${selRapatClass}`;
 
+function bangunKondisiWarga(
+  q: string,
+  dusunId: string,
+): Prisma.WargaWhereInput {
+  return {
+    dusunId: dusunId || undefined,
+    OR: q
+      ? [
+          { nama: { contains: q, mode: "insensitive" } },
+          { nik: { contains: q } },
+        ]
+      : undefined,
+  };
+}
+
 export default async function DaftarWarga({
   q,
   dusunId,
@@ -27,17 +43,7 @@ export default async function DaftarWarga({
   tanggalAcuan,
   usiaMinimal,
 }: DaftarWargaProps) {
-  const kondisi = {
-    ...(dusunId ? { dusunId } : {}),
-    ...(q
-      ? {
-          OR: [
-            { nama: { contains: q, mode: "insensitive" as const } },
-            { nik: { contains: q } },
-          ],
-        }
-      : {}),
-  };
+  const kondisi = bangunKondisiWarga(q, dusunId);
 
   const [jumlahKriteria, total, daftar] = await Promise.all([
     prisma.kriteria.count(),

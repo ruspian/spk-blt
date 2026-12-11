@@ -1,4 +1,4 @@
-import type { StatusKelayakan } from "@/lib/wp";
+import type { SifatKriteria, StatusKelayakan } from "@/types/wp";
 
 export interface PeriodePublik {
   readonly id: string;
@@ -11,7 +11,7 @@ export interface PeriodePublik {
 export interface KriteriaPublik {
   readonly kode: string;
   readonly nama: string;
-  readonly sifat: "BENEFIT" | "COST";
+  readonly sifat: SifatKriteria;
   readonly bobotNormal: number;
 }
 

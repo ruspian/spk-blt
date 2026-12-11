@@ -1,7 +1,8 @@
 import { revalidatePath } from "next/cache";
 import { hitungUlangPeriodeAktif } from "@/lib/services/spk";
 
-function segarkanHalaman(): void {
+// Memberi tahu Next.js bahwa halaman admin dan halaman publik perlu dimuat ulang.
+export function segarkanHalaman(): void {
   revalidatePath("/admin", "layout");
   revalidatePath("/cek-penerima");
 }
@@ -12,7 +13,9 @@ export async function segarkanPerhitungan(): Promise<void> {
   segarkanHalaman();
 }
 
-// Segarkan perhitungan, bila gagal segarkan halaman.
+// Dipakai sesudah menyimpan data: hitung ulang periode aktif lalu segarkan.
+// Mengembalikan true bila penghitungan berhasil. Bila gagal, halaman tetap
+// disegarkan (agar data yang baru tersimpan terlihat) dan hasilnya false.
 export async function segarkanSesudahSimpan(): Promise<boolean> {
   try {
     await segarkanPerhitungan();

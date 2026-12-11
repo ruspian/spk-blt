@@ -1,9 +1,9 @@
 import { Suspense } from "react";
+import HasilPublikAsync from "@/components/hasil-publik-async";
 import { PublicView } from "@/components/public-view";
 import { SkeletonIsiPublik } from "@/components/skeleton-halaman";
 import { ambilFilterPublik } from "@/lib/services/publik";
 import { SearchParamsPublik } from "@/types/penerima";
-import HasilPublikAsync from "@/components/hasil-public";
 
 export const dynamic = "force-dynamic";
 

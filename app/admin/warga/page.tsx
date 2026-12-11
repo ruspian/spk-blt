@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import DaftarWarga from "@/components/daftar-warga";
 import {
   DaftarSementara,
   IngatDaftar,
@@ -10,10 +11,9 @@ import { PeringatanHitung } from "@/components/peringatan-hitung";
 import { LoadingShell } from "@/components/skeleton";
 import { SkeletonDaftarWarga } from "@/components/skeleton-halaman";
 import { btnPrimary, Card, PageHeader } from "@/components/ui";
-import { formatTanggalIndonesia, hitungUsia } from "@/lib/age";
+import { formatTanggalIndonesia } from "@/lib/age";
 import { prisma } from "@/lib/prisma";
 import { SearchParamsWarga } from "@/types/warga";
-import DaftarWarga from "@/components/daftarWarga";
 
 export const dynamic = "force-dynamic";
 

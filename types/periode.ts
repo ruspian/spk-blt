@@ -1,3 +1,5 @@
+import type { DusunOpsi } from "@/types/warga";
+
 export interface KuotaAwal {
   readonly kuota: number;
   readonly cadangan: number;

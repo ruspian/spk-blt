@@ -3,7 +3,12 @@
 import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { dariZod, gagal, type ActionResult } from "@/lib/action-result";
-import { teks, teksOpsional } from "@/lib/form";
+import {
+  bacaId,
+  PESAN_ID_TIDAK_DIKENALI,
+  teks,
+  teksOpsional,
+} from "@/lib/form";
 import { wajibAdmin } from "@/lib/guard";
 import { jalankanHapus } from "@/lib/hapus";
 import { prisma } from "@/lib/prisma";
@@ -11,7 +16,7 @@ import {
   segarkanPerhitungan,
   segarkanSesudahSimpan,
 } from "@/lib/services/segarkan";
-import { idOnlySchema, kriteriaSchema } from "@/lib/validation";
+import { kriteriaSchema } from "@/lib/validation";
 import type { HasilHapus } from "@/types/hapus";
 
 export async function simpanKriteria(
@@ -76,14 +81,12 @@ export async function simpanKriteria(
 export async function hapusKriteria(formData: FormData): Promise<HasilHapus> {
   await wajibAdmin();
 
-  const parsed = idOnlySchema.safeParse({ id: teks(formData, "id") });
-  if (!parsed.success) {
-    return { ok: false, error: "Data tidak dikenali. Muat ulang halaman." };
-  }
+  const id = bacaId(formData);
+  if (id === null) return { ok: false, error: PESAN_ID_TIDAK_DIKENALI };
 
   return jalankanHapus({
     namaData: "Kriteria",
-    hapus: () => prisma.kriteria.delete({ where: { id: parsed.data.id } }),
+    hapus: () => prisma.kriteria.delete({ where: { id } }),
     segarkan: segarkanPerhitungan,
   });
 }

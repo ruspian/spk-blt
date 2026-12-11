@@ -3,14 +3,14 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
-interface KriteriaAwal {
+interface KriteriaSeed {
   kode: string;
   nama: string;
   sifat: Sifat;
   bobot: number;
 }
 
-const KRITERIA_AWAL: ReadonlyArray<KriteriaAwal> = [
+const KRITERIA_AWAL: ReadonlyArray<KriteriaSeed> = [
   { kode: "C1", nama: "Penghasilan", sifat: Sifat.COST, bobot: 5 },
   { kode: "C2", nama: "Jumlah Tanggungan", sifat: Sifat.BENEFIT, bobot: 4 },
   { kode: "C3", nama: "Kondisi Rumah", sifat: Sifat.BENEFIT, bobot: 3 },

@@ -1,6 +1,9 @@
 export type SifatKriteria = "BENEFIT" | "COST";
 export type StatusKelayakan = "SANGAT_LAYAK" | "LAYAK" | "TIDAK_LAYAK";
 
+// Nilai seorang warga/alternatif, dengan kunci berupa id kriteria.
+export type NilaiPerKriteria = Readonly<Record<string, number>>;
+
 export interface WpKriteria {
   readonly id: string;
   readonly kode: string;
@@ -16,7 +19,7 @@ export interface WpKriteriaTernormalisasi extends WpKriteria {
 
 export interface WpAlternatif {
   readonly id: string;
-  readonly nilai: Readonly<Record<string, number>>;
+  readonly nilai: NilaiPerKriteria;
 }
 
 export interface WpHasilAlternatif {

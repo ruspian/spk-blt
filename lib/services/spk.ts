@@ -5,19 +5,67 @@ import {
   tentukanPeringkatDanStatus,
   WpError,
 } from "@/lib/wp";
-import {
+import type {
   BarisPeringkat,
   HasilPerhitunganPeriode,
   InfoPeriode,
   Kandidat,
   WargaTereliminasi,
 } from "@/types/spk";
-import { ItemPeringkat, KuotaWp, WpAlternatif, WpKriteria } from "@/types/wp";
+import type {
+  ItemPeringkat,
+  KuotaWp,
+  NilaiPerKriteria,
+  WpAlternatif,
+  WpKriteria,
+} from "@/types/wp";
 
-export async function hitungPeriode(
-  periodeId: string,
-): Promise<HasilPerhitunganPeriode | null> {
-  // ambuil semua data yang dibutuhkan sekaligus
+interface DataWarga {
+  readonly id: string;
+  readonly nik: string;
+  readonly nama: string;
+  readonly dusunId: string;
+  readonly tanggalLahir: Date;
+}
+
+// Semua data mentah yang dibutuhkan untuk menghitung satu periode.
+interface DataPeriode {
+  readonly periode: InfoPeriode;
+  readonly kriteria: ReadonlyArray<WpKriteria>;
+  readonly warga: ReadonlyArray<DataWarga>;
+  readonly nilaiPerWarga: ReadonlyMap<string, NilaiPerKriteria>;
+  readonly namaDusunPerId: ReadonlyMap<string, string>;
+  readonly kuotaPerDusun: ReadonlyMap<string, KuotaWp>;
+}
+
+interface HasilSaringan {
+  readonly kandidat: ReadonlyArray<Kandidat>;
+  readonly tereliminasi: ReadonlyArray<WargaTereliminasi>;
+}
+
+type HasilPeringkat = Pick<
+  HasilPerhitunganPeriode,
+  "kriteria" | "peringkat" | "totalS"
+>;
+
+function kelompokkanNilaiPerWarga(
+  nilaiDb: ReadonlyArray<{
+    readonly wargaId: string;
+    readonly kriteriaId: string;
+    readonly nilai: number;
+  }>,
+): ReadonlyMap<string, NilaiPerKriteria> {
+  const hasil = new Map<string, Record<string, number>>();
+  for (const n of nilaiDb) {
+    const milik = hasil.get(n.wargaId) ?? {};
+    milik[n.kriteriaId] = n.nilai;
+    hasil.set(n.wargaId, milik);
+  }
+  return hasil;
+}
+
+// Mengambil semua data yang dibutuhkan sekaligus; null bila periode tidak ada.
+async function muatDataPeriode(periodeId: string): Promise<DataPeriode | null> {
   const [periodeDb, kuotaDb, kriteriaDb, wargaDb, nilaiDb, dusunDb] =
     await Promise.all([
       prisma.periode.findUnique({ where: { id: periodeId } }),
@@ -42,82 +90,83 @@ export async function hitungPeriode(
     ]);
   if (!periodeDb) return null;
 
-  const namaDusunPerId = new Map(dusunDb.map((d) => [d.id, d.nama] as const));
-  const nilaiPerWarga = new Map<string, Record<string, number>>();
-  for (const n of nilaiDb) {
-    let milik = nilaiPerWarga.get(n.wargaId);
-    if (!milik) {
-      milik = {};
-      nilaiPerWarga.set(n.wargaId, milik);
-    }
-    milik[n.kriteriaId] = n.nilai;
-  }
-
-  const periode: InfoPeriode = {
-    id: periodeDb.id,
-    nama: periodeDb.nama,
-    tahun: periodeDb.tahun,
-    tanggalAcuan: periodeDb.tanggalAcuan,
-    usiaMinimal: periodeDb.usiaMinimal,
-    aktif: periodeDb.aktif,
-    dipublikasikan: periodeDb.dipublikasikan,
-    dihitungPada: periodeDb.dihitungPada,
+  return {
+    periode: {
+      id: periodeDb.id,
+      nama: periodeDb.nama,
+      tahun: periodeDb.tahun,
+      tanggalAcuan: periodeDb.tanggalAcuan,
+      usiaMinimal: periodeDb.usiaMinimal,
+      aktif: periodeDb.aktif,
+      dipublikasikan: periodeDb.dipublikasikan,
+      dihitungPada: periodeDb.dihitungPada,
+    },
+    kriteria: kriteriaDb.map(
+      (k): WpKriteria => ({
+        id: k.id,
+        kode: k.kode,
+        nama: k.nama,
+        sifat: k.sifat,
+        bobot: k.bobot,
+      }),
+    ),
+    warga: wargaDb,
+    nilaiPerWarga: kelompokkanNilaiPerWarga(nilaiDb),
+    namaDusunPerId: new Map(dusunDb.map((d) => [d.id, d.nama] as const)),
+    kuotaPerDusun: new Map<string, KuotaWp>(
+      kuotaDb.map(
+        (k) => [k.dusunId, { kuota: k.kuota, cadangan: k.cadangan }] as const,
+      ),
+    ),
   };
+}
 
-  const kriteriaWp: ReadonlyArray<WpKriteria> = kriteriaDb.map((k) => ({
-    id: k.id,
-    kode: k.kode,
-    nama: k.nama,
-    sifat: k.sifat,
-    bobot: k.bobot,
-  }));
+function kriteriaBelumLengkap(
+  kriteria: ReadonlyArray<WpKriteria>,
+  nilai: NilaiPerKriteria,
+): ReadonlyArray<WpKriteria> {
+  return kriteria.filter((k) => {
+    const v = nilai[k.id];
+    return v === undefined || !Number.isFinite(v) || v <= 0;
+  });
+}
 
-  if (kriteriaWp.length === 0) {
-    return {
-      periode,
-      kriteria: [],
-      peringkat: [],
-      tereliminasi: [],
-      totalS: 0,
-    };
-  }
-
+// Memisahkan warga yang ikut perhitungan dari yang tereliminasi
+// (usia kurang atau nilai kriteria belum lengkap).
+function saringWarga(data: DataPeriode): HasilSaringan {
+  const { tanggalAcuan, usiaMinimal } = data.periode;
   const kandidat: Kandidat[] = [];
   const tereliminasi: WargaTereliminasi[] = [];
 
-  for (const w of wargaDb) {
-    const dusunNama = namaDusunPerId.get(w.dusunId);
+  for (const w of data.warga) {
+    const dusunNama = data.namaDusunPerId.get(w.dusunId);
     if (dusunNama === undefined) {
       throw new WpError(`Dusun milik warga ${w.nik} tidak ditemukan.`);
     }
-    const usia = hitungUsia(w.tanggalLahir, periode.tanggalAcuan);
+    const usia = hitungUsia(w.tanggalLahir, tanggalAcuan);
 
-    if (usia < periode.usiaMinimal) {
-      tereliminasi.push({
-        wargaId: w.id,
-        nik: w.nik,
-        nama: w.nama,
-        dusunNama,
-        usia,
-        alasan: `Usia ${usia} tahun (minimal ${periode.usiaMinimal} tahun)`,
-      });
+    const eliminasi = (alasan: string): WargaTereliminasi => ({
+      wargaId: w.id,
+      nik: w.nik,
+      nama: w.nama,
+      dusunNama,
+      usia,
+      alasan,
+    });
+
+    if (usia < usiaMinimal) {
+      tereliminasi.push(
+        eliminasi(`Usia ${usia} tahun (minimal ${usiaMinimal} tahun)`),
+      );
       continue;
     }
 
-    const nilai = nilaiPerWarga.get(w.id) ?? {};
-    const kriteriaKurang = kriteriaWp.filter((k) => {
-      const v = nilai[k.id];
-      return v === undefined || !Number.isFinite(v) || v <= 0;
-    });
-    if (kriteriaKurang.length > 0) {
-      tereliminasi.push({
-        wargaId: w.id,
-        nik: w.nik,
-        nama: w.nama,
-        dusunNama,
-        usia,
-        alasan: `Nilai belum lengkap: ${kriteriaKurang.map((k) => k.kode).join(", ")}`,
-      });
+    const nilai = data.nilaiPerWarga.get(w.id) ?? {};
+    const kurang = kriteriaBelumLengkap(data.kriteria, nilai);
+    if (kurang.length > 0) {
+      tereliminasi.push(
+        eliminasi(`Nilai belum lengkap: ${kurang.map((k) => k.kode).join(", ")}`),
+      );
       continue;
     }
 
@@ -132,17 +181,26 @@ export async function hitungPeriode(
     });
   }
 
+  return { kandidat, tereliminasi };
+}
+
+// Menjalankan Weighted Product lalu menentukan peringkat dan status per dusun.
+function susunPeringkat(
+  kandidat: ReadonlyArray<Kandidat>,
+  kriteria: ReadonlyArray<WpKriteria>,
+  kuotaPerDusun: ReadonlyMap<string, KuotaWp>,
+): HasilPeringkat {
   const alternatif: ReadonlyArray<WpAlternatif> = kandidat.map((c) => ({
     id: c.wargaId,
     nilai: c.nilai,
   }));
 
-  const wp = hitungWeightedProduct(kriteriaWp, alternatif);
-  const wpPerAlternatif = new Map(wp.hasil.map((h) => [h.id, h] as const));
+  const wp = hitungWeightedProduct(kriteria, alternatif);
+  const hasilWpPerWarga = new Map(wp.hasil.map((h) => [h.id, h] as const));
   const kandidatPerId = new Map(kandidat.map((c) => [c.wargaId, c] as const));
 
   const items: ItemPeringkat[] = kandidat.map((c) => {
-    const h = wpPerAlternatif.get(c.wargaId);
+    const h = hasilWpPerWarga.get(c.wargaId);
     if (!h) throw new WpError(`Hasil WP untuk warga ${c.nik} tidak ditemukan.`);
     return {
       id: c.wargaId,
@@ -153,40 +211,48 @@ export async function hitungPeriode(
     };
   });
 
-  const kuotaPerDusun = new Map<string, KuotaWp>(
-    kuotaDb.map(
-      (k) => [k.dusunId, { kuota: k.kuota, cadangan: k.cadangan }] as const,
-    ),
+  const peringkat = tentukanPeringkatDanStatus(items, kuotaPerDusun).map(
+    (b): BarisPeringkat => {
+      const c = kandidatPerId.get(b.id);
+      if (!c) throw new WpError(`Data warga ${b.id} tidak ditemukan.`);
+      return {
+        ...c,
+        vektorS: b.vektorS,
+        vektorV: b.vektorV,
+        peringkatUmum: b.peringkatUmum,
+        peringkatDusun: b.peringkatDusun,
+        status: b.status,
+      };
+    },
   );
 
-  const berperingkat = tentukanPeringkatDanStatus(items, kuotaPerDusun);
+  return { kriteria: wp.kriteria, peringkat, totalS: wp.totalS };
+}
 
-  const peringkat: BarisPeringkat[] = berperingkat.map((b) => {
-    const c = kandidatPerId.get(b.id);
-    if (!c) throw new WpError(`Data warga ${b.id} tidak ditemukan.`);
+export async function hitungPeriode(
+  periodeId: string,
+): Promise<HasilPerhitunganPeriode | null> {
+  const data = await muatDataPeriode(periodeId);
+  if (!data) return null;
+
+  if (data.kriteria.length === 0) {
     return {
-      wargaId: c.wargaId,
-      nik: c.nik,
-      nama: c.nama,
-      dusunId: c.dusunId,
-      dusunNama: c.dusunNama,
-      usia: c.usia,
-      nilai: c.nilai,
-      vektorS: b.vektorS,
-      vektorV: b.vektorV,
-      peringkatUmum: b.peringkatUmum,
-      peringkatDusun: b.peringkatDusun,
-      status: b.status,
+      periode: data.periode,
+      kriteria: [],
+      peringkat: [],
+      tereliminasi: [],
+      totalS: 0,
     };
-  });
+  }
 
-  return {
-    periode,
-    kriteria: wp.kriteria,
-    peringkat,
-    tereliminasi,
-    totalS: wp.totalS,
-  };
+  const { kandidat, tereliminasi } = saringWarga(data);
+  const { kriteria, peringkat, totalS } = susunPeringkat(
+    kandidat,
+    data.kriteria,
+    data.kuotaPerDusun,
+  );
+
+  return { periode: data.periode, kriteria, peringkat, tereliminasi, totalS };
 }
 
 export async function hitungUlangDanSimpan(

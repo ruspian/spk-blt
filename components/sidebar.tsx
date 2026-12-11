@@ -14,27 +14,27 @@ import { PiRanking, PiGlobeSimple } from "react-icons/pi";
 
 const MENU_UTAMA: ReadonlyArray<ItemMenu> = [
   {
-    kode: <RxDashboard className="text-lg" />,
+    ikon: <RxDashboard className="text-lg" />,
     href: "/admin",
     label: "Dashboard",
   },
   {
-    kode: <RiCalendarTodoLine className="text-xl" />,
+    ikon: <RiCalendarTodoLine className="text-xl" />,
     href: "/admin/periode",
     label: "Periode & Kuota",
   },
   {
-    kode: <RiFileList2Line className="text-xl" />,
+    ikon: <RiFileList2Line className="text-xl" />,
     href: "/admin/kriteria",
     label: "Kriteria & Bobot",
   },
   {
-    kode: <RiUserLine className="text-xl" />,
+    ikon: <RiUserLine className="text-xl" />,
     href: "/admin/warga",
     label: "Data Warga",
   },
   {
-    kode: <PiRanking className="text-xl" />,
+    ikon: <PiRanking className="text-xl" />,
     href: "/admin#peringkat",
     label: "Hasil",
   },
@@ -42,12 +42,12 @@ const MENU_UTAMA: ReadonlyArray<ItemMenu> = [
 
 const MENU_PUBLIK: ReadonlyArray<ItemMenu> = [
   {
-    kode: <PiGlobeSimple className="text-xl" />,
+    ikon: <PiGlobeSimple className="text-xl" />,
     href: "/cek-penerima",
     label: "Publik",
   },
   {
-    kode: <RiHome3Line className="text-xl" />,
+    ikon: <RiHome3Line className="text-xl" />,
     href: "/",
     label: "Beranda",
   },
@@ -94,10 +94,9 @@ function ItemNav({
               : "border-garis-halus text-teks-redup group-hover:border-garis group-hover:text-teks"
           }`}
         >
-          {item.kode}
+          {item.ikon}
         </span>
         <span className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-          {/* <Icon nama={item.ikon} className="h-4 w-4" /> */}
           <span className="min-w-0 flex-1 leading-snug">{item.label}</span>
           <IndikatorMuat />
         </span>

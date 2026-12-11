@@ -1,4 +1,4 @@
-import { StatusKelayakan } from "@/lib/wp";
+import type { NilaiPerKriteria, StatusKelayakan } from "@/types/wp";
 
 export type DusunContoh = "I" | "II";
 
@@ -6,7 +6,7 @@ export interface BerkasMasuk {
   readonly warga: string;
   readonly dusun: DusunContoh;
   readonly usia: number;
-  readonly nilai: Readonly<Record<string, number>>;
+  readonly nilai: NilaiPerKriteria;
 }
 
 export interface HasilBerkas {
@@ -16,11 +16,7 @@ export interface HasilBerkas {
   readonly status: StatusKelayakan;
 }
 
-export interface BerkasContoh {
-  readonly warga: string;
-  readonly dusun: DusunContoh;
-  readonly usia: number;
-  readonly nilai: Readonly<Record<string, number>>;
+export interface BerkasContoh extends BerkasMasuk {
   readonly alasanSisih: string | null;
   readonly hasil: HasilBerkas | null;
 }

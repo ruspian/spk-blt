@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { StatusKelayakan } from "@/lib/wp";
+import type { SifatKriteria, StatusKelayakan } from "@/types/wp";
 
 export const inputClass =
   "block min-h-11 w-full min-w-0 rounded-sm border border-teks-redup bg-panel px-3 py-2 text-base text-teks focus:border-garis focus:outline-none focus:ring-2 focus:ring-karat sm:text-sm";
@@ -27,6 +27,10 @@ export const tautanClass =
   "font-semibold text-teks underline decoration-karat decoration-2 underline-offset-4 hover:text-karat";
 
 export const selRapatClass = "md:px-1.5 xl:px-3";
+
+// Sel tabel dengan padding yang menyempit di layar menengah.
+export const thRapatClass = `${thClass} ${selRapatClass}`;
+export const tdRapatClass = `${tdClass} ${selRapatClass}`;
 
 export const angkaClass = "font-angka tabular-nums";
 
@@ -125,6 +129,10 @@ export function labelStatus(status: StatusKelayakan): string {
   return LABEL_STATUS[status];
 }
 
+export function labelSifat(sifat: SifatKriteria): string {
+  return sifat === "BENEFIT" ? "Benefit" : "Cost";
+}
+
 export function StatusBadge({
   status,
   cap = false,
@@ -164,5 +172,13 @@ export function Badge({
     >
       {children}
     </span>
+  );
+}
+
+export function SifatBadge({ sifat }: { sifat: SifatKriteria }) {
+  return (
+    <Badge warna={sifat === "BENEFIT" ? "emerald" : "amber"}>
+      {labelSifat(sifat)}
+    </Badge>
   );
 }

@@ -1,5 +1,7 @@
+import { batasBarisTampil } from "@/lib/batas-baris";
 import { prisma } from "@/lib/prisma";
-import {
+import { samarkanNik } from "@/lib/samarkan-nik";
+import type {
   BarisPublik,
   DataPublik,
   FilterPublik,
@@ -9,9 +11,6 @@ import {
   KriteriaPublik,
   PeriodePublik,
 } from "@/types/publik";
-import { samarkanNik } from "../samarkan-nik";
-
-export const BATAS_BARIS_RINGKAS = 50;
 
 export async function ambilFilterPublik(
   periodeId: string | undefined,
@@ -83,12 +82,13 @@ export async function ambilHasilPublik(
     const semuaBaris = hasil.filter((h) => h.dusunId === d.id);
     const kuotaDusun = kuota.find((k) => k.dusunId === d.id);
     const wajibTampil = (kuotaDusun?.kuota ?? 0) + (kuotaDusun?.cadangan ?? 0);
-    const batas = Math.max(BATAS_BARIS_RINGKAS, wajibTampil);
     return {
       dusun: d,
       kuotaDusun,
       total: semuaBaris.length,
-      tampil: semua ? semuaBaris : semuaBaris.slice(0, batas),
+      tampil: semua
+        ? semuaBaris
+        : semuaBaris.slice(0, batasBarisTampil(wajibTampil)),
     };
   });
 

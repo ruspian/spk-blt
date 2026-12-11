@@ -173,17 +173,17 @@ export function MesinStempel() {
   if (!berkas) return null;
 
   const labelPutar = memutar ? (
-    <p className="flex gap-2 items-center">
+    <p className="flex gap-1 items-center">
       <RiPauseCircleLine className="text-2xl" />
       <span>Jeda</span>
     </p>
   ) : sudahTamat ? (
-    <p className="flex gap-2 items-center">
+    <p className="flex gap-1 items-center">
       <RiReplay15Line className="text-2xl" />
-      <span>Lagi</span>
+      <span>Ulang</span>
     </p>
   ) : (
-    <p className="flex gap-2 items-center">
+    <p className="flex gap-1 items-center">
       <RiPlayCircleLine className="text-2xl" />
       <span>Putar</span>
     </p>

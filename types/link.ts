@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type IsiProps = {
   children: ReactNode;
   teksMuat: string;

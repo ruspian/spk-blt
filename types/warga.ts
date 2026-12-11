@@ -1,3 +1,5 @@
+import type { NilaiPerKriteria, SifatKriteria } from "@/types/wp";
+
 export interface SearchParamsWarga {
   q?: string;
   dusun?: string;
@@ -23,7 +25,7 @@ export interface KriteriaOpsi {
   readonly id: string;
   readonly kode: string;
   readonly nama: string;
-  readonly sifat: "BENEFIT" | "COST";
+  readonly sifat: SifatKriteria;
 }
 
 export interface WargaAwal {
@@ -32,7 +34,7 @@ export interface WargaAwal {
   readonly nama: string;
   readonly dusunId: string;
   readonly tanggalLahir: string;
-  readonly nilai: Readonly<Record<string, number>>;
+  readonly nilai: NilaiPerKriteria;
 }
 
 export interface DaftarWargaProps {
